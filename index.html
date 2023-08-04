@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>9 Videos in a 3x3 Layout</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .video-item {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio for videos */
+        }
+
+        video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <div class="video-item">
+            <video src="Easy-in-easy.mkv" controls autoplay loop="loop">
+                <source src="Easy-in-easy.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-item">
+            <video src="Easy-in-medium.mkv" controls autoplay loop="loop">
+                <source src="Easy-in-medium.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-item">
+            <video src="Easy-in-hard.mkv" controls autoplay loop="loop">
+                <source src="Easy-in-hard.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-item">
+            <video src="Medium-in-easy.mkv" controls autoplay loop="loop">
+                <source src="Medium-in-easy.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-item">
+            <video src="Medium-in-medium.mkv" controls autoplay loop="loop">
+                <source src="Medium-in-medium.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-item">
+            <video src="Medium-in-hard.mkv" controls autoplay loop="loop">
+                <source src="Medium-in-hard.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-item">
+            <video src="Hard-in-easy.mkv" controls autoplay loop="loop">
+                <source src="Hard-in-easy.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-item">
+            <video src="Hard-in-medium.mkv" controls autoplay loop="loop">
+                <source src="Hard-in-medium.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="video-item">
+            <video src="Hard-in-hard.mkv" controls autoplay loop="loop">
+                <source src="Hard-in-hard.mkv" type="video/x-matroska">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</body>
+</html>
