@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Reinforcement Learning on Dibbla.Space</title>
+    <link>http://localhost:1313/tags/reinforcement-learning/</link>
+    <description>Recent content in Reinforcement Learning on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Sat, 21 Oct 2023 11:37:48 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/reinforcement-learning/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Intervention-based Imitation Learning (IIL) Family</title>
+      <link>http://localhost:1313/posts/papers/iil_family/</link>
+      <pubDate>Sat, 21 Oct 2023 11:37:48 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/iil_family/</guid>
+      <description>From DAgger, to HG-DAgger and more recent advances
+DAgger Dataset Aggregation (DAgger) is a imitation learning algorithm proposed in AISTAT11 paper A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning by Stéphane Ross, Geoffrey J. Gordon and J. Andrew Bagnell. It is a simple yet effective algorithm that has been widely used in imitation learning, and as you can tell from the title, it&amp;rsquo;s not related to human-in-the-loop RL.</description>
+    </item>
+    <item>
+      <title>RL note 5: More on Model-free Prediction</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_2/</link>
+      <pubDate>Thu, 18 May 2023 07:17:44 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_2/</guid>
+      <description>Reference note from DeepMind
+As in the RL note 4, we have seen MC and TD and got a basic idea of how they works. Now in this note, we are going to dig deeper and see how to take the advantages from both sides.
+Batch MC vs. TD As ML guys, we love batches. In RL context, batches are not only about processing data in groups. It&amp;rsquo;s also about data amount.</description>
+    </item>
+    <item>
+      <title>RL note 4: First Glance at Model-free Prediction</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/</link>
+      <pubDate>Tue, 16 May 2023 07:24:49 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/</guid>
+      <description>$$ \gdef\Exp{\mathbb{E}} $$
+Reference note from DeepMind
+Let&amp;rsquo;s do a quick recap:
+Reinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying &amp;ldquo;solve a MDP&amp;rdquo;, we are dedicated to find the optimal value function and we can use it for optimal policy.</description>
+    </item>
+    <item>
+      <title>RL note 3: Theoretical Foundation of DP</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/</link>
+      <pubDate>Tue, 17 Jan 2023 07:05:07 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/</guid>
+      <description>As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is &amp;amp; how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.
+Notice that this part of content has some intense math. So I will not show most proofs.</description>
+    </item>
+    <item>
+      <title>RL note 2: MDP and Dynamic Programming</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/</link>
+      <pubDate>Mon, 09 Jan 2023 13:24:16 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/</guid>
+      <description>In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
+Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp;amp; 1, this note follows the structure and content from DeepMind 2021 RL series.</description>
+    </item>
+    <item>
+      <title>RL note 1: Bandit, Exploration &amp; Exploitation</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_rl/bandit_explr_exploit/</link>
+      <pubDate>Sat, 07 Jan 2023 13:29:46 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/bandit_explr_exploit/</guid>
+      <description>As in the RL note 0, I reviewed some core concepts in RL. This note will focus on a more mathematical perspective of RL, which is bandit problem and several methods to balance exploration and exploitation.
+Multi-arm bandit and terminologies Let&amp;rsquo;s consider a simpler case of RL that we have only one state. So, no matter what the agent does, the state does not change and the observation stays still.</description>
+    </item>
+    <item>
+      <title>Household DRL 0: DQN</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_rl/household_dqn/</link>
+      <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/household_dqn/</guid>
+      <description>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
+Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:</description>
+    </item>
+    <item>
+      <title>RL Note 0: Basics</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_rl/basics/</link>
+      <pubDate>Sat, 19 Nov 2022 15:04:33 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/basics/</guid>
+      <description>It is satisfying to build solid foundation for future research or study. Starting form this note, I&amp;rsquo;ll do a review of basic RL/DRL knowledge. The notes are organized according to, but not sticking to, DMxUCL Reinforcement Learning Lecture Series 2021. The new course is better than David Silver one as the video quality is improved. But David Silver&amp;rsquo;s notes &amp;amp; video still helps a lot. Reference and URLs can be found in following:</description>
+    </item>
+    <item>
+      <title>Notes on Generalization/Cross-Embodiment Experiments</title>
+      <link>http://localhost:1313/posts/papers/notes_on_gen_xembody_exps/</link>
+      <pubDate>Tue, 25 Oct 2022 22:21:21 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/notes_on_gen_xembody_exps/</guid>
+      <description>In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
+This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
+As for current AIRL methods:
+However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.</description>
+    </item>
+    <item>
+      <title>RL generalization: Generalizable LfO via Inferring Goal Proximity</title>
+      <link>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</link>
+      <pubDate>Sat, 22 Oct 2022 16:23:09 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</guid>
+      <description>Paper Here; Official Blog Here
+Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
+Preliminaries: LfO and &amp;ldquo;Goal&amp;rdquo; idea LfO is an imitation learning setting, where we cannot access the action information of experts&amp;rsquo; demonstrations.</description>
+    </item>
+    <item>
+      <title>Generalization &amp; Imitation Learning: IRL Identifiability Part1</title>
+      <link>http://localhost:1313/posts/papers/gen_n_imitation_irl_identifiability_1/</link>
+      <pubDate>Fri, 30 Sep 2022 17:32:51 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/gen_n_imitation_irl_identifiability_1/</guid>
+      <description>Paper reference
+Paper1: Towards Resolving Unidentifiability in Inverse Reinforcement Learning HERE
+Paper2: Identifiability in inverse reinforcement learning HERE
+Paper3: Identifiability and generalizability from multiple experts in Inverse Reinforcement Learning HERE
+This papers are quite theoretical and not so easy to read. But they, at least for me, reveals something to do with generalization.
+Preliminaries: IRL &amp;amp; Identifiability IRL, as a subset of Imitation Learning, aims to recover the reward function of certain MDP, given the reward-free environment $E$ and an optimal agent policy $\pi$.</description>
+    </item>
+    <item>
+      <title>Pre-training with RL: APT</title>
+      <link>http://localhost:1313/posts/papers/paperpre-training_apt/</link>
+      <pubDate>Sat, 24 Sep 2022 23:24:22 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/paperpre-training_apt/</guid>
+      <description>Behave From the Void: Unsupervised Active Pre-training paper
+The paper, Behave From the Void: Unsupervised Active Pre-training, proposed a new method for pretraining RL agents, APT , which is claimed to beat all baselines on DMControl Suite. As the abstract pointed out: the key novel idea is to explore the environment by maximizing a non-parametric entropy computed in a abstract representation space. This blog will take a look at the motivation, method and explanation of the paper, as well as compare it with the other AAAI paper.</description>
+    </item>
+    <item>
+      <title>RL generalization: 2 Evaluations</title>
+      <link>http://localhost:1313/posts/papers/rlgen_2_benchmarks/</link>
+      <pubDate>Sat, 24 Sep 2022 13:06:32 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/rlgen_2_benchmarks/</guid>
+      <description>It is obvious that to propose a problem better, one has to illustrate the problem well. RL generalization, as the survey indicated, is a class of problems. And here, we show two benchmark environments and their common experiment settings.
+Procgen Following Coinrun, OpenAI&amp;rsquo;s team proposed a new testing environment called procgen. Consisting of 16 games, the Procgen provides a convenient way to generate environments procedurally that share the same underlying logic and reward but are different in layout and rendering.</description>
+    </item>
+    <item>
+      <title>Representation Learning with RL: SPR</title>
+      <link>http://localhost:1313/posts/papers/representation_learning_spr/</link>
+      <pubDate>Thu, 01 Sep 2022 10:50:43 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/representation_learning_spr/</guid>
+      <description>Data-Efficient Reinforcement Learning with Self-Predictive Representations
+As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
+The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process.</description>
+    </item>
+    <item>
+      <title>Representation Learning with RL: SimCLR to PSM</title>
+      <link>http://localhost:1313/posts/papers/represntation_learning_to_psm/</link>
+      <pubDate>Tue, 30 Aug 2022 12:06:02 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/represntation_learning_to_psm/</guid>
+      <description>Representation learning has been widely used and studied in CV&amp;amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
+SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.</description>
+    </item>
+    <item>
+      <title>Hanabi Paper List</title>
+      <link>http://localhost:1313/posts/papers/hanabi_paper_list/</link>
+      <pubDate>Sat, 16 Jul 2022 22:46:22 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/hanabi_paper_list/</guid>
+      <description>Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
+Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
+Survey The Hanabi challenge: A new frontier for AI research Check here
+The 2018 Hanabi Competition Check here
+MCTS Re-determinizing MCTS in Hanabi Check here</description>
+    </item>
+  </channel>
+</rss>

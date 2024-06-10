@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>RL note 4: First Glance at Model-free Prediction | Dibbla.Space</title>
+<meta name="keywords" content="RL, Reinforcement Learning, Machine Learning, Note">
+<meta name="description" content="$$ \gdef\Exp{\mathbb{E}} $$
+Reference note from DeepMind
+Let&rsquo;s do a quick recap:
+Reinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying &ldquo;solve a MDP&rdquo;, we are dedicated to find the optimal value function and we can use it for optimal policy.">
+<meta name="author" content="Dibbla">
+<link rel="canonical" href="http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript>
+  
+
+<meta property="og:title" content="RL note 4: First Glance at Model-free Prediction" />
+<meta property="og:description" content="$$ \gdef\Exp{\mathbb{E}} $$
+Reference note from DeepMind
+Let&rsquo;s do a quick recap:
+Reinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying &ldquo;solve a MDP&rdquo;, we are dedicated to find the optimal value function and we can use it for optimal policy." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/" />
+<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
+<meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2023-05-16T07:24:49+08:00" />
+<meta property="article:modified_time" content="2023-05-16T07:24:49+08:00" />
+
+
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
+<meta name="twitter:title" content="RL note 4: First Glance at Model-free Prediction"/>
+<meta name="twitter:description" content="$$ \gdef\Exp{\mathbb{E}} $$
+Reference note from DeepMind
+Let&rsquo;s do a quick recap:
+Reinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying &ldquo;solve a MDP&rdquo;, we are dedicated to find the optimal value function and we can use it for optimal policy."/>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "http://localhost:1313/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Notes",
+      "item": "http://localhost:1313/posts/learn_notes/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Household Reinforcement Learning",
+      "item": "http://localhost:1313/posts/learn_notes/note_for_rl/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  4 ,
+      "name": "RL note 4: First Glance at Model-free Prediction",
+      "item": "http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "RL note 4: First Glance at Model-free Prediction",
+  "name": "RL note 4: First Glance at Model-free Prediction",
+  "description": "$$ \\gdef\\Exp{\\mathbb{E}} $$\nReference note from DeepMind\nLet\u0026rsquo;s do a quick recap:\nReinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying \u0026ldquo;solve a MDP\u0026rdquo;, we are dedicated to find the optimal value function and we can use it for optimal policy.",
+  "keywords": [
+    "RL", "Reinforcement Learning", "Machine Learning", "Note"
+  ],
+  "articleBody": "$$ \\gdef\\Exp{\\mathbb{E}} $$\nReference note from DeepMind\nLet’s do a quick recap:\nReinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying “solve a MDP”, we are dedicated to find the optimal value function and we can use it for optimal policy. This is done by dynamic programming.\nIn this note, we moved to a unknown MDP context. We are going to estimate the value in such situation.\nFirst Galnce at the Monte-Carlo Algorithms The first idea is Monte-Carlo. That means we can use samples when we don’t have access to the model (so we don’t know the transition mechanism). In addition, if we are directly sampling episodes, it is called Monte-Carlo (MC) method.\nWe can first take a look at the multi-armed bandit case. Remember, we now have single state (or no state). We choose 1 action and get the reward. For each action, average reward samples: $$q_t(a) = \\frac{\\sum_{i=0}^t \\mathcal{I}(A_i=a)R_{i+1}}{\\mathcal{I}(A_i=a)}\\approx \\Exp[R_{t+1}|A_t=a]=q(a)$$\nEquivalently, $\\forall a\\neq A_t$: $$q_{t+1}=q_t(A_t) + \\alpha_t(R_{t+1}-q_t(A_t))$$ $$q_{t+1}(a)=q_t(a)$$ with $\\alpha_t=\\frac{1}{\\sum_{i=0}^t\\mathcal{I}(A_i=a)}$. Notice that we use $R_{t+1}$ to denote the reward obtained after taking action $A_t$.\nWe now moved to Bandits with States, so we have different states in bandit, while the episode is still one-step long. This is called contextual bandit, where actions have no impact on long-term consequences and we don’t care about state transitions.\nThe goal we are going to estimate is: $$q(s,a)=\\Exp[R_{t+1}|S_t=s,A_t=a]$$\nHow are we going to do this? Before addressing this problem, we first look at the value function approximation.\nValue Function Approximation So far we have mostly considered value function as lookup tables:\nEvery state $s$ has an entry $v(s)$. Or every state-action pair $(s, a)$ has an entry $q(s, a)$. However, with large MDPs:\nThere are too many states and/or actions to store in memory. It is too slow to learn the value of each state individually. Individual states are often not fully observable. To address these challenges, we can use value function approximation methods. These methods allow us to learn an approximate value function $\\hat{v} (s, \\mathbf{w})$ or $\\hat{q}(s, a, \\mathbf{w})$ using a set of parameters $\\mathbf{w}$. For example, the neural network can be an approximator. The goal is to find the set of parameters that minimizes the difference between the approximate value function and the true value function.\nWe can use function approximation to estimate the value function of a policy $\\pi$ or the optimal value function $v^*$. We approximate the value function using a set of parameters $\\mathbf{w}$:\n$$\\hat{v}_w(s) \\approx v_{\\pi}(s),\\ (\\text{or }v^*(s))$$\n$$\\hat{q}_w(s, a) \\approx q_{\\pi}(s, a),\\ (\\text{or }q^*(s, a))$$\nWe update the parameters $\\mathbf{w}$ using Monte Carlo (MC) or Temporal Difference (TD) learning. The goal is to find the set of parameters $\\mathbf{w}$ that minimize the difference between the true value function and the estimated value function. We can then generalize the learned function to unseen states, allowing us to estimate the value of states that were not seen during training, which is even better!\nWhen the environment state is not fully observable, we can use the agent state to estimate the value function. We define the agent state as a function of the previous agent state, action, and observation: $$S_t = u_{\\omega}(S_{t-1}, A_{t-1}, O_t)$$ where $\\omega$ is a set of parameters (typically $\\omega \\in \\mathbb{R}^n$). We might consider the reward is part of the $O_t$.\nFrom now on, we will denote the agent state as $S_t$. In the simplest case, we can think of $S_t$ as just the current observation: $S_t = O_t$. However, in more complex cases, $S_t$ may be a vector inside the agent that summarizes relevant information about the environment state. Note that we are not discussing how to learn the agent state update at this point. It might help understanding to consider $S_t$ as an observation.\nLet’s have a linear function example. We can represent the state by a feature vector:\n$$x(s) = [ x_1(s) \\cdots x_m(s) ]^T$$\nwhere $x : S \\rightarrow \\mathbb{R}^m$ is a fixed mapping from the agent state (e.g., observation) to features. We can use shorthand notation: $x_t = x(S_t)$, where $S_t$ is the current agent state. Examples of features in various domains include: Distance of a robot from landmarks. It can be learnable feature mapping, but just don’t worry about it now.\nWe can approximate the value function by a linear combination of features: $$v_w(s) = w^{\\top} x(s) = \\sum_{j=1}^{n} x_j(s) w_j$$ The objective function, or “loss,” is quadratic in $w$ (assume we know $v_\\pi$ for example): $$L(w) = \\mathbb{E}_{S\\sim d}[(v_{\\pi}(S) - v_w(S))^2]$$ Stochastic gradient descent can be used to find the global optimum. The update rule is simple: $$\\Delta w = \\alpha(v_{\\pi}(S_t) - v_w(S_t)) x_t$$ where $\\alpha$ is the step size, and $x_t$ is the feature vector at time $t$.\nMonte-Carlo with Contextual Bandit We can approximate the Q-value function with a parametric function, such as a neural network. We can use the mean squared error loss: $$L(w) = \\frac{1}{2}\\mathbb{E}[(R_{t+1} - q_w(S_t, A_t))^2]$$ The gradient update rule is:\n$w_{t+1} = w_t - \\alpha \\nabla_{w_t} L(w_t)$ $w_{t+1} = w_t + \\alpha(R_{t+1} - q_{w_t}(S_t, A_t))\\nabla_{w_t}q_{w_t}(S_t, A_t)$ We can sample this to get a stochastic gradient update (SGD). The tabular case is a special case where we only update the value in cell $[S_t, A_t]$.\nAs you can see, this is only for approximate average reward in a bandit case. What about sequential decision making?\nMonte-Carlo with Sequential Decision Making Goal: learn $v_\\pi$ from episodes of experience under policy $\\pi$.\n$$S_1, A_1, R_2, \\ldots, S_k \\sim \\pi$$\nThe return is the total discounted reward (for an episode ending at time $T \u003e t$):\n$$G_t = R_{t+1} + \\gamma R_{t+2} + \\cdots + \\gamma^{T-t-1} R_T$$\nThe value function is the expected return:\n$$v_\\pi(s) = \\mathbb{E} [G_t | S_t = s, \\pi]$$\nWe can just use sample average return instead of expected return. We call this Monte Carlo policy evaluation.\nMonte Carlo with Blackjack Let’s take a look at the Blackjack game.\nStates (200 of them):\nCurrent sum (12-21) Dealer’s showing card (ace-10) Do I have a “useable\" ace? (yes-no) Actions:\nStick: Stop receiving cards (and terminate) Draw: Take another card (random, no replacement) Rewards for stick:\n+1 if sum of cards \u003e sum of dealer cards 0 if sum of cards = sum of dealer cards -1 if sum of cards \u003c sum of dealer cards Rewards for draw:\n-1 if sum of cards \u003e 21 (and terminate) 0 otherwise Transitions: Automatically draw if sum of cards \u003c 12.\nHow do we estimate the Blackjack with MC? We play a full episode with a given policy (stick if \u003e17 otherwise draw). Given each state, we have a value function $v_w(s)$ to be updated. And we run the SGD on it using MSE loss on the prediction error.\nIt works.\nBut when episodes are long, learning can be slow, as we have to wait until an episode ends before we can learn and return can have high variance.\nTemporal Difference Learning First we recall the Bellman equation family: Bellman equations: $$v_\\pi(s) = \\mathbb{E} [R_{t+1} + \\gamma v_\\pi(S_{t+1}) | S_t = s, A_t \\sim \\pi(S_t)]$$ Approximate by iterating: $$v_{k+1}(s) = \\mathbb{E} [R_{t+1} + \\gamma v_k(S_{t+1}) | S_t = s, A_t \\sim \\pi(S_t)]$$ We can sample this! $$v_{t+1}(S_t) = R_{t+1} + \\gamma v_t(S_{t+1})$$ This is likely quite noisy - better to take a small step (with parameter $\\alpha$): $$v_{t+1}(S_t) = v_t(S_t) + \\alpha_t (R_{t+1} + \\gamma v_t(S_{t+1}) - v_t(S_t))$$ where the right-hand side $R_{t+1} + \\gamma v_t(S_{t+1})$ is the TD target.\nRecall: prediction setting is to learn $v_\\pi$ online from experience under policy $\\pi$. We might take a look at how TD is different form MC and how they work in term of math expression.\nMonte-Carlo: Update value vn(St) towards sampled return Gt: $$v_{n+1}(S_t) = v_n(S_t) + \\alpha(G_t - v_n(S_t))$$ Temporal-difference learning: Update value $v_t(S_t)$ towards estimated return $R_{t+1} + γv(S_{t+1})$: $$v_{t+1}(S_t) \\leftarrow v_t(S_t) + \\alpha \\cdot (R_{t+1} + \\gamma v_t(S_{t+1}) - v_t(S_t))$$ - And $R_{t+1} + \\gamma v_t(S_{t+1}) - v_t(S_t)$ is called TD-error, $\\delta_t$ Very similar to learn a value function, we can also apply the same idea to action values as following. First we update value $q_t(S_t, A_t)$ towards estimated return $R_{t+1} + γq(S_{t+1}, A_{t+1})$: $$q_{t+1}(S_t, A_t) \\leftarrow q_t(S_t, A_t) + \\alpha \\cdot \\delta_t$$ where $\\delta_t = R_{t+1} + \\gamma q_t(S_{t+1}, A_{t+1}) - q_t(S_t, A_t)$ is called the TD error.\nThis algorithm is known as SARSA, because it uses $(S_t, A_t, R_{t+1}, S_{t+1}, A_{t+1})$.\nBootstrapping \u0026 Sampling At this point, we can see the difference between DP, MC and TD (left to right).\nBootstrapping: update involves an estimate (Use its own value)\nMC does not bootstrap DP bootstraps TD bootstraps Sampling: update samples an expectation\nMC samples DP does not sample TD samples Advantages and Disadvantages of MC vs.TD It is some sort of Variance/Bias Tradeoff. Let’s look at their strength and weaknesses.\nTD can learn before knowing the final outcome, learn online after every step while MC must wait until end of episode before return is known. TD can learn from incomplete sequences while MC can only learn from complete sequences. TD works in continuing (non-terminating) environments while MC only works for episodic (terminating) environments.\nTD is independent of the temporal span of the prediction so it can learn from single transitions. However, MC must store all predictions (or states) to update at the end of an episode.\nBut TD needs reasonable value estimates to make reasonable update.\nFrom a Variance/Bias Tradeoff perspective, MC return $G_t = R_{t+1} + \\gamma R_{t+2} + \\dots$ is an unbiased estimate of $v_\\pi(S_t)$, and TD target $R_{t+1} + \\gamma v_t(S_{t+1})$ is a biased estimate of $v_\\pi(S_t)$ (unless $v_t(S_{t+1}) = v_\\pi(S_{t+1})$).\nBut the TD target has lower variance:\nReturn depends on many random actions, transitions, rewards TD target depends on one random action, transition, reward In some cases, TD can have irreducible bias. And when world is partially observable, MC would implicitly account for all the latent variables. The function to approximate the values may fit poorly. In the tabular case, both MC and TD will converge: $v_t \\rightarrow v_{\\pi}$.\n",
+  "wordCount" : "1713",
+  "inLanguage": "en",
+  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2023-05-16T07:24:49+08:00",
+  "dateModified": "2023-05-16T07:24:49+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Dibbla"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Dibbla.Space",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "http://localhost:1313/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch"><li>|</li>
+                    <li>
+                        <a href="http://localhost:1313/zh/" title="中文"
+                            aria-label="中文">中文</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
+                    <span>CheatSheet</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts" title="Post">
+                    <span>Post</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/series" title="Series">
+                    <span>Series</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/">Posts</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/note_for_rl/">Household Reinforcement Learning</a></div>
+    <h1 class="post-title entry-hint-parent">
+      RL note 4: First Glance at Model-free Prediction
+    </h1>
+    <div class="post-meta"><span title='2023-05-16 07:24:49 +0800 HKT'>May 16, 2023</span>&nbsp;·&nbsp;Dibbla
+
+</div>
+  </header> 
+  <div class="post-content"><p>$$
+\gdef\Exp{\mathbb{E}}
+$$</p>
+<blockquote>
+<p><a href="https://storage.googleapis.com/deepmind-media/UCL%20x%20DeepMind%202021/Lecture%205%20-%20ModelFreePrediction.pdf">Reference note from DeepMind</a></p>
+</blockquote>
+<p>Let&rsquo;s do a quick recap:</p>
+<ul>
+<li>Reinforcement learning is the science of learning to make decisions</li>
+<li>Agents can learn a policy, value function and/or a model</li>
+<li>The general problem involves taking into account time and consequences</li>
+<li>Decisions affect the reward, the agent state, and environment state</li>
+</ul>
+<p>In the previous notes, we have already know how to <strong>solve</strong> a known MDP. Recall that by saying &ldquo;solve a MDP&rdquo;, we are dedicated to find the optimal value function and we can use it for optimal policy. This is done by dynamic programming.</p>
+<p>In this note, we moved to a unknown MDP context. We are going to <strong>estimate</strong> the value in such situation.</p>
+<h2 id="first-galnce-at-the-monte-carlo-algorithms">First Galnce at the Monte-Carlo Algorithms<a hidden class="anchor" aria-hidden="true" href="#first-galnce-at-the-monte-carlo-algorithms">#</a></h2>
+<p>The first idea is Monte-Carlo. That means we can use samples when we don&rsquo;t have access to the model (so we don&rsquo;t know the transition mechanism). In addition, if we are directly sampling episodes, it is called Monte-Carlo (MC) method.</p>
+<p>We can first take a look at the multi-armed bandit case. Remember, we now have single state (or no state). We choose 1 action and get the reward. For each action, <strong>average</strong> reward samples:
+$$q_t(a) = \frac{\sum_{i=0}^t \mathcal{I}(A_i=a)R_{i+1}}{\mathcal{I}(A_i=a)}\approx \Exp[R_{t+1}|A_t=a]=q(a)$$</p>
+<p>Equivalently, $\forall a\neq A_t$:
+$$q_{t+1}=q_t(A_t) + \alpha_t(R_{t+1}-q_t(A_t))$$
+$$q_{t+1}(a)=q_t(a)$$
+with $\alpha_t=\frac{1}{\sum_{i=0}^t\mathcal{I}(A_i=a)}$. Notice that we use $R_{t+1}$ to denote the reward obtained after taking action $A_t$.</p>
+<p>We now moved to <em>Bandits with States</em>, so we have different states in bandit, while the episode is still one-step long. This is called contextual bandit, where actions have no impact on long-term consequences and we don&rsquo;t care about state transitions.</p>
+<p>The goal we are going to estimate is:
+$$q(s,a)=\Exp[R_{t+1}|S_t=s,A_t=a]$$</p>
+<p>How are we going to do this? Before addressing this problem, we first look at the <strong>value function approximation</strong>.</p>
+<h2 id="value-function-approximation">Value Function Approximation<a hidden class="anchor" aria-hidden="true" href="#value-function-approximation">#</a></h2>
+<p>So far we have mostly considered value function as lookup tables:</p>
+<ul>
+<li>Every state $s$ has an entry $v(s)$.</li>
+<li>Or every state-action pair $(s, a)$ has an entry $q(s, a)$.</li>
+</ul>
+<p>However, with large MDPs:</p>
+<ul>
+<li>There are too many states and/or actions to store in memory.</li>
+<li>It is too slow to learn the value of each state individually.</li>
+<li>Individual states are often not fully observable.</li>
+</ul>
+<p>To address these challenges, we can use value function approximation methods. These methods allow us to learn an approximate value function $\hat{v} (s, \mathbf{w})$ or $\hat{q}(s, a, \mathbf{w})$ using a set of parameters $\mathbf{w}$. For example, the neural network can be an approximator. The goal is to find the set of parameters that minimizes the difference between the approximate value function and the true value function.</p>
+<p>We can use function approximation to estimate the value function of a policy $\pi$ or the optimal value function $v^*$. We approximate the value function using a set of parameters $\mathbf{w}$:</p>
+<p>$$\hat{v}_w(s) \approx v_{\pi}(s),\ (\text{or }v^*(s))$$</p>
+<p>$$\hat{q}_w(s, a) \approx q_{\pi}(s, a),\ (\text{or }q^*(s, a))$$</p>
+<p>We update the parameters $\mathbf{w}$ using Monte Carlo (MC) or Temporal Difference (TD) learning. The goal is to find the set of parameters $\mathbf{w}$ that minimize the difference between the true value function and the estimated value function. We can then generalize the learned function to unseen states, allowing us to estimate the value of states that were not seen during training, which is even better!</p>
+<p>When the environment state is not fully observable, we can use the agent state to estimate the value function. We define the agent state as a function of the previous agent state, action, and observation:
+$$S_t = u_{\omega}(S_{t-1}, A_{t-1}, O_t)$$
+where $\omega$ is a set of parameters (typically $\omega \in \mathbb{R}^n$). We might consider the reward is part of the $O_t$.</p>
+<p>From now on, we will denote the agent state as $S_t$. In the simplest case, we can think of $S_t$ as just the current observation: $S_t = O_t$. However, in more complex cases, $S_t$ may be a vector inside the agent that summarizes relevant information about the environment state. Note that we are not discussing how to learn the agent state update at this point. It might help understanding to consider $S_t$ as an observation.</p>
+<p>Let&rsquo;s have a linear function example. We can represent the state by a feature vector:</p>
+<p>$$x(s) = [ x_1(s) \cdots x_m(s) ]^T$$</p>
+<p>where $x : S \rightarrow \mathbb{R}^m$ is a fixed mapping from the agent state (e.g., observation) to features. We can use shorthand notation: $x_t = x(S_t)$, where $S_t$ is the current agent state. Examples of features in various domains include: Distance of a robot from landmarks. It can be learnable feature mapping, but just don&rsquo;t worry about it now.</p>
+<p>We can approximate the value function by a linear combination of features:
+$$v_w(s) = w^{\top} x(s) = \sum_{j=1}^{n} x_j(s) w_j$$
+The objective function, or &ldquo;loss,&rdquo; is quadratic in $w$ (assume we know $v_\pi$ for example):
+$$L(w) = \mathbb{E}_{S\sim d}[(v_{\pi}(S) - v_w(S))^2]$$
+Stochastic gradient descent can be used to find the global optimum. The update rule is simple:
+$$\Delta w = \alpha(v_{\pi}(S_t) - v_w(S_t)) x_t$$
+where $\alpha$ is the step size, and $x_t$ is the feature vector at time $t$.</p>
+<h2 id="monte-carlo-with-contextual-bandit">Monte-Carlo with Contextual Bandit<a hidden class="anchor" aria-hidden="true" href="#monte-carlo-with-contextual-bandit">#</a></h2>
+<p>We can approximate the Q-value function with a parametric function, such as a neural network. We can use the mean squared error loss:
+$$L(w) = \frac{1}{2}\mathbb{E}[(R_{t+1} - q_w(S_t, A_t))^2]$$
+The gradient update rule is:</p>
+<ul>
+<li>$w_{t+1} = w_t - \alpha \nabla_{w_t} L(w_t)$</li>
+<li>$w_{t+1} = w_t + \alpha(R_{t+1} - q_{w_t}(S_t, A_t))\nabla_{w_t}q_{w_t}(S_t, A_t)$</li>
+</ul>
+<p>We can sample this to get a stochastic gradient update (SGD). The tabular case is a special case where we only update the value in cell $[S_t, A_t]$.</p>
+<p>As you can see, this is only for approximate average reward in a bandit case. What about sequential decision making?</p>
+<h2 id="monte-carlo-with-sequential-decision-making">Monte-Carlo with Sequential Decision Making<a hidden class="anchor" aria-hidden="true" href="#monte-carlo-with-sequential-decision-making">#</a></h2>
+<p>Goal: learn $v_\pi$ from episodes of experience under policy $\pi$.</p>
+<p>$$S_1, A_1, R_2, \ldots, S_k \sim \pi$$</p>
+<p>The return is the total discounted reward (for an episode ending at time $T &gt; t$):</p>
+<p>$$G_t = R_{t+1} + \gamma R_{t+2} + \cdots + \gamma^{T-t-1} R_T$$</p>
+<p>The value function is the expected return:</p>
+<p>$$v_\pi(s) = \mathbb{E} [G_t | S_t = s, \pi]$$</p>
+<p>We can just use <strong>sample average return</strong> instead of expected return. We call this <strong>Monte Carlo policy evaluation</strong>.</p>
+<h2 id="monte-carlo-with-blackjack">Monte Carlo with Blackjack<a hidden class="anchor" aria-hidden="true" href="#monte-carlo-with-blackjack">#</a></h2>
+<p>Let&rsquo;s take a look at the Blackjack game.</p>
+<p><strong>States (200 of them):</strong></p>
+<ul>
+<li>Current sum (12-21)</li>
+<li>Dealer’s showing card (ace-10)</li>
+<li>Do I have a “useable&quot; ace? (yes-no)</li>
+</ul>
+<p><strong>Actions:</strong></p>
+<ul>
+<li>Stick: Stop receiving cards (and terminate)</li>
+<li>Draw: Take another card (random, no replacement)</li>
+</ul>
+<p><strong>Rewards for stick:</strong></p>
+<ul>
+<li>+1 if sum of cards &gt; sum of dealer cards</li>
+<li>0 if sum of cards = sum of dealer cards</li>
+<li>-1 if sum of cards &lt; sum of dealer cards</li>
+</ul>
+<p><strong>Rewards for draw:</strong></p>
+<ul>
+<li>-1 if sum of cards &gt; 21 (and terminate)</li>
+<li>0 otherwise</li>
+</ul>
+<p><strong>Transitions:</strong> Automatically draw if sum of cards &lt; 12.</p>
+<p>How do we estimate the Blackjack with MC? We play a full episode with a given policy (stick if &gt;17 otherwise draw). Given each state, we have a value function $v_w(s)$ to be updated. And we run the SGD on it using MSE loss on the prediction error.</p>
+<center>
+<img src=https://dibbla.space/bed/joplin/MC_blackjack.png width=350>
+</center>
+<p>It works.</p>
+<p>But when episodes are long, learning can be slow, as we have to wait until an episode ends before we can learn and return can have high variance.</p>
+<h2 id="temporal-difference-learning">Temporal Difference Learning<a hidden class="anchor" aria-hidden="true" href="#temporal-difference-learning">#</a></h2>
+<p>First we recall the Bellman equation family:
+Bellman equations:
+$$v_\pi(s) = \mathbb{E} [R_{t+1} + \gamma v_\pi(S_{t+1}) | S_t = s, A_t \sim \pi(S_t)]$$
+Approximate by iterating:
+$$v_{k+1}(s) = \mathbb{E} [R_{t+1} + \gamma v_k(S_{t+1}) | S_t = s, A_t \sim \pi(S_t)]$$
+We can sample this!
+$$v_{t+1}(S_t) = R_{t+1} + \gamma v_t(S_{t+1})$$
+This is likely quite noisy - better to take a small step (with parameter $\alpha$):
+$$v_{t+1}(S_t) = v_t(S_t) + \alpha_t (R_{t+1} + \gamma v_t(S_{t+1}) - v_t(S_t))$$
+where the right-hand side $R_{t+1} + \gamma v_t(S_{t+1})$ is the <strong>TD target</strong>.</p>
+<p>Recall: prediction setting is to learn $v_\pi$ online from experience under policy $\pi$. We might take a look at how TD is different form MC and how they work in term of math expression.</p>
+<ul>
+<li>Monte-Carlo:
+<ul>
+<li>Update value vn(St) towards sampled return Gt:
+$$v_{n+1}(S_t) = v_n(S_t) + \alpha(G_t - v_n(S_t))$$</li>
+</ul>
+</li>
+<li>Temporal-difference learning:
+<ul>
+<li>Update value $v_t(S_t)$ towards estimated return $R_{t+1} + γv(S_{t+1})$:
+$$v_{t+1}(S_t) \leftarrow v_t(S_t) + \alpha \cdot (R_{t+1} + \gamma v_t(S_{t+1}) - v_t(S_t))$$
+- And $R_{t+1} + \gamma v_t(S_{t+1}) - v_t(S_t)$ is called TD-error, $\delta_t$</li>
+</ul>
+</li>
+</ul>
+<p>Very similar to learn a value function, we can also apply the same idea to <strong>action values</strong> as following. First we update value $q_t(S_t, A_t)$ towards estimated return $R_{t+1} + γq(S_{t+1}, A_{t+1})$:
+$$q_{t+1}(S_t, A_t) \leftarrow q_t(S_t, A_t) + \alpha \cdot \delta_t$$
+where $\delta_t = R_{t+1} + \gamma q_t(S_{t+1}, A_{t+1}) - q_t(S_t, A_t)$ is called the TD error.</p>
+<p>This algorithm is known as <strong>SARSA</strong>, because it uses $(S_t, A_t, R_{t+1}, S_{t+1}, A_{t+1})$.</p>
+<h2 id="bootstrapping--sampling">Bootstrapping &amp; Sampling<a hidden class="anchor" aria-hidden="true" href="#bootstrapping--sampling">#</a></h2>
+<p>At this point, we can see the difference between DP, MC and TD (left to right).</p>
+<center>
+<img src=https://dibbla.space/bed/joplin/DP_MC_TD.png width=850>
+</center>
+<p><strong>Bootstrapping</strong>: update involves an estimate (Use its own value)</p>
+<ul>
+<li>MC does not bootstrap</li>
+<li>DP bootstraps</li>
+<li>TD bootstraps</li>
+</ul>
+<p><strong>Sampling</strong>: update samples an expectation</p>
+<ul>
+<li>MC samples</li>
+<li>DP does not sample</li>
+<li>TD samples</li>
+</ul>
+<h2 id="advantages-and-disadvantages-of-mc-vstd">Advantages and Disadvantages of MC vs.TD<a hidden class="anchor" aria-hidden="true" href="#advantages-and-disadvantages-of-mc-vstd">#</a></h2>
+<p>It is some sort of Variance/Bias Tradeoff. Let&rsquo;s look at their strength and weaknesses.</p>
+<p>TD can learn before knowing the final outcome, learn online after every step while MC must wait until end of episode before return is known. TD can learn from incomplete sequences while MC can only learn from complete sequences. TD works in continuing (non-terminating) environments while MC only works for episodic (terminating) environments.</p>
+<p>TD is independent of the temporal span of the prediction so it can learn from single transitions. However, MC must store all predictions (or states) to update at the end of an episode.</p>
+<p>But TD needs reasonable value estimates to make reasonable update.</p>
+<p>From a Variance/Bias Tradeoff perspective, MC return $G_t = R_{t+1} + \gamma R_{t+2} + \dots$ is an unbiased estimate of $v_\pi(S_t)$, and TD target $R_{t+1} + \gamma v_t(S_{t+1})$ is a biased estimate of $v_\pi(S_t)$ (unless $v_t(S_{t+1}) = v_\pi(S_{t+1})$).</p>
+<p>But the TD target has lower variance:</p>
+<ul>
+<li>Return depends on many random actions, transitions, rewards</li>
+<li>TD target depends on one random action, transition, reward</li>
+</ul>
+<p>In some cases, TD can have irreducible bias. And when world is partially observable, MC would implicitly account for all the latent variables.
+The function to approximate the values may fit poorly. In the tabular case, both MC and TD will converge: $v_t \rightarrow v_{\pi}$.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/rl/">RL</a></li>
+      <li><a href="http://localhost:1313/tags/reinforcement-learning/">Reinforcement Learning</a></li>
+      <li><a href="http://localhost:1313/tags/machine-learning/">Machine Learning</a></li>
+      <li><a href="http://localhost:1313/tags/note/">Note</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_2/">
+    <span class="title">« Prev</span>
+    <br>
+    <span>RL note 5: More on Model-free Prediction</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/learn_notes/note_for_ml/fct_n_mec/">
+    <span class="title">Next »</span>
+    <br>
+    <span>A Mini Scribe for FCT &amp; MEC</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

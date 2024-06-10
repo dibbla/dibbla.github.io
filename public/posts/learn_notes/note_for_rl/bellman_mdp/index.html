@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>RL note 2: MDP and Dynamic Programming | Dibbla.Space</title>
+<meta name="keywords" content="RL, Reinforcement Learning, Machine Learning, Note">
+<meta name="description" content="In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
+Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series.">
+<meta name="author" content="Dibbla">
+<link rel="canonical" href="http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript>
+  
+
+<meta property="og:title" content="RL note 2: MDP and Dynamic Programming" />
+<meta property="og:description" content="In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
+Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/" />
+<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
+<meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2023-01-09T13:24:16+08:00" />
+<meta property="article:modified_time" content="2023-01-09T13:24:16+08:00" />
+
+
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
+<meta name="twitter:title" content="RL note 2: MDP and Dynamic Programming"/>
+<meta name="twitter:description" content="In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
+Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series."/>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "http://localhost:1313/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Notes",
+      "item": "http://localhost:1313/posts/learn_notes/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Household Reinforcement Learning",
+      "item": "http://localhost:1313/posts/learn_notes/note_for_rl/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  4 ,
+      "name": "RL note 2: MDP and Dynamic Programming",
+      "item": "http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "RL note 2: MDP and Dynamic Programming",
+  "name": "RL note 2: MDP and Dynamic Programming",
+  "description": "In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:\nFormalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 \u0026amp; 1, this note follows the structure and content from DeepMind 2021 RL series.",
+  "keywords": [
+    "RL", "Reinforcement Learning", "Machine Learning", "Note"
+  ],
+  "articleBody": "In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:\nFormalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 \u0026 1, this note follows the structure and content from DeepMind 2021 RL series. In the Lecture 3, Diana Borsa includes many examples and it would be great if readers can watch them and have a hands-on experience.\nMDPs As we have seen in the RL note 0, there is an interaction between the agent and the world. For now, we would take a simpler assumption that the environment is fully observable. So, the current state contains all relevant information required. Almost all different RL problems can be formalized as MDP:\nOptimal control deals with continuous MDP POMDP can be converted to MDP Bandit is MDP with single state Now we look at the definition of the MDP:\nDefinition 1: A Markov Decision Process is a tuple $(S,A,p,\\gamma)$, where $S$ is the set of all states, $A$ is the set of all possible actions, $p(r,s’|s,a)$ is the joint probability of a reward $r$ and the next state $s’$, given a state $s$ and action $a$. $\\gamma$ is the discount factor to balance immediate \u0026 future rewards.\nSome may find the tuple without involving $r$ to be strange. Actually, we have second, equivalent definition:\nDefinition 2: A Markov Decision Process is a tuple $(S,A,p,r,\\gamma)$, where $S$ is the set of all states, $A$ is the set of all possible actions, $p(s’|s,a)$ is the probability of transitioning into $s’$ given $s$ and $a$. $r:S\\times A\\rightarrow\\mathbb{R}$ is the expected reward, achieved on a transition starting in $(s,a)$. So $r=\\mathbb{E}[R|s,a]$. And $\\gamma$ is still the discount factor.\nMDP has the so-called Markov Property that the future is independent of the past given present.\nMarkov Property: Consider a sequence of random variables, $[S_t]_{t\\in\\mathbb{N}}$, indexed by time. A state $s$ has the Markov property for state $s’\\in S$: $p(S_{t+1}=s’|S_t=s) = p(S_{t+1}=s|h_{t-1},S_t=s)$, for all possible histories.\nIn MDP, all states are assumed to have Markov property. Once you now the current state, the history can be “thrown away”.\nClean Robot Example Consider a robot that cleans soda cans Two states: high battery charge or low battery charge Actions: {wait, search} in high, {wait, search, recharge} in low Dynamics may be stochastic: $1-\\alpha$ probability to lose power. $p(S_{t+1} = high | S_t = high, A_t = search) = \\alpha$ $p(S_{t+1} = low | S_t = high, A_t = search) = 1 − \\alpha$ And we can have some experience in this example as in the following picture.\nNotice the low-search in row 3 and row 4. They are the same $(s, a)$. If you consider the first definition of MDP above, you can have $p(-3,high|low,search)=1-\\beta$ and $p(r_{search,low}|low,search)=\\beta$. Or, you can have $r(low,search)=(1-\\beta)(-3)+\\beta r_{search}$, which is an expectation of taking search when battery is low.\nObjective in MDPs We can have different objectives: undiscounted return, discounted return and average return.\nDiscounted Return is just a discounted summation:\n$$G_t=R_{t+1} + \\gamma R_{t+2}+\\dots=\\sum^{T-t-1}_{k=0}\\gamma^k R_{t+k+1}$$\nAverage Return takes the other form:\n$$G_t=\\frac{1}{T-t-1}(R_{t+1} + R_{t+1}+\\dots)=\\frac{1}{T-t-1}\\sum^{T-t-1}_{k=0} R_{t+k+1}$$\nThe discounted reward balances the importance attached to immediate rewards and future rewards. For example, if $\\gamma=0$, then we only cares the immediate reward. And $\\gamma$ close the 1 leads to far-sighted evaluation. It is mathematically convenient to have discount factor and avoids the infinite reward in cyclic Markov processes.\nThe agent’s goal is to maximize the (expected) return $G_t$ by using certain policy. A policy is $\\pi:S\\times A\\rightarrow [0,1]$. It is the probability of taking an action in certain state.\nValue Functions and Optimal Values The value function gives the long-term value of state $s$: $v_{\\pi}(s)=\\mathbb{E}[G_t|S_t=s,\\pi]$ We also defined the state-action value: $q_\\pi(s,a)=\\mathbb{E}[G_t|S_t=s,A_t=a,\\pi]$ Noted that for any state, $v_{\\pi}(s)=\\sum_{a}\\pi(a|s)q_\\pi (s,a)=\\mathbb{E}[q_\\pi(S_t,A_t)|S_t=s,\\pi]$ If we look over all the policies, we can find a maximum value function over them. That is what we called as optimal value function:\n$$v^*(s)=max_{\\pi}v_\\pi(s)$$\nAlso, we can find a optimal state-action value function:\n$$q^*(s,a)=max_{\\pi}q_\\pi(s,a)$$\nOptimal value functions defines the best possible performance in a MDP. And MDP is solved if they are found. Based on value functions, we can also defined a partial ordering over policies that: $$\\pi\\geq\\pi’ \\iff v_\\pi(s)\\geq v_{\\pi’}(s),\\forall s$$\nAnd we have a Optimal Policy Theorem:\nTheorem: for any Markov decision process\nThere exists an optimal policy $\\pi^*$ is better than or equal to all other policies, and can be not unique All optimal policies achieve the optimal value function All optimal policies achieve the optimal state-action function One easy way to get an optimal function is to act greedily with optimal state-action function, i.e. $q^*$.\nBellman Equations Bellman equations describes the recursive nature of the value function and state-value function.\nAs for value function: $$ \\begin{align} v_\\pi(s) \u0026= \\mathbb{E}[R_{t+1}+\\gamma G_{t+1}|S_t=s,\\pi] \\newline \u0026=\\mathbb{E}[R_{t+1}+\\gamma v_\\pi(S_{t+1})|S_t=s,A_t\\sim\\pi(S_t)] \\newline \u0026= \\sum_{a} \\pi(a|s)\\sum_{r}\\sum_{s’}p(r,s’|s,a)(r+\\gamma v_\\pi(s’)) \\end{align} $$\nThe last step just explicitly write down the expectation: for all the possible actions chosen by the policy, calculate the expected $r$ and $v_\\pi(s)$ with the joint probability.\nAs for state-value function, similarly: $$ \\begin{align} q_\\pi(s,a)\u0026=\\mathbb{E}[R_{t+1}+\\gamma v_\\pi(S_{t+1})|S_t=s,A_t=a] \\newline \u0026=\\mathbb{E}[R_{t+1}+\\gamma q(S_{t+1},A_{t+1})|S_t=s,A_t=a] \\newline \u0026=\\sum_r \\sum_{s’} p(r,s’|s,a)(r+\\gamma \\sum_{a’}\\pi(a’|s’)q_\\pi (s’,a’)) \\end{align} $$\nFor the optimal case, we can also write Bellman Optimal Equation: $$ \\begin{align} v^*(s)\u0026=max_a[r(s,a)+\\gamma \\sum_{s’} p(s’|a,s) v^*(s’)] \\newline q^*(s,a)\u0026=r(s,a)+\\gamma\\sum_{s’} p(s’|s,a)max_{a’\\in A}\\ q^*(s’,a’) \\end{align} $$\nSome intuition of the $q$ is that, after taking the best action now, we can still pick the optimal value ever after.\nSolutions with Bellman Equation There are 2 kind of problems in RL:\nEstimating $v_\\pi$ or $q_\\pi$. This is called policy evaluation or prediction. Given a policy, what is my expected return under that policy? What is my expected return if I do …? Control: What is the optimal way of behaving? What is the optimal value? How should I do to maximize the return …? In small MDPs, we can have a linear equation solution to solve the value function.\n$$\\boldsymbol{v}=\\boldsymbol{r}^{\\pi}+\\gamma \\boldsymbol{P}^\\pi \\boldsymbol{v}$$\nwhere $$ v_i=v(s_i) \\newline r_i^\\pi=\\mathbb{E}[R_{t+1}|S_t=s_i,A_t\\sim \\pi(S_t)] \\newline P_{ij}^\\pi = p(s_j|s_i) $$\nHowever, solving the problem has computational complexity $O(|S|^3)$, so we can only use it in small MDPs. For larger problems, we can use other iterative methods including Dynamic Programming, Monte-Carlo evaluation, Temporal-Difference Learning, etc.\nSolving the Bellman Optimal Equation The Bellman optimality equation is non-linear. So we cannot use the direct solution above. However, many other methods can be applied:\nUse models/Dynamic Programming Value Iteration Policy Iteration Using Samples Monte Carlo Q-Learning Sarsa Here we mainly focus on dynamic programming.\nDynamic programming refers to a collection of algorithms that can be used to compute optimal policies given a perfect model of environment as a MDP. Sutton \u0026 Barto 2018\nAll such methods consists of 2 parts: policy evaluation \u0026 policy improvement.\nPolicy Evaluation \u0026 Improvement As we have $v_{\\pi}(s)=\\mathbb{E}[G_t|S_t=s,\\pi]$, we now turn it into an update: $$\\forall s:v_{k+1}(s)\\leftarrow \\mathbb{E}[R_{t+1}+\\gamma v_k(S_{t+1})|s,\\pi]$$\nThis always converge if $\\gamma$ is less than 1. We update until $v_k=v_{k+1}$. And we can use the evaluation to improve our policy by greedily choose the best evaluated action.\nThis is what we called as policy iteration.\nWe also have value iteration from the perspective of Bellman Optimality Equation with the update:\n$$\\forall s,v_{k+1}(s)\\leftarrow max_a \\mathbb{E}[R_{t+1}+\\gamma v_k(S_{t+1})|S_t=s,A_t=a]$$\nThis is equivalent to policy iteration, with k = 1 step of policy evaluation between each two (greedy) policy improvement steps\nProblem Bellman Equation Algorithm Prediction Bellman Expectation Equation Iterative Policy Evaluation Control Bellman Expectation Equation + (Greedy) Policy Improvement Policy Iteration Control Bellman Optimality Equation Value Iteration ",
+  "wordCount" : "1268",
+  "inLanguage": "en",
+  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2023-01-09T13:24:16+08:00",
+  "dateModified": "2023-01-09T13:24:16+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Dibbla"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Dibbla.Space",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "http://localhost:1313/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch"><li>|</li>
+                    <li>
+                        <a href="http://localhost:1313/zh/" title="中文"
+                            aria-label="中文">中文</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
+                    <span>CheatSheet</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts" title="Post">
+                    <span>Post</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/series" title="Series">
+                    <span>Series</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/">Posts</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/note_for_rl/">Household Reinforcement Learning</a></div>
+    <h1 class="post-title entry-hint-parent">
+      RL note 2: MDP and Dynamic Programming
+    </h1>
+    <div class="post-meta"><span title='2023-01-09 13:24:16 +0800 HKT'>January 9, 2023</span>&nbsp;·&nbsp;Dibbla
+
+</div>
+  </header> 
+  <div class="post-content"><p>In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:</p>
+<ol>
+<li>Formalize the problem in full sequential problem</li>
+<li>Methods used given the true model is given, which are called dynamic programming</li>
+</ol>
+<p>As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series. In the <a href="https://youtu.be/zSOMeug_i_M">Lecture 3</a>, Diana Borsa includes many examples and it would be great if readers can watch them and have a hands-on experience.</p>
+<h2 id="mdps">MDPs<a hidden class="anchor" aria-hidden="true" href="#mdps">#</a></h2>
+<p>As we have seen in the <a href="https://dibbla.space/posts/learn_notes/note_for_rl/basics/#what-is-reinforcement-learning">RL note 0</a>, there is an interaction between the agent and the world. For now, we would take a simpler assumption that the environment is fully observable. So, the current state contains all relevant information required. Almost all different RL problems can be formalized as MDP:</p>
+<ul>
+<li>Optimal control deals with continuous MDP</li>
+<li>POMDP can be converted to MDP</li>
+<li>Bandit is MDP with single state</li>
+</ul>
+<p>Now we look at the definition of the MDP:</p>
+<blockquote>
+<p><strong>Definition 1</strong>: A Markov Decision Process is a tuple $(S,A,p,\gamma)$, where $S$ is the set of all states, $A$ is the set of all possible actions, $p(r,s&rsquo;|s,a)$ is the joint probability of a reward $r$ and the next state $s&rsquo;$, given a state $s$ and action $a$. $\gamma$ is the discount factor to balance immediate &amp; future rewards.</p>
+</blockquote>
+<p>Some may find the tuple without involving $r$ to be strange. Actually, we have second, equivalent definition:</p>
+<blockquote>
+<p><strong>Definition 2</strong>: A Markov Decision Process is a tuple $(S,A,p,r,\gamma)$, where $S$ is the set of all states, $A$ is the set of all possible actions, $p(s&rsquo;|s,a)$ is the probability of transitioning into $s&rsquo;$ given $s$ and $a$. $r:S\times A\rightarrow\mathbb{R}$ is the <strong>expected</strong> reward, achieved on a transition starting in $(s,a)$. So $r=\mathbb{E}[R|s,a]$. And $\gamma$ is still the discount factor.</p>
+</blockquote>
+<p>MDP has the so-called Markov Property that <em>the future is independent of the past given present</em>.</p>
+<blockquote>
+<p><strong>Markov Property</strong>: Consider a sequence of random variables, $[S_t]_{t\in\mathbb{N}}$, indexed by time. A state $s$ has the Markov property for state $s&rsquo;\in S$: $p(S_{t+1}=s&rsquo;|S_t=s) = p(S_{t+1}=s|h_{t-1},S_t=s)$, for all possible histories.</p>
+</blockquote>
+<p>In MDP, all states are assumed to have Markov property. Once you now the current state, the history can be &ldquo;thrown away&rdquo;.</p>
+<h2 id="clean-robot-example">Clean Robot Example<a hidden class="anchor" aria-hidden="true" href="#clean-robot-example">#</a></h2>
+<ul>
+<li>Consider a robot that cleans soda cans</li>
+<li><strong>Two states:</strong> <strong>high</strong> battery charge or <strong>low</strong> battery charge</li>
+<li><strong>Actions:</strong> {<strong>wait</strong>, <strong>search</strong>} in <strong>high</strong>, {<strong>wait</strong>, <strong>search</strong>, <strong>recharge</strong>} in <strong>low</strong></li>
+<li>Dynamics may be stochastic: $1-\alpha$ probability to lose power.
+<ul>
+<li>$p(S_{t+1} = high | S_t = high, A_t = search) = \alpha$</li>
+<li>$p(S_{t+1} = low | S_t = high, A_t = search) = 1 − \alpha$</li>
+</ul>
+</li>
+</ul>
+<p>And we can have some experience in this example as in the following picture.</p>
+<center>
+<img src="https://dibbla.space/bed/joplin/clean_robot_example.png" width=550>
+</center>
+<p>Notice the low-search in row 3 and row 4. They are the same $(s, a)$. If you consider the first definition of MDP above, you can have $p(-3,high|low,search)=1-\beta$ and $p(r_{search,low}|low,search)=\beta$. Or, you can have $r(low,search)=(1-\beta)(-3)+\beta r_{search}$, which is an expectation of taking search when battery is low.</p>
+<h2 id="objective-in-mdps">Objective in MDPs<a hidden class="anchor" aria-hidden="true" href="#objective-in-mdps">#</a></h2>
+<p>We can have different objectives: undiscounted return, discounted return and average return.</p>
+<p><strong>Discounted Return</strong> is just a discounted summation:</p>
+<p>$$G_t=R_{t+1} + \gamma R_{t+2}+\dots=\sum^{T-t-1}_{k=0}\gamma^k R_{t+k+1}$$</p>
+<p><strong>Average Return</strong> takes the other form:</p>
+<p>$$G_t=\frac{1}{T-t-1}(R_{t+1} + R_{t+1}+\dots)=\frac{1}{T-t-1}\sum^{T-t-1}_{k=0} R_{t+k+1}$$</p>
+<p>The discounted reward balances the importance attached to immediate rewards and future rewards. For example, if $\gamma=0$, then we only cares the immediate reward. And $\gamma$ close the 1 leads to far-sighted evaluation. It is mathematically convenient to have discount factor and avoids the infinite reward in cyclic Markov processes.</p>
+<p>The agent&rsquo;s goal is to maximize the <em>(expected)</em> return $G_t$ by using certain policy. A policy is $\pi:S\times A\rightarrow [0,1]$. It is the probability of taking an action in certain state.</p>
+<h2 id="value-functions-and-optimal-values">Value Functions and Optimal Values<a hidden class="anchor" aria-hidden="true" href="#value-functions-and-optimal-values">#</a></h2>
+<ul>
+<li>The value function gives the long-term value of state $s$:
+<ul>
+<li>$v_{\pi}(s)=\mathbb{E}[G_t|S_t=s,\pi]$</li>
+</ul>
+</li>
+<li>We also defined the state-action value:
+<ul>
+<li>$q_\pi(s,a)=\mathbb{E}[G_t|S_t=s,A_t=a,\pi]$</li>
+</ul>
+</li>
+<li>Noted that for any state, $v_{\pi}(s)=\sum_{a}\pi(a|s)q_\pi (s,a)=\mathbb{E}[q_\pi(S_t,A_t)|S_t=s,\pi]$</li>
+</ul>
+<p>If we look over all the policies, we can find a maximum value function over them. That is what we called as optimal value function:</p>
+<p>$$v^*(s)=max_{\pi}v_\pi(s)$$</p>
+<p>Also, we can find a optimal state-action value function:</p>
+<p>$$q^*(s,a)=max_{\pi}q_\pi(s,a)$$</p>
+<p>Optimal value functions defines the best possible performance in a MDP. And MDP is <em>solved</em> if they are found. Based on value functions, we can also defined a <strong>partial ordering</strong> over policies that:
+$$\pi\geq\pi&rsquo; \iff v_\pi(s)\geq v_{\pi&rsquo;}(s),\forall s$$</p>
+<p>And we have a Optimal Policy Theorem:</p>
+<blockquote>
+<p><strong>Theorem</strong>: for any Markov decision process</p>
+<ul>
+<li>There exists an optimal policy $\pi^*$ is better than or equal to all other policies, and can be not unique</li>
+<li>All optimal policies achieve the optimal value function</li>
+<li>All optimal policies achieve the optimal state-action function</li>
+</ul>
+</blockquote>
+<p>One easy way to get an optimal function is to act greedily with optimal state-action function, i.e. $q^*$.</p>
+<h2 id="bellman-equations">Bellman Equations<a hidden class="anchor" aria-hidden="true" href="#bellman-equations">#</a></h2>
+<p>Bellman equations describes the recursive nature of the value function and state-value function.</p>
+<p>As for value function:
+$$
+\begin{align}
+v_\pi(s) &amp;= \mathbb{E}[R_{t+1}+\gamma G_{t+1}|S_t=s,\pi] \newline
+&amp;=\mathbb{E}[R_{t+1}+\gamma v_\pi(S_{t+1})|S_t=s,A_t\sim\pi(S_t)] \newline
+&amp;= \sum_{a} \pi(a|s)\sum_{r}\sum_{s&rsquo;}p(r,s&rsquo;|s,a)(r+\gamma v_\pi(s&rsquo;))
+\end{align}
+$$</p>
+<p>The last step just explicitly write down the expectation: for all the possible actions chosen by the policy, calculate the expected $r$ and $v_\pi(s)$ with the joint probability.</p>
+<p>As for state-value function, similarly:
+$$
+\begin{align}
+q_\pi(s,a)&amp;=\mathbb{E}[R_{t+1}+\gamma v_\pi(S_{t+1})|S_t=s,A_t=a] \newline
+&amp;=\mathbb{E}[R_{t+1}+\gamma q(S_{t+1},A_{t+1})|S_t=s,A_t=a] \newline
+&amp;=\sum_r \sum_{s&rsquo;} p(r,s&rsquo;|s,a)(r+\gamma \sum_{a&rsquo;}\pi(a&rsquo;|s&rsquo;)q_\pi (s&rsquo;,a&rsquo;))
+\end{align}
+$$</p>
+<p>For the optimal case, we can also write Bellman Optimal Equation:
+$$
+\begin{align}
+v^*(s)&amp;=max_a[r(s,a)+\gamma \sum_{s&rsquo;} p(s&rsquo;|a,s) v^*(s&rsquo;)] \newline
+q^*(s,a)&amp;=r(s,a)+\gamma\sum_{s&rsquo;} p(s&rsquo;|s,a)max_{a&rsquo;\in A}\ q^*(s&rsquo;,a&rsquo;)
+\end{align}
+$$</p>
+<p>Some intuition of the $q$ is that, after taking the best action now, we can still pick the optimal value ever after.</p>
+<h2 id="solutions-with-bellman-equation">Solutions with Bellman Equation<a hidden class="anchor" aria-hidden="true" href="#solutions-with-bellman-equation">#</a></h2>
+<p>There are 2 kind of problems in RL:</p>
+<ol>
+<li>Estimating $v_\pi$ or $q_\pi$. This is called policy evaluation or prediction.
+<ol>
+<li>Given a policy, what is my expected return under that policy?</li>
+<li>What is my expected return if I do &hellip;?</li>
+</ol>
+</li>
+<li>Control:
+<ol>
+<li>What is the optimal way of behaving? What is the optimal value?</li>
+<li>How should I do to maximize the return &hellip;?</li>
+</ol>
+</li>
+</ol>
+<p>In small MDPs, we can have a linear equation solution to solve the value function.</p>
+<p>$$\boldsymbol{v}=\boldsymbol{r}^{\pi}+\gamma \boldsymbol{P}^\pi \boldsymbol{v}$$</p>
+<p>where
+$$
+v_i=v(s_i) \newline
+r_i^\pi=\mathbb{E}[R_{t+1}|S_t=s_i,A_t\sim \pi(S_t)] \newline
+P_{ij}^\pi = p(s_j|s_i)
+$$</p>
+<p>However, solving the problem has computational complexity $O(|S|^3)$, so we can only use it in small MDPs. For larger problems, we can use other iterative methods including Dynamic Programming, Monte-Carlo evaluation, Temporal-Difference Learning, etc.</p>
+<h2 id="solving-the-bellman-optimal-equation">Solving the Bellman Optimal Equation<a hidden class="anchor" aria-hidden="true" href="#solving-the-bellman-optimal-equation">#</a></h2>
+<p>The Bellman optimality equation is non-linear. So we cannot use the direct solution above. However, many other methods can be applied:</p>
+<ul>
+<li>Use models/Dynamic Programming
+<ul>
+<li>Value Iteration</li>
+<li>Policy Iteration</li>
+</ul>
+</li>
+<li>Using Samples
+<ul>
+<li>Monte Carlo</li>
+<li>Q-Learning</li>
+<li>Sarsa</li>
+</ul>
+</li>
+</ul>
+<p>Here we mainly focus on dynamic programming.</p>
+<blockquote>
+<p>Dynamic programming refers to a collection of algorithms that can be used to compute optimal policies given a perfect model of environment as a MDP. <strong>Sutton &amp; Barto 2018</strong></p>
+</blockquote>
+<p>All such methods consists of 2 parts: policy evaluation &amp; policy improvement.</p>
+<h2 id="policy-evaluation--improvement">Policy Evaluation &amp; Improvement<a hidden class="anchor" aria-hidden="true" href="#policy-evaluation--improvement">#</a></h2>
+<p>As we have $v_{\pi}(s)=\mathbb{E}[G_t|S_t=s,\pi]$, we now turn it into an update:
+$$\forall s:v_{k+1}(s)\leftarrow \mathbb{E}[R_{t+1}+\gamma v_k(S_{t+1})|s,\pi]$$</p>
+<p>This always converge if $\gamma$ is less than 1. We update until $v_k=v_{k+1}$. And we can use the evaluation to improve our policy by greedily choose the best evaluated action.</p>
+<p>This is what we called as policy iteration.</p>
+<p>We also have value iteration from the perspective of Bellman Optimality Equation with the update:</p>
+<p>$$\forall s,v_{k+1}(s)\leftarrow max_a \mathbb{E}[R_{t+1}+\gamma v_k(S_{t+1})|S_t=s,A_t=a]$$</p>
+<p>This is equivalent to policy iteration, with k = 1 step of policy evaluation between each two (greedy) policy improvement steps</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">Problem</th>
+<th style="text-align:center">Bellman Equation</th>
+<th style="text-align:center">Algorithm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Prediction</td>
+<td style="text-align:center">Bellman Expectation Equation</td>
+<td style="text-align:center">Iterative Policy Evaluation</td>
+</tr>
+<tr>
+<td style="text-align:center">Control</td>
+<td style="text-align:center">Bellman Expectation Equation + (Greedy) Policy Improvement</td>
+<td style="text-align:center">Policy Iteration</td>
+</tr>
+<tr>
+<td style="text-align:center">Control</td>
+<td style="text-align:center">Bellman Optimality Equation</td>
+<td style="text-align:center">Value Iteration</td>
+</tr>
+</tbody>
+</table>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/rl/">RL</a></li>
+      <li><a href="http://localhost:1313/tags/reinforcement-learning/">Reinforcement Learning</a></li>
+      <li><a href="http://localhost:1313/tags/machine-learning/">Machine Learning</a></li>
+      <li><a href="http://localhost:1313/tags/note/">Note</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/">
+    <span class="title">« Prev</span>
+    <br>
+    <span>RL note 3: Theoretical Foundation of DP</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/learn_notes/note_for_rl/bandit_explr_exploit/">
+    <span class="title">Next »</span>
+    <br>
+    <span>RL note 1: Bandit, Exploration &amp; Exploitation</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

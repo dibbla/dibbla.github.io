@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Hanabi Paper List | Dibbla.Space</title>
+<meta name="keywords" content="Reinforcement Learning, RL, Hanabi, Paper List">
+<meta name="description" content="Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
+Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
+Survey The Hanabi challenge: A new frontier for AI research Check here
+The 2018 Hanabi Competition Check here
+MCTS Re-determinizing MCTS in Hanabi Check here">
+<meta name="author" content="Dibbla">
+<link rel="canonical" href="http://localhost:1313/posts/papers/hanabi_paper_list/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/papers/hanabi_paper_list/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript>
+  
+
+<meta property="og:title" content="Hanabi Paper List" />
+<meta property="og:description" content="Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
+Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
+Survey The Hanabi challenge: A new frontier for AI research Check here
+The 2018 Hanabi Competition Check here
+MCTS Re-determinizing MCTS in Hanabi Check here" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="http://localhost:1313/posts/papers/hanabi_paper_list/" />
+<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
+<meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2022-07-16T22:46:22+08:00" />
+<meta property="article:modified_time" content="2022-07-16T22:46:22+08:00" />
+
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
+<meta name="twitter:title" content="Hanabi Paper List"/>
+<meta name="twitter:description" content="Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
+Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
+Survey The Hanabi challenge: A new frontier for AI research Check here
+The 2018 Hanabi Competition Check here
+MCTS Re-determinizing MCTS in Hanabi Check here"/>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "http://localhost:1313/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Papers \u0026 Blogs",
+      "item": "http://localhost:1313/posts/papers/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Hanabi Paper List",
+      "item": "http://localhost:1313/posts/papers/hanabi_paper_list/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Hanabi Paper List",
+  "name": "Hanabi Paper List",
+  "description": "Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.\nTheoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.\nSurvey The Hanabi challenge: A new frontier for AI research Check here\nThe 2018 Hanabi Competition Check here\nMCTS Re-determinizing MCTS in Hanabi Check here",
+  "keywords": [
+    "Reinforcement Learning", "RL", "Hanabi", "Paper List"
+  ],
+  "articleBody": " Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.\nTheoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.\nSurvey The Hanabi challenge: A new frontier for AI research Check here\nThe 2018 Hanabi Competition Check here\nMCTS Re-determinizing MCTS in Hanabi Check here\nInformation Set Monte Carlo Tree Search Where the IS-MCTS was proposed. Check here\nMulti-objective Monte-Carlo Tree Search This actually fails in Hanabi. Check here\nMonte-Carlo tree search for constrained POMDPs Check here\nEvaluating and modelling Hanabi-playing agents Check here\nLearning a protocol / Recent Advance Communicating via Markov Decision Processes Check here\nOff-Belief Learning By Foerster. Check here\n“Other-Play” for Zero-Shot Coordination Check here\nMulti-agent common knowledge reinforcement learning Check here\n",
+  "wordCount" : "141",
+  "inLanguage": "en",
+  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2022-07-16T22:46:22+08:00",
+  "dateModified": "2022-07-16T22:46:22+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "Dibbla"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://localhost:1313/posts/papers/hanabi_paper_list/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Dibbla.Space",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "http://localhost:1313/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch"><li>|</li>
+                    <li>
+                        <a href="http://localhost:1313/zh/" title="中文"
+                            aria-label="中文">中文</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
+                    <span>CheatSheet</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts" title="Post">
+                    <span>Post</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/series" title="Series">
+                    <span>Series</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/">Posts</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/papers/">Papers &amp; Blogs</a></div>
+    <h1 class="post-title entry-hint-parent">
+      Hanabi Paper List
+    </h1>
+    <div class="post-meta"><span title='2022-07-16 22:46:22 +0800 HKT'>July 16, 2022</span>&nbsp;·&nbsp;Dibbla
+
+</div>
+  </header> 
+  <div class="post-content"><blockquote>
+<p>Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.</p>
+</blockquote>
+<h2 id="theoretical-method">Theoretical Method<a hidden class="anchor" aria-hidden="true" href="#theoretical-method">#</a></h2>
+<h3 id="playing-hanabi-near-optimally">Playing Hanabi Near-Optimally<a hidden class="anchor" aria-hidden="true" href="#playing-hanabi-near-optimally">#</a></h3>
+<p>This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check <a href="https://link.springer.com/content/pdf/10.1007/978-3-319-71649-7.pdf">here</a>.</p>
+<h2 id="survey">Survey<a hidden class="anchor" aria-hidden="true" href="#survey">#</a></h2>
+<h3 id="the-hanabi-challenge-a-new-frontier-for-ai-research">The Hanabi challenge: A new frontier for AI research<a hidden class="anchor" aria-hidden="true" href="#the-hanabi-challenge-a-new-frontier-for-ai-research">#</a></h3>
+<p>Check <a href="https://www.sciencedirect.com/science/article/pii/S0004370219300116">here</a></p>
+<h3 id="the-2018-hanabi-competition">The 2018 Hanabi Competition<a hidden class="anchor" aria-hidden="true" href="#the-2018-hanabi-competition">#</a></h3>
+<p>Check <a href="https://ieeexplore.ieee.org/abstract/document/8848008?casa_token=xkI6NWOVPGsAAAAA:P0LkoY_81IPvcY_j5aYEI_WFMPLZx_FiCtRWPKkK-9sW2sGGLxxreF8hcp4NnW3i9GzdfvQG7hoc21g">here</a></p>
+<h2 id="mcts">MCTS<a hidden class="anchor" aria-hidden="true" href="#mcts">#</a></h2>
+<h3 id="re-determinizing-mcts-in-hanabi">Re-determinizing MCTS in Hanabi<a hidden class="anchor" aria-hidden="true" href="#re-determinizing-mcts-in-hanabi">#</a></h3>
+<p>Check <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8848097">here</a></p>
+<h3 id="information-set-monte-carlo-tree-search">Information Set Monte Carlo Tree Search<a hidden class="anchor" aria-hidden="true" href="#information-set-monte-carlo-tree-search">#</a></h3>
+<p>Where the IS-MCTS was proposed.
+Check <a href="https://ieeexplore.ieee.org/abstract/document/6203567?casa_token=2GnJdFD6gCQAAAAA:LI8tDx0KSKbFapxoUqe3ngvAw2IuRLoceIUatKpGc1c6z36U0IPLyUlfeaKtyt8Fcq3mnUCJvxh0ACk">here</a></p>
+<h3 id="multi-objective-monte-carlo-tree-search">Multi-objective Monte-Carlo Tree Search<a hidden class="anchor" aria-hidden="true" href="#multi-objective-monte-carlo-tree-search">#</a></h3>
+<p>This actually fails in Hanabi.
+Check <a href="https://proceedings.mlr.press/v25/wang12b.html">here</a></p>
+<h3 id="monte-carlo-tree-search-for-constrained-pomdps">Monte-Carlo tree search for constrained POMDPs<a hidden class="anchor" aria-hidden="true" href="#monte-carlo-tree-search-for-constrained-pomdps">#</a></h3>
+<p>Check <a href="https://proceedings.neurips.cc/paper/2018/hash/54c3d58c5efcf59ddeb7486b7061ea5a-Abstract.html">here</a></p>
+<h3 id="evaluating-and-modelling-hanabi-playing-agents">Evaluating and modelling Hanabi-playing agents<a hidden class="anchor" aria-hidden="true" href="#evaluating-and-modelling-hanabi-playing-agents">#</a></h3>
+<p>Check <a href="https://ieeexplore.ieee.org/abstract/document/7969465?casa_token=efw8NfcHDykAAAAA:uAthr4Yw11E97eERtFLGiPXAs0sbj7AU_B_XbYeBgMlfdVZgPuXh-NuwbBPTcOL7-m4gG0lpjC-8D9I">here</a></p>
+<h2 id="learning-a-protocol--recent-advance">Learning a protocol / Recent Advance<a hidden class="anchor" aria-hidden="true" href="#learning-a-protocol--recent-advance">#</a></h2>
+<h3 id="communicating-via-markov-decision-processes">Communicating via Markov Decision Processes<a hidden class="anchor" aria-hidden="true" href="#communicating-via-markov-decision-processes">#</a></h3>
+<p>Check <a href="https://arxiv.org/abs/2107.08295">here</a></p>
+<h3 id="off-belief-learning">Off-Belief Learning<a hidden class="anchor" aria-hidden="true" href="#off-belief-learning">#</a></h3>
+<p>By Foerster.
+Check <a href="https://proceedings.mlr.press/v139/hu21c.html">here</a></p>
+<h3 id="other-play-for-zero-shot-coordination">“Other-Play” for Zero-Shot Coordination<a hidden class="anchor" aria-hidden="true" href="#other-play-for-zero-shot-coordination">#</a></h3>
+<p>Check <a href="https://proceedings.mlr.press/v119/hu20a.html">here</a></p>
+<h3 id="multi-agent-common-knowledge-reinforcement-learning">Multi-agent common knowledge reinforcement learning<a hidden class="anchor" aria-hidden="true" href="#multi-agent-common-knowledge-reinforcement-learning">#</a></h3>
+<p>Check <a href="https://proceedings.neurips.cc/paper/2019/hash/f968fdc88852a4a3a27a81fe3f57bfc5-Abstract.html">here</a></p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/reinforcement-learning/">Reinforcement Learning</a></li>
+      <li><a href="http://localhost:1313/tags/rl/">RL</a></li>
+      <li><a href="http://localhost:1313/tags/hanabi/">Hanabi</a></li>
+      <li><a href="http://localhost:1313/tags/paper-list/">Paper List</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/">
+    <span class="title">« Prev</span>
+    <br>
+    <span>Compute Gradient for Matrix</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial3-1/">
+    <span class="title">Next »</span>
+    <br>
+    <span>Tutorial 3-1: RNN</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

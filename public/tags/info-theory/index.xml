@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Info Theory on Dibbla.Space</title>
+    <link>http://localhost:1313/tags/info-theory/</link>
+    <description>Recent content in Info Theory on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 27 Feb 2023 09:41:52 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/info-theory/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Mini Scribe for FCT &amp; MEC</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_ml/fct_n_mec/</link>
+      <pubDate>Mon, 27 Feb 2023 09:41:52 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/fct_n_mec/</guid>
+      <description>This is a scribe of CS294 082 by Prof. Gerald Friedland from UC Berkeley
+The Idea of Function Counting Theorem First we start with Function Counting Theorem (Cover&amp;rsquo;s Theorem, Thomas M. Cover 1965). For example, we have a 2-dimensional space with 4 points. We have multiple ways to linearly separate these points:
+Look at $l_5$, it separates $x_1$, $x_4$ on the left side and $x_2$, $x_3$ on the right side.</description>
+    </item>
+    <item>
+      <title>Entropy and Mutual Info</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</link>
+      <pubDate>Mon, 19 Sep 2022 19:21:17 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</guid>
+      <description>Reference: Here, which is a well-written introduction to both concepts.
+Entropy &amp;ldquo;The entropy of a random variable is a function which attempts to characterize the “unpredictability” of a random variable.&amp;rdquo; The unpredictability is both related to the frequency and the number of outcomes. A fair 666-sided die is more unpredictable than 6-sided die. But if we cheat on 666-sided one by making the side with number 1 super heavy, we may then find the 666-sided die more predictable.</description>
+    </item>
+  </channel>
+</rss>

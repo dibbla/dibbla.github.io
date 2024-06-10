@@ -1,0 +1,159 @@
+baseURL: "https://dibbla.space"
+title: "Dibbla.Space"
+paginate: 5
+theme: "PaperMod"
+enableInlineShortcodes: true
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+enableEmoji: true
+pygmentsUseClasses: true
+
+minify:
+  disableXML: true
+
+languages:
+  en:
+    languageName: "English"
+    weight: 1
+    taxonomies:
+      category: "categories"
+      tag: "tags"
+      series: "series"
+    menu:
+      main:
+        - name: "Series"
+          url: "series"
+          weight: 9
+        - name: "About"
+          url: "about/"
+          weight: 8
+        - name: "Post"
+          url: "/posts"
+          weight: 9
+        - name: "CheatSheet"
+          url: "/posts/cheating_sheet"
+          weight: 9
+        - name: "Search"
+          url: "search/"
+          weight: 10
+        - name: "Tags"
+          url: "tags/"
+          weight: 10
+        - name: "Categories"
+          url: "categories/"
+          weight: 10
+
+  zh:
+    languageName: "中文"
+    weight: 1
+    taxonomies:
+      category: "类别"
+      tag: "标签"
+      series: "系列"
+    menu:
+      main:
+        - name: "关于"
+          url: "about/"
+          weight: 8
+        - name: "搜索"
+          url: "search/"
+          weight: 10
+
+outputs:
+  home: 
+    - "HTML"
+    - "RSS"
+    - "JSON"
+
+params:
+  env: "production"
+  description: "Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod"
+  author: "Dibbla"
+  defaultTheme: "auto"
+  math: true
+  mermaid: true
+  mathjax: false
+  ShowShareButtons: false
+  ShowReadingTime: false
+  displayFullLangName: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: false
+  ShowToc: false
+  images: ["papermod-cover.png"]
+
+  profileMode:
+    enabled: false
+    title: "Dibbla"
+    imageUrl: "#"
+    imageTitle: "my image"
+    buttons:
+      - name: "Archives"
+        url: "archives"
+      - name: "Tags"
+        url: "tags"
+      - name: "Tags"
+        url: "tags"
+
+  homeInfoParams:
+    Title: "Welcome!"
+    Content: |
+      <p style="font-size: 18px"><strong>Hi👋</strong>, welcome to Dibbla's space!</p>
+      <br/>
+      <p style="font-size: 18px">I'm Dibbla and this is my blog. <br />
+      My journey in Machine Learning (ML) has been greatly benefited by the open-source community, which is why I share my ideas and take notes here with the hope that you find them interesting and helpful. Most of what I post here is about ML.</p>
+      <br/>
+      <p style="font-size: 18px">If you want to know more about me, please visit the <a href="http://dibbla.space/about">About</a> section.</p>
+      <p style="font-size: 18px">If you want to talk to me, please email me via dibblax + [regular gmail suffix].</p>
+      <br/>
+      <p style="font-size: 18px">May the Force be with us to make the agents work!</p>
+
+  socialIcons:
+    - name: "github"
+      url: "https://github.com/dibbla"
+    - name: "twitter"
+      url: "https://twitter.com/DibblaX"
+    - name: "Discord"
+      url: "https://discordapp.com/users/1060700662209454131"
+
+# Uncomment below sections if needed
+# editPost:
+#   URL: "https://github.com/adityatelange/hugo-PaperMod/tree/exampleSite/content"
+#   Text: "Suggest Changes"
+#   appendFilePath: true
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+  highlight:
+    noClasses: false
+
+privacy:
+  vimeo:
+    disabled: false
+    simple: true
+
+  twitter:
+    disabled: false
+    enableDNT: true
+    simple: true
+
+  instagram:
+    disabled: false
+    simple: true
+
+  youtube:
+    disabled: false
+    privacyEnhanced: true
+
+services:
+  instagram:
+    disableInlineCSS: true
+
+  twitter:
+    disableInlineCSS: true

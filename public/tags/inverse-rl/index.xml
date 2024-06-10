@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Inverse RL on Dibbla.Space</title>
+    <link>http://localhost:1313/tags/inverse-rl/</link>
+    <description>Recent content in Inverse RL on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 25 Oct 2022 22:21:21 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/inverse-rl/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Notes on Generalization/Cross-Embodiment Experiments</title>
+      <link>http://localhost:1313/posts/papers/notes_on_gen_xembody_exps/</link>
+      <pubDate>Tue, 25 Oct 2022 22:21:21 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/notes_on_gen_xembody_exps/</guid>
+      <description>In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
+This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
+As for current AIRL methods:
+However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.</description>
+    </item>
+    <item>
+      <title>Generalization &amp; Imitation Learning: IRL Identifiability Part1</title>
+      <link>http://localhost:1313/posts/papers/gen_n_imitation_irl_identifiability_1/</link>
+      <pubDate>Fri, 30 Sep 2022 17:32:51 +0800</pubDate>
+      <guid>http://localhost:1313/posts/papers/gen_n_imitation_irl_identifiability_1/</guid>
+      <description>Paper reference
+Paper1: Towards Resolving Unidentifiability in Inverse Reinforcement Learning HERE
+Paper2: Identifiability in inverse reinforcement learning HERE
+Paper3: Identifiability and generalizability from multiple experts in Inverse Reinforcement Learning HERE
+This papers are quite theoretical and not so easy to read. But they, at least for me, reveals something to do with generalization.
+Preliminaries: IRL &amp;amp; Identifiability IRL, as a subset of Imitation Learning, aims to recover the reward function of certain MDP, given the reward-free environment $E$ and an optimal agent policy $\pi$.</description>
+    </item>
+  </channel>
+</rss>
