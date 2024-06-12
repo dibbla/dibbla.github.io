@@ -104,18 +104,16 @@ params:
       <p style="font-size: 18px"><strong>Hi👋</strong>, welcome to Dibbla's space!</p>
       <br/>
       <p style="font-size: 18px">I'm Dibbla and this is my blog. <br />
-      My journey in Machine Learning (ML) has been greatly benefited by the open-source community, which is why I share my ideas and take notes here with the hope that you find them interesting and helpful. Most of what I post here is about ML.</p>
-      <br/>
-      <p style="font-size: 18px">If you want to know more about me, please visit the <a href="http://dibbla.space/about">About</a> section.</p>
-      <p style="font-size: 18px">If you want to talk to me, please email me via dibblax + [regular gmail suffix].</p>
-      <br/>
-      <p style="font-size: 18px">May the Force be with us to make the agents work!</p>
+      I write about programming, technology, and other things that interest me. <br />
+      I hope you find something useful here. <br />
+      <br />
+      This site is under aggressive development. Maybe return later for more content. <br />
 
   socialIcons:
     - name: "github"
       url: "https://github.com/dibbla"
-    - name: "twitter"
-      url: "https://twitter.com/DibblaX"
+    - name: "x"
+      url: "https://x.com/DibblaX"
     - name: "Discord"
       url: "https://discordapp.com/users/1060700662209454131"
 
