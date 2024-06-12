@@ -2,31 +2,31 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Household Reinforcement Learning on Dibbla.Space</title>
-    <link>http://localhost:1313/posts/learn_notes/note_for_rl/</link>
+    <link>https://dibbla.github.io/posts/learn_notes/note_for_rl/</link>
     <description>Recent content in Household Reinforcement Learning on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>http://localhost:1313/papermod-cover.png</url>
-      <link>http://localhost:1313/papermod-cover.png</link>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Thu, 18 May 2023 07:17:44 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/posts/learn_notes/note_for_rl/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://dibbla.github.io/posts/learn_notes/note_for_rl/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>RL note 5: More on Model-free Prediction</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_2/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_2/</link>
       <pubDate>Thu, 18 May 2023 07:17:44 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_2/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_2/</guid>
       <description>Reference note from DeepMind
 As in the RL note 4, we have seen MC and TD and got a basic idea of how they works. Now in this note, we are going to dig deeper and see how to take the advantages from both sides.
 Batch MC vs. TD As ML guys, we love batches. In RL context, batches are not only about processing data in groups. It&amp;rsquo;s also about data amount.</description>
     </item>
     <item>
       <title>RL note 4: First Glance at Model-free Prediction</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_1/</link>
       <pubDate>Tue, 16 May 2023 07:24:49 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/mc_and_td_1/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_1/</guid>
       <description>$$ \gdef\Exp{\mathbb{E}} $$
 Reference note from DeepMind
 Let&amp;rsquo;s do a quick recap:
@@ -34,41 +34,41 @@ Reinforcement learning is the science of learning to make decisions Agents can l
     </item>
     <item>
       <title>RL note 3: Theoretical Foundation of DP</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/</link>
       <pubDate>Tue, 17 Jan 2023 07:05:07 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/</guid>
       <description>As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is &amp;amp; how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.
 Notice that this part of content has some intense math. So I will not show most proofs.</description>
     </item>
     <item>
       <title>RL note 2: MDP and Dynamic Programming</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/</link>
       <pubDate>Mon, 09 Jan 2023 13:24:16 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/</guid>
       <description>In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
 Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp;amp; 1, this note follows the structure and content from DeepMind 2021 RL series.</description>
     </item>
     <item>
       <title>RL note 1: Bandit, Exploration &amp; Exploitation</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_rl/bandit_explr_exploit/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_rl/bandit_explr_exploit/</link>
       <pubDate>Sat, 07 Jan 2023 13:29:46 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/bandit_explr_exploit/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_rl/bandit_explr_exploit/</guid>
       <description>As in the RL note 0, I reviewed some core concepts in RL. This note will focus on a more mathematical perspective of RL, which is bandit problem and several methods to balance exploration and exploitation.
 Multi-arm bandit and terminologies Let&amp;rsquo;s consider a simpler case of RL that we have only one state. So, no matter what the agent does, the state does not change and the observation stays still.</description>
     </item>
     <item>
       <title>Household DRL 0: DQN</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_rl/household_dqn/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_rl/household_dqn/</link>
       <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/household_dqn/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_rl/household_dqn/</guid>
       <description>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
 Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:</description>
     </item>
     <item>
       <title>RL Note 0: Basics</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_rl/basics/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_rl/basics/</link>
       <pubDate>Sat, 19 Nov 2022 15:04:33 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_rl/basics/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_rl/basics/</guid>
       <description>It is satisfying to build solid foundation for future research or study. Starting form this note, I&amp;rsquo;ll do a review of basic RL/DRL knowledge. The notes are organized according to, but not sticking to, DMxUCL Reinforcement Learning Lecture Series 2021. The new course is better than David Silver one as the video quality is improved. But David Silver&amp;rsquo;s notes &amp;amp; video still helps a lot. Reference and URLs can be found in following:</description>
     </item>
   </channel>

@@ -2,31 +2,23 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Dibbla.Space</title>
-    <link>http://localhost:1313/zh/</link>
+    <link>https://dibbla.github.io/zh/</link>
     <description>Recent content on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>http://localhost:1313/papermod-cover.png</url>
-      <link>http://localhost:1313/papermod-cover.png</link>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>zh</language>
-    <lastBuildDate>Tue, 28 Jun 2022 14:07:49 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/zh/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Ch Test</title>
-      <link>http://localhost:1313/zh/posts/learn_notes/note_for_ml/ch-test/</link>
-      <pubDate>Tue, 28 Jun 2022 14:07:49 +0800</pubDate>
-      <guid>http://localhost:1313/zh/posts/learn_notes/note_for_ml/ch-test/</guid>
-      <description></description>
-    </item>
+    <lastBuildDate>Tue, 28 Jun 2022 13:36:40 +0800</lastBuildDate>
+    <atom:link href="https://dibbla.github.io/zh/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>关于</title>
-      <link>http://localhost:1313/zh/about/</link>
+      <link>https://dibbla.github.io/zh/about/</link>
       <pubDate>Tue, 28 Jun 2022 13:36:40 +0800</pubDate>
-      <guid>http://localhost:1313/zh/about/</guid>
-      <description>你好，我是Dibbla 我是一名在香港中文大学（深圳）就读的本科生，并目前正在访问加州大学伯克利分校。 我的研究兴趣围绕强化学习，特别关注强化中的泛化和模仿学习。我也对机器学习模型与人类之间的交互感到好奇，并致力于开发实际可用的代理，使其具有交互性、高效性、安全性和鲁棒性。此外，我还对机器人、游戏、前端开发和机器学习中的生成任务有浓厚的兴趣。
-目前，我很幸运能在香港中文大学（深圳）有王趵翔教授指导我的研究，并且我还与香港中文大学（深圳）的董婧密切合作。</description>
+      <guid>https://dibbla.github.io/zh/about/</guid>
+      <description>你好，我是Dibbla 我感兴趣于让事情运转起来。</description>
     </item>
   </channel>
 </rss>

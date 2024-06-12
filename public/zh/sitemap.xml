@@ -2,85 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/zh/posts/learn_notes/note_for_ml/ch-test/</loc>
-    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/zh/</loc>
+    <loc>https://dibbla.github.io/zh/</loc>
     <lastmod>2022-06-28T14:07:49+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/"
+                href="https://dibbla.github.io/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="http://localhost:1313/zh/"
+                href="https://dibbla.github.io/zh/"
                 />
   </url><url>
-    <loc>http://localhost:1313/zh/posts/</loc>
+    <loc>https://dibbla.github.io/zh/posts/</loc>
     <lastmod>2022-06-28T14:07:49+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/posts/"
+                href="https://dibbla.github.io/posts/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="http://localhost:1313/zh/posts/"
+                href="https://dibbla.github.io/zh/posts/"
                 />
   </url><url>
-    <loc>http://localhost:1313/zh/%E6%A0%87%E7%AD%BE/</loc>
-    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/zh/%E6%A0%87%E7%AD%BE/%E6%B5%8B%E8%AF%95/</loc>
-    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/zh/%E7%B1%BB%E5%88%AB/%E6%B5%8B%E8%AF%95%E7%B1%BB%E5%88%AB/</loc>
-    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/zh/%E7%B1%BB%E5%88%AB/</loc>
-    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/zh/posts/learn_notes/note_for_ml/</loc>
+    <loc>https://dibbla.github.io/zh/posts/learn_notes/note_for_ml/</loc>
     <lastmod>2022-06-28T13:42:16+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/posts/learn_notes/note_for_ml/"
+                href="https://dibbla.github.io/posts/learn_notes/note_for_ml/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="http://localhost:1313/zh/posts/learn_notes/note_for_ml/"
+                href="https://dibbla.github.io/zh/posts/learn_notes/note_for_ml/"
                 />
   </url><url>
-    <loc>http://localhost:1313/zh/about/</loc>
+    <loc>https://dibbla.github.io/zh/about/</loc>
     <lastmod>2022-06-28T13:36:40+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/about/"
+                href="https://dibbla.github.io/about/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="http://localhost:1313/zh/about/"
+                href="https://dibbla.github.io/zh/about/"
                 />
   </url><url>
-    <loc>http://localhost:1313/zh/search/</loc>
+    <loc>https://dibbla.github.io/zh/%E6%A0%87%E7%AD%BE/</loc>
+  </url><url>
+    <loc>https://dibbla.github.io/zh/%E7%B1%BB%E5%88%AB/</loc>
+  </url><url>
+    <loc>https://dibbla.github.io/zh/search/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/search/"
+                href="https://dibbla.github.io/search/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="http://localhost:1313/zh/search/"
+                href="https://dibbla.github.io/zh/search/"
                 />
   </url><url>
-    <loc>http://localhost:1313/zh/%E7%B3%BB%E5%88%97/</loc>
+    <loc>https://dibbla.github.io/zh/%E7%B3%BB%E5%88%97/</loc>
   </url>
 </urlset>

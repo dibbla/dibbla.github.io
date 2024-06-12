@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
@@ -10,16 +10,16 @@
 <meta name="description" content="In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
 Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series.">
 <meta name="author" content="Dibbla">
-<link rel="canonical" href="http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/">
+<link rel="canonical" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://dibbla.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://dibbla.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://dibbla.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://dibbla.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://dibbla.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/">
+<link rel="alternate" hreflang="en" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/">
 <noscript>
     <style>
         #theme-toggle,
@@ -60,7 +60,16 @@ Formalize the problem in full sequential problem Methods used given the true mod
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js" integrity="sha384-g7c+Jr9ZivxKLnZTDUhnkOnsh30B4H0rpLUpJ4jAIKs4fnJI+sEnkvrMWph2EDg4" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQFJfxn0IYznZYonOWZ644AWYC+Pt2cHqMaRhXVrursRwvLnLaebdGIlYNa" crossorigin="anonymous"
-    onload="renderMathInElement(document.body);"></script>
+onload="renderMathInElement(document.body, 
+{
+          delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '\\[', right: '\\]', display: true},
+              {left: '$', right: '$', display: false},
+              {left: '\\(', right: '\\)', display: false}
+          ]
+      }
+);"></script>
 
   
 
@@ -68,8 +77,8 @@ Formalize the problem in full sequential problem Methods used given the true mod
 <meta property="og:description" content="In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
 Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/" />
-<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
+<meta property="og:url" content="https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/" />
+<meta property="og:image" content="https://dibbla.github.io/papermod-cover.png" />
 <meta property="article:section" content="posts" />
 <meta property="article:published_time" content="2023-01-09T13:24:16+08:00" />
 <meta property="article:modified_time" content="2023-01-09T13:24:16+08:00" />
@@ -77,7 +86,7 @@ Formalize the problem in full sequential problem Methods used given the true mod
 
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
+<meta name="twitter:image" content="https://dibbla.github.io/papermod-cover.png" />
 <meta name="twitter:title" content="RL note 2: MDP and Dynamic Programming"/>
 <meta name="twitter:description" content="In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
 Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series."/>
@@ -92,25 +101,25 @@ Formalize the problem in full sequential problem Methods used given the true mod
       "@type": "ListItem",
       "position":  1 ,
       "name": "Posts",
-      "item": "http://localhost:1313/posts/"
+      "item": "https://dibbla.github.io/posts/"
     }, 
     {
       "@type": "ListItem",
       "position":  2 ,
       "name": "Notes",
-      "item": "http://localhost:1313/posts/learn_notes/"
+      "item": "https://dibbla.github.io/posts/learn_notes/"
     }, 
     {
       "@type": "ListItem",
       "position":  3 ,
       "name": "Household Reinforcement Learning",
-      "item": "http://localhost:1313/posts/learn_notes/note_for_rl/"
+      "item": "https://dibbla.github.io/posts/learn_notes/note_for_rl/"
     }, 
     {
       "@type": "ListItem",
       "position":  4 ,
       "name": "RL note 2: MDP and Dynamic Programming",
-      "item": "http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/"
+      "item": "https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/"
     }
   ]
 }
@@ -128,7 +137,7 @@ Formalize the problem in full sequential problem Methods used given the true mod
   "articleBody": "In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:\nFormalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 \u0026 1, this note follows the structure and content from DeepMind 2021 RL series. In the Lecture 3, Diana Borsa includes many examples and it would be great if readers can watch them and have a hands-on experience.\nMDPs As we have seen in the RL note 0, there is an interaction between the agent and the world. For now, we would take a simpler assumption that the environment is fully observable. So, the current state contains all relevant information required. Almost all different RL problems can be formalized as MDP:\nOptimal control deals with continuous MDP POMDP can be converted to MDP Bandit is MDP with single state Now we look at the definition of the MDP:\nDefinition 1: A Markov Decision Process is a tuple $(S,A,p,\\gamma)$, where $S$ is the set of all states, $A$ is the set of all possible actions, $p(r,s’|s,a)$ is the joint probability of a reward $r$ and the next state $s’$, given a state $s$ and action $a$. $\\gamma$ is the discount factor to balance immediate \u0026 future rewards.\nSome may find the tuple without involving $r$ to be strange. Actually, we have second, equivalent definition:\nDefinition 2: A Markov Decision Process is a tuple $(S,A,p,r,\\gamma)$, where $S$ is the set of all states, $A$ is the set of all possible actions, $p(s’|s,a)$ is the probability of transitioning into $s’$ given $s$ and $a$. $r:S\\times A\\rightarrow\\mathbb{R}$ is the expected reward, achieved on a transition starting in $(s,a)$. So $r=\\mathbb{E}[R|s,a]$. And $\\gamma$ is still the discount factor.\nMDP has the so-called Markov Property that the future is independent of the past given present.\nMarkov Property: Consider a sequence of random variables, $[S_t]_{t\\in\\mathbb{N}}$, indexed by time. A state $s$ has the Markov property for state $s’\\in S$: $p(S_{t+1}=s’|S_t=s) = p(S_{t+1}=s|h_{t-1},S_t=s)$, for all possible histories.\nIn MDP, all states are assumed to have Markov property. Once you now the current state, the history can be “thrown away”.\nClean Robot Example Consider a robot that cleans soda cans Two states: high battery charge or low battery charge Actions: {wait, search} in high, {wait, search, recharge} in low Dynamics may be stochastic: $1-\\alpha$ probability to lose power. $p(S_{t+1} = high | S_t = high, A_t = search) = \\alpha$ $p(S_{t+1} = low | S_t = high, A_t = search) = 1 − \\alpha$ And we can have some experience in this example as in the following picture.\nNotice the low-search in row 3 and row 4. They are the same $(s, a)$. If you consider the first definition of MDP above, you can have $p(-3,high|low,search)=1-\\beta$ and $p(r_{search,low}|low,search)=\\beta$. Or, you can have $r(low,search)=(1-\\beta)(-3)+\\beta r_{search}$, which is an expectation of taking search when battery is low.\nObjective in MDPs We can have different objectives: undiscounted return, discounted return and average return.\nDiscounted Return is just a discounted summation:\n$$G_t=R_{t+1} + \\gamma R_{t+2}+\\dots=\\sum^{T-t-1}_{k=0}\\gamma^k R_{t+k+1}$$\nAverage Return takes the other form:\n$$G_t=\\frac{1}{T-t-1}(R_{t+1} + R_{t+1}+\\dots)=\\frac{1}{T-t-1}\\sum^{T-t-1}_{k=0} R_{t+k+1}$$\nThe discounted reward balances the importance attached to immediate rewards and future rewards. For example, if $\\gamma=0$, then we only cares the immediate reward. And $\\gamma$ close the 1 leads to far-sighted evaluation. It is mathematically convenient to have discount factor and avoids the infinite reward in cyclic Markov processes.\nThe agent’s goal is to maximize the (expected) return $G_t$ by using certain policy. A policy is $\\pi:S\\times A\\rightarrow [0,1]$. It is the probability of taking an action in certain state.\nValue Functions and Optimal Values The value function gives the long-term value of state $s$: $v_{\\pi}(s)=\\mathbb{E}[G_t|S_t=s,\\pi]$ We also defined the state-action value: $q_\\pi(s,a)=\\mathbb{E}[G_t|S_t=s,A_t=a,\\pi]$ Noted that for any state, $v_{\\pi}(s)=\\sum_{a}\\pi(a|s)q_\\pi (s,a)=\\mathbb{E}[q_\\pi(S_t,A_t)|S_t=s,\\pi]$ If we look over all the policies, we can find a maximum value function over them. That is what we called as optimal value function:\n$$v^*(s)=max_{\\pi}v_\\pi(s)$$\nAlso, we can find a optimal state-action value function:\n$$q^*(s,a)=max_{\\pi}q_\\pi(s,a)$$\nOptimal value functions defines the best possible performance in a MDP. And MDP is solved if they are found. Based on value functions, we can also defined a partial ordering over policies that: $$\\pi\\geq\\pi’ \\iff v_\\pi(s)\\geq v_{\\pi’}(s),\\forall s$$\nAnd we have a Optimal Policy Theorem:\nTheorem: for any Markov decision process\nThere exists an optimal policy $\\pi^*$ is better than or equal to all other policies, and can be not unique All optimal policies achieve the optimal value function All optimal policies achieve the optimal state-action function One easy way to get an optimal function is to act greedily with optimal state-action function, i.e. $q^*$.\nBellman Equations Bellman equations describes the recursive nature of the value function and state-value function.\nAs for value function: $$ \\begin{align} v_\\pi(s) \u0026= \\mathbb{E}[R_{t+1}+\\gamma G_{t+1}|S_t=s,\\pi] \\newline \u0026=\\mathbb{E}[R_{t+1}+\\gamma v_\\pi(S_{t+1})|S_t=s,A_t\\sim\\pi(S_t)] \\newline \u0026= \\sum_{a} \\pi(a|s)\\sum_{r}\\sum_{s’}p(r,s’|s,a)(r+\\gamma v_\\pi(s’)) \\end{align} $$\nThe last step just explicitly write down the expectation: for all the possible actions chosen by the policy, calculate the expected $r$ and $v_\\pi(s)$ with the joint probability.\nAs for state-value function, similarly: $$ \\begin{align} q_\\pi(s,a)\u0026=\\mathbb{E}[R_{t+1}+\\gamma v_\\pi(S_{t+1})|S_t=s,A_t=a] \\newline \u0026=\\mathbb{E}[R_{t+1}+\\gamma q(S_{t+1},A_{t+1})|S_t=s,A_t=a] \\newline \u0026=\\sum_r \\sum_{s’} p(r,s’|s,a)(r+\\gamma \\sum_{a’}\\pi(a’|s’)q_\\pi (s’,a’)) \\end{align} $$\nFor the optimal case, we can also write Bellman Optimal Equation: $$ \\begin{align} v^*(s)\u0026=max_a[r(s,a)+\\gamma \\sum_{s’} p(s’|a,s) v^*(s’)] \\newline q^*(s,a)\u0026=r(s,a)+\\gamma\\sum_{s’} p(s’|s,a)max_{a’\\in A}\\ q^*(s’,a’) \\end{align} $$\nSome intuition of the $q$ is that, after taking the best action now, we can still pick the optimal value ever after.\nSolutions with Bellman Equation There are 2 kind of problems in RL:\nEstimating $v_\\pi$ or $q_\\pi$. This is called policy evaluation or prediction. Given a policy, what is my expected return under that policy? What is my expected return if I do …? Control: What is the optimal way of behaving? What is the optimal value? How should I do to maximize the return …? In small MDPs, we can have a linear equation solution to solve the value function.\n$$\\boldsymbol{v}=\\boldsymbol{r}^{\\pi}+\\gamma \\boldsymbol{P}^\\pi \\boldsymbol{v}$$\nwhere $$ v_i=v(s_i) \\newline r_i^\\pi=\\mathbb{E}[R_{t+1}|S_t=s_i,A_t\\sim \\pi(S_t)] \\newline P_{ij}^\\pi = p(s_j|s_i) $$\nHowever, solving the problem has computational complexity $O(|S|^3)$, so we can only use it in small MDPs. For larger problems, we can use other iterative methods including Dynamic Programming, Monte-Carlo evaluation, Temporal-Difference Learning, etc.\nSolving the Bellman Optimal Equation The Bellman optimality equation is non-linear. So we cannot use the direct solution above. However, many other methods can be applied:\nUse models/Dynamic Programming Value Iteration Policy Iteration Using Samples Monte Carlo Q-Learning Sarsa Here we mainly focus on dynamic programming.\nDynamic programming refers to a collection of algorithms that can be used to compute optimal policies given a perfect model of environment as a MDP. Sutton \u0026 Barto 2018\nAll such methods consists of 2 parts: policy evaluation \u0026 policy improvement.\nPolicy Evaluation \u0026 Improvement As we have $v_{\\pi}(s)=\\mathbb{E}[G_t|S_t=s,\\pi]$, we now turn it into an update: $$\\forall s:v_{k+1}(s)\\leftarrow \\mathbb{E}[R_{t+1}+\\gamma v_k(S_{t+1})|s,\\pi]$$\nThis always converge if $\\gamma$ is less than 1. We update until $v_k=v_{k+1}$. And we can use the evaluation to improve our policy by greedily choose the best evaluated action.\nThis is what we called as policy iteration.\nWe also have value iteration from the perspective of Bellman Optimality Equation with the update:\n$$\\forall s,v_{k+1}(s)\\leftarrow max_a \\mathbb{E}[R_{t+1}+\\gamma v_k(S_{t+1})|S_t=s,A_t=a]$$\nThis is equivalent to policy iteration, with k = 1 step of policy evaluation between each two (greedy) policy improvement steps\nProblem Bellman Equation Algorithm Prediction Bellman Expectation Equation Iterative Policy Evaluation Control Bellman Expectation Equation + (Greedy) Policy Improvement Policy Iteration Control Bellman Optimality Equation Value Iteration ",
   "wordCount" : "1268",
   "inLanguage": "en",
-  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2023-01-09T13:24:16+08:00",
+  "image": "https://dibbla.github.io/papermod-cover.png","datePublished": "2023-01-09T13:24:16+08:00",
   "dateModified": "2023-01-09T13:24:16+08:00",
   "author":{
     "@type": "Person",
@@ -136,14 +145,14 @@ Formalize the problem in full sequential problem Methods used given the true mod
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/"
+    "@id": "https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Dibbla.Space",
     "logo": {
       "@type": "ImageObject",
-      "url": "http://localhost:1313/favicon.ico"
+      "url": "https://dibbla.github.io/favicon.ico"
     }
   }
 }
@@ -165,7 +174,7 @@ Formalize the problem in full sequential problem Methods used given the true mod
 <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <a href="https://dibbla.github.io/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -189,7 +198,7 @@ Formalize the problem in full sequential problem Methods used given the true mod
                 </button>
                 <ul class="lang-switch"><li>|</li>
                     <li>
-                        <a href="http://localhost:1313/zh/" title="中文"
+                        <a href="https://dibbla.github.io/zh/" title="中文"
                             aria-label="中文">中文</a>
                     </li>
                 </ul>
@@ -197,37 +206,37 @@ Formalize the problem in full sequential problem Methods used given the true mod
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/about/" title="About">
+                <a href="https://dibbla.github.io/about/" title="About">
                     <span>About</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
+                <a href="https://dibbla.github.io/posts/cheating_sheet" title="CheatSheet">
                     <span>CheatSheet</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts" title="Post">
+                <a href="https://dibbla.github.io/posts" title="Post">
                     <span>Post</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/series" title="Series">
+                <a href="https://dibbla.github.io/series" title="Series">
                     <span>Series</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/categories/" title="Categories">
+                <a href="https://dibbla.github.io/categories/" title="Categories">
                     <span>Categories</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                <a href="https://dibbla.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
                     <span>Search</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="Tags">
+                <a href="https://dibbla.github.io/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
@@ -238,7 +247,7 @@ Formalize the problem in full sequential problem Methods used given the true mod
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/">Posts</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/note_for_rl/">Household Reinforcement Learning</a></div>
+    <div class="breadcrumbs"><a href="https://dibbla.github.io/">Home</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/">Posts</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/learn_notes/note_for_rl/">Household Reinforcement Learning</a></div>
     <h1 class="post-title entry-hint-parent">
       RL note 2: MDP and Dynamic Programming
     </h1>
@@ -441,18 +450,18 @@ $$\forall s:v_{k+1}(s)\leftarrow \mathbb{E}[R_{t+1}+\gamma v_k(S_{t+1})|s,\pi]$$
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/rl/">RL</a></li>
-      <li><a href="http://localhost:1313/tags/reinforcement-learning/">Reinforcement Learning</a></li>
-      <li><a href="http://localhost:1313/tags/machine-learning/">Machine Learning</a></li>
-      <li><a href="http://localhost:1313/tags/note/">Note</a></li>
+      <li><a href="https://dibbla.github.io/tags/rl/">RL</a></li>
+      <li><a href="https://dibbla.github.io/tags/reinforcement-learning/">Reinforcement Learning</a></li>
+      <li><a href="https://dibbla.github.io/tags/machine-learning/">Machine Learning</a></li>
+      <li><a href="https://dibbla.github.io/tags/note/">Note</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/">
+  <a class="prev" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/">
     <span class="title">« Prev</span>
     <br>
     <span>RL note 3: Theoretical Foundation of DP</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/learn_notes/note_for_rl/bandit_explr_exploit/">
+  <a class="next" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bandit_explr_exploit/">
     <span class="title">Next »</span>
     <br>
     <span>RL note 1: Bandit, Exploration &amp; Exploitation</span>
@@ -464,7 +473,7 @@ $$\forall s:v_{k+1}(s)\leftarrow \mathbb{E}[R_{t+1}+\gamma v_k(S_{t+1})|s,\pi]$$
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2024 <a href="https://dibbla.github.io/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by

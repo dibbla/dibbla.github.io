@@ -2,22 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Statistic on Dibbla.Space</title>
-    <link>http://localhost:1313/tags/statistic/</link>
+    <link>https://dibbla.github.io/tags/statistic/</link>
     <description>Recent content in Statistic on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>http://localhost:1313/papermod-cover.png</url>
-      <link>http://localhost:1313/papermod-cover.png</link>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Mon, 19 Sep 2022 19:21:17 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/statistic/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://dibbla.github.io/tags/statistic/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Entropy and Mutual Info</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</link>
       <pubDate>Mon, 19 Sep 2022 19:21:17 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</guid>
       <description>Reference: Here, which is a well-written introduction to both concepts.
 Entropy &amp;ldquo;The entropy of a random variable is a function which attempts to characterize the “unpredictability” of a random variable.&amp;rdquo; The unpredictability is both related to the frequency and the number of outcomes. A fair 666-sided die is more unpredictable than 6-sided die. But if we cheat on 666-sided one by making the side with number 1 super heavy, we may then find the 666-sided die more predictable.</description>
     </item>
