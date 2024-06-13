@@ -1,0 +1,1 @@
+Used to store some temporary files not used in generating, but still worth saving.
