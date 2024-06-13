@@ -71,6 +71,7 @@ onload="renderMathInElement(document.body,
       }
 );"></script>
 
+
   
 
 <meta property="og:title" content="Household RL Notes" />
@@ -181,77 +182,16 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 5: More on Model-free Prediction
+    <h2 class="entry-hint-parent">Household DRL 0: DQN
     </h2>
   </header>
   <div class="entry-content">
-    <p>Reference note from DeepMind
-As in the RL note 4, we have seen MC and TD and got a basic idea of how they works. Now in this note, we are going to dig deeper and see how to take the advantages from both sides.
-Batch MC vs. TD As ML guys, we love batches. In RL context, batches are not only about processing data in groups. It’s also about data amount....</p>
+    <p>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
+Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:...</p>
   </div>
-  <footer class="entry-footer"><span title='2023-05-18 07:17:44 +0800 HKT'>May 18, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 5: More on Model-free Prediction" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_2/"></a>
+  <footer class="entry-footer"><span title='2022-12-10 01:20:30 +0800 HKT'>December 10, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Household DRL 0: DQN" href="https://dibbla.github.io/posts/learn_notes/rl_n_drl/household_dqn/"></a>
 </article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 4: First Glance at Model-free Prediction
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>$$ \gdef\Exp{\mathbb{E}} $$
-Reference note from DeepMind
-Let’s do a quick recap:
-Reinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying “solve a MDP”, we are dedicated to find the optimal value function and we can use it for optimal policy....</p>
-  </div>
-  <footer class="entry-footer"><span title='2023-05-16 07:24:49 +0800 HKT'>May 16, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 4: First Glance at Model-free Prediction" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_1/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 3: Theoretical Foundation of DP
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is &amp; how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.
-Notice that this part of content has some intense math. So I will not show most proofs....</p>
-  </div>
-  <footer class="entry-footer"><span title='2023-01-17 07:05:07 +0800 HKT'>January 17, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 3: Theoretical Foundation of DP" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 2: MDP and Dynamic Programming
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
-Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series....</p>
-  </div>
-  <footer class="entry-footer"><span title='2023-01-09 13:24:16 +0800 HKT'>January 9, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 2: MDP and Dynamic Programming" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 1: Bandit, Exploration &amp; Exploitation
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>As in the RL note 0, I reviewed some core concepts in RL. This note will focus on a more mathematical perspective of RL, which is bandit problem and several methods to balance exploration and exploitation.
-Multi-arm bandit and terminologies Let’s consider a simpler case of RL that we have only one state. So, no matter what the agent does, the state does not change and the observation stays still....</p>
-  </div>
-  <footer class="entry-footer"><span title='2023-01-07 13:29:46 +0800 HKT'>January 7, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 1: Bandit, Exploration &amp; Exploitation" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bandit_explr_exploit/"></a>
-</article>
-<footer class="page-footer">
-  <nav class="pagination">
-    <a class="next" href="https://dibbla.github.io/series/household-rl-notes/page/2/">Next&nbsp;&nbsp;»
-    </a>
-  </nav>
-</footer>
     </main>
     
 <footer class="footer">

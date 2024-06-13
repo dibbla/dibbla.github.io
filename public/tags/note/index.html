@@ -71,6 +71,7 @@ onload="renderMathInElement(document.body,
       }
 );"></script>
 
+
   
 
 <meta property="og:title" content="Note" />
@@ -181,70 +182,72 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 5: More on Model-free Prediction
+    <h2 class="entry-hint-parent">Sutton &amp; Barto Reading Note: Chapter 1-2
     </h2>
   </header>
   <div class="entry-content">
-    <p>Reference note from DeepMind
-As in the RL note 4, we have seen MC and TD and got a basic idea of how they works. Now in this note, we are going to dig deeper and see how to take the advantages from both sides.
-Batch MC vs. TD As ML guys, we love batches. In RL context, batches are not only about processing data in groups. It’s also about data amount....</p>
+    <p>I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study....</p>
   </div>
-  <footer class="entry-footer"><span title='2023-05-18 07:17:44 +0800 HKT'>May 18, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 5: More on Model-free Prediction" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_2/"></a>
+  <footer class="entry-footer"><span title='2024-06-13 16:25:43 +0800 HKT'>June 13, 2024</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Sutton &amp; Barto Reading Note: Chapter 1-2" href="https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 4: First Glance at Model-free Prediction
+    <h2 class="entry-hint-parent">Household DRL 0: DQN
     </h2>
   </header>
   <div class="entry-content">
-    <p>$$ \gdef\Exp{\mathbb{E}} $$
-Reference note from DeepMind
-Let’s do a quick recap:
-Reinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying “solve a MDP”, we are dedicated to find the optimal value function and we can use it for optimal policy....</p>
+    <p>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
+Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:...</p>
   </div>
-  <footer class="entry-footer"><span title='2023-05-16 07:24:49 +0800 HKT'>May 16, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 4: First Glance at Model-free Prediction" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_1/"></a>
+  <footer class="entry-footer"><span title='2022-12-10 01:20:30 +0800 HKT'>December 10, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Household DRL 0: DQN" href="https://dibbla.github.io/posts/learn_notes/rl_n_drl/household_dqn/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 3: Theoretical Foundation of DP
+    <h2 class="entry-hint-parent">Entropy and Mutual Info
     </h2>
   </header>
   <div class="entry-content">
-    <p>As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is &amp; how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.
-Notice that this part of content has some intense math. So I will not show most proofs....</p>
+    <p>Reference: Here, which is a well-written introduction to both concepts.
+Entropy “The entropy of a random variable is a function which attempts to characterize the “unpredictability” of a random variable.” The unpredictability is both related to the frequency and the number of outcomes. A fair 666-sided die is more unpredictable than 6-sided die. But if we cheat on 666-sided one by making the side with number 1 super heavy, we may then find the 666-sided die more predictable....</p>
   </div>
-  <footer class="entry-footer"><span title='2023-01-17 07:05:07 +0800 HKT'>January 17, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 3: Theoretical Foundation of DP" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/"></a>
+  <footer class="entry-footer"><span title='2022-09-19 19:21:17 +0800 HKT'>September 19, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Entropy and Mutual Info" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/entropy_and_mutual_info/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 2: MDP and Dynamic Programming
+    <h2 class="entry-hint-parent">Compute Gradient for Matrix
     </h2>
   </header>
   <div class="entry-content">
-    <p>In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
-Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series....</p>
+    <p>This is an additional but useful note.
+First recap the derivatives for scalars, for example: $\frac{dy}{dx} = nx^{n-1}$ for $y = x^n$. And we all know the rules for different kinds of functions/composed functions.
+Note that the derivative does not always exist.
+When we generalize derivatives to gradients, we are generalizing scalars vectors. In this case, the shape matters.
+scalar vector scalar $\frac{\partial y}{\partial x}$ $\frac{\partial y}{\partial \textbf{x}}$ scalar $\frac{\partial \textbf{y}}{\partial x}$ $\frac{\partial \textbf{y}}{\partial \textbf{x}}$ Case 1: y is scalar, x is vector $$x = [x_1,x_2,x_3,\cdots,x_n]^T$$ $$\frac{\partial y}{\partial \textbf{x}}=[\frac{\partial y}{\partial x_1},\frac{\partial y}{\partial x_2},\cdots,\frac{\partial y}{\partial x_n}]$$...</p>
   </div>
-  <footer class="entry-footer"><span title='2023-01-09 13:24:16 +0800 HKT'>January 9, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 2: MDP and Dynamic Programming" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/"></a>
+  <footer class="entry-footer"><span title='2022-08-06 23:06:51 +0800 HKT'>August 6, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Compute Gradient for Matrix" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/gradient_for_matrix/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 1: Bandit, Exploration &amp; Exploitation
+    <h2 class="entry-hint-parent">Tutorial 3-1: RNN
     </h2>
   </header>
   <div class="entry-content">
-    <p>As in the RL note 0, I reviewed some core concepts in RL. This note will focus on a more mathematical perspective of RL, which is bandit problem and several methods to balance exploration and exploitation.
-Multi-arm bandit and terminologies Let’s consider a simpler case of RL that we have only one state. So, no matter what the agent does, the state does not change and the observation stays still....</p>
+    <p>By Yinggan XU Dibbla
+This is generated by a previous courses (not included in Lee’s 2022 series), video can be found: RNN
+The RNN aims to deal with sequential inputs. We can first focus on the problem of slot filling:
+Time:______ Destination:_____
+Here, the Time and Destination are the slots. We could like to automatically fill in the slots with given sentence: I would like to fly to Taipei on Nov 2nd....</p>
   </div>
-  <footer class="entry-footer"><span title='2023-01-07 13:29:46 +0800 HKT'>January 7, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 1: Bandit, Exploration &amp; Exploitation" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bandit_explr_exploit/"></a>
+  <footer class="entry-footer"><span title='2022-07-15 15:46:11 +0800 HKT'>July 15, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Tutorial 3-1: RNN" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/hyl_tutorial3-1/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

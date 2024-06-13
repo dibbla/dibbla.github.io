@@ -71,6 +71,7 @@ onload="renderMathInElement(document.body,
       }
 );"></script>
 
+
   
 
 <meta property="og:title" content="RL" />
@@ -181,6 +182,18 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Sutton &amp; Barto Reading Note: Chapter 1-2
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study....</p>
+  </div>
+  <footer class="entry-footer"><span title='2024-06-13 16:25:43 +0800 HKT'>June 13, 2024</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Sutton &amp; Barto Reading Note: Chapter 1-2" href="https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">The Intervention-based Imitation Learning (IIL) Family
     </h2>
   </header>
@@ -194,57 +207,44 @@ DAgger Dataset Aggregation (DAgger) is a imitation learning algorithm proposed i
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 5: More on Model-free Prediction
+    <h2 class="entry-hint-parent">Household DRL 0: DQN
     </h2>
   </header>
   <div class="entry-content">
-    <p>Reference note from DeepMind
-As in the RL note 4, we have seen MC and TD and got a basic idea of how they works. Now in this note, we are going to dig deeper and see how to take the advantages from both sides.
-Batch MC vs. TD As ML guys, we love batches. In RL context, batches are not only about processing data in groups. It’s also about data amount....</p>
+    <p>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
+Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:...</p>
   </div>
-  <footer class="entry-footer"><span title='2023-05-18 07:17:44 +0800 HKT'>May 18, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 5: More on Model-free Prediction" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_2/"></a>
+  <footer class="entry-footer"><span title='2022-12-10 01:20:30 +0800 HKT'>December 10, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Household DRL 0: DQN" href="https://dibbla.github.io/posts/learn_notes/rl_n_drl/household_dqn/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 4: First Glance at Model-free Prediction
+    <h2 class="entry-hint-parent">Notes on Generalization/Cross-Embodiment Experiments
     </h2>
   </header>
   <div class="entry-content">
-    <p>$$ \gdef\Exp{\mathbb{E}} $$
-Reference note from DeepMind
-Let’s do a quick recap:
-Reinforcement learning is the science of learning to make decisions Agents can learn a policy, value function and/or a model The general problem involves taking into account time and consequences Decisions affect the reward, the agent state, and environment state In the previous notes, we have already know how to solve a known MDP. Recall that by saying “solve a MDP”, we are dedicated to find the optimal value function and we can use it for optimal policy....</p>
+    <p>In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
+This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
+As for current AIRL methods:
+However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e....</p>
   </div>
-  <footer class="entry-footer"><span title='2023-05-16 07:24:49 +0800 HKT'>May 16, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 4: First Glance at Model-free Prediction" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_1/"></a>
+  <footer class="entry-footer"><span title='2022-10-25 22:21:21 +0800 HKT'>October 25, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Notes on Generalization/Cross-Embodiment Experiments" href="https://dibbla.github.io/posts/papers/notes_on_gen_xembody_exps/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 3: Theoretical Foundation of DP
+    <h2 class="entry-hint-parent">RL generalization: Generalizable LfO via Inferring Goal Proximity
     </h2>
   </header>
   <div class="entry-content">
-    <p>As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is &amp; how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.
-Notice that this part of content has some intense math. So I will not show most proofs....</p>
+    <p>Paper Here; Official Blog Here
+Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
+Preliminaries: LfO and “Goal” idea LfO is an imitation learning setting, where we cannot access the action information of experts’ demonstrations....</p>
   </div>
-  <footer class="entry-footer"><span title='2023-01-17 07:05:07 +0800 HKT'>January 17, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 3: Theoretical Foundation of DP" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 2: MDP and Dynamic Programming
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
-Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series....</p>
-  </div>
-  <footer class="entry-footer"><span title='2023-01-09 13:24:16 +0800 HKT'>January 9, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 2: MDP and Dynamic Programming" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/"></a>
+  <footer class="entry-footer"><span title='2022-10-22 16:23:09 +0800 HKT'>October 22, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to RL generalization: Generalizable LfO via Inferring Goal Proximity" href="https://dibbla.github.io/posts/papers/generalizable_lfo_via_inferring_goal_proximity/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

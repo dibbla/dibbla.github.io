@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>RL and Deep RL on Dibbla.Space</title>
+    <link>http://localhost:1313/posts/rl_n_drl/</link>
+    <description>Recent content in RL and Deep RL on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 13 Jun 2024 16:25:43 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/posts/rl_n_drl/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Sutton &amp; Barto Reading Note: Chapter 1-2</title>
+      <link>http://localhost:1313/posts/rl_n_drl/reading_note_sutton_chap1-2/</link>
+      <pubDate>Thu, 13 Jun 2024 16:25:43 +0800</pubDate>
+      <guid>http://localhost:1313/posts/rl_n_drl/reading_note_sutton_chap1-2/</guid>
+      <description>I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study.</description>
+    </item>
+    <item>
+      <title>Household DRL 0: DQN</title>
+      <link>http://localhost:1313/posts/rl_n_drl/household_dqn/</link>
+      <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
+      <guid>http://localhost:1313/posts/rl_n_drl/household_dqn/</guid>
+      <description>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
+Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:</description>
+    </item>
+  </channel>
+</rss>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto">
 
-<head><meta charset="utf-8">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
@@ -10,16 +10,16 @@
 <meta name="description" content="As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is &amp; how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.
 Notice that this part of content has some intense math. So I will not show most proofs.">
 <meta name="author" content="Dibbla">
-<link rel="canonical" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/">
+<link rel="canonical" href="http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
-<link rel="icon" href="https://dibbla.github.io/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="https://dibbla.github.io/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://dibbla.github.io/favicon-32x32.png">
-<link rel="apple-touch-icon" href="https://dibbla.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://dibbla.github.io/safari-pinned-tab.svg">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/">
 <noscript>
     <style>
         #theme-toggle,
@@ -71,14 +71,15 @@ onload="renderMathInElement(document.body,
       }
 );"></script>
 
+
   
 
 <meta property="og:title" content="RL note 3: Theoretical Foundation of DP" />
 <meta property="og:description" content="As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is &amp; how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.
 Notice that this part of content has some intense math. So I will not show most proofs." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/" />
-<meta property="og:image" content="https://dibbla.github.io/papermod-cover.png" />
+<meta property="og:url" content="http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/" />
+<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
 <meta property="article:section" content="posts" />
 <meta property="article:published_time" content="2023-01-17T07:05:07+08:00" />
 <meta property="article:modified_time" content="2023-01-17T07:05:07+08:00" />
@@ -86,7 +87,7 @@ Notice that this part of content has some intense math. So I will not show most 
 
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://dibbla.github.io/papermod-cover.png" />
+<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
 <meta name="twitter:title" content="RL note 3: Theoretical Foundation of DP"/>
 <meta name="twitter:description" content="As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is &amp; how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.
 Notice that this part of content has some intense math. So I will not show most proofs."/>
@@ -101,25 +102,25 @@ Notice that this part of content has some intense math. So I will not show most 
       "@type": "ListItem",
       "position":  1 ,
       "name": "Posts",
-      "item": "https://dibbla.github.io/posts/"
+      "item": "http://localhost:1313/posts/"
     }, 
     {
       "@type": "ListItem",
       "position":  2 ,
       "name": "Notes",
-      "item": "https://dibbla.github.io/posts/learn_notes/"
+      "item": "http://localhost:1313/posts/learn_notes/"
     }, 
     {
       "@type": "ListItem",
       "position":  3 ,
       "name": "Household Reinforcement Learning",
-      "item": "https://dibbla.github.io/posts/learn_notes/note_for_rl/"
+      "item": "http://localhost:1313/posts/learn_notes/note_for_rl/"
     }, 
     {
       "@type": "ListItem",
       "position":  4 ,
       "name": "RL note 3: Theoretical Foundation of DP",
-      "item": "https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/"
+      "item": "http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/"
     }
   ]
 }
@@ -137,7 +138,7 @@ Notice that this part of content has some intense math. So I will not show most 
   "articleBody": "As in RL note 2, we discussed the Dynamic Programming methods for prediction and control in MDP i.e. evaluating how good the given policy is \u0026 how to perform optimally in a MDP. In this note, we are going to discuss several theoretical notations for formalizing DP methods and further discuss several properties of them.\nNotice that this part of content has some intense math. So I will not show most proofs. They can be found in the original slide.\nA super good slide for reference from Stanford, from a vector perspective.\nPreliminaries We are going to talking about several concepts first before we move to the core topic.\nNormed Vector Spaces Normed Vector Spaces is a vector space $\\mathcal{X}$ + a norm $||.||$ on the elements of $\\mathcal{X}$. Norms are defined a mapping $\\mathcal{X}\\rightarrow \\mathbb{R}$ s.t:\n$||x||\\geq 0,\\forall x \\in \\mathcal{X}$ and if $||x||=0$ then $x$ is a zero vector $||\\alpha x||=|\\alpha| ||x||$ (homogeneity) $||x_1 + x_2||\\leq ||x_1|| + ||x_2||$ (triangle inequality) We now only discuss $\\mathcal{X}=\\mathbb{R}^d$\nContraction Mapping Let $\\mathcal{X}$ be a vector space, equipped with a norm $||.||$. A mapping $\\mathcal{T}:\\mathcal{X}\\leftarrow\\mathcal{X}$ is a $\\alpha$-contraction if for any $x_1,x_2 \\in \\mathcal{X}$, $\\exist \\alpha \\in [0,1)$ s.t.\n$$||\\mathcal{T}x_1-\\mathcal{T}x_2|| \\leq \\alpha||x_1-x_2||$$\nIf $a\\in [0,1]$, then we call $\\mathcal{T}$ non-expanding Every contraction is also by definition Lipschiz, thus it is also continuous. In particular: If $x_n \\rightarrow ||.||x$ then $\\mathcal{T}x_n\\rightarrow \\mathcal{T}x$ Fixed Point A point/vector $x\\in\\mathcal{X}$ is a fixed point of an operator $\\mathcal{T}$ if $\\mathcal{T}x=x$.\nBanach Fixed Point Theorem Let X a complete normed vector space, equipped with a norm $||.||$ and $\\mathcal{T} : \\mathcal{X} \\rightarrow \\mathcal{X}$ a $\\gamma$-contraction mapping, then:\n$\\mathcal{T}$ has a unique fixed point $\\forall x_0 \\in \\mathcal{X}$, the sequence $x_{n+1} = \\mathcal{T}x_n$ converges to $x^*$ in a geometric fashion: $$||x_n-x^*||\\leq \\gamma^n ||x_0 - x^*||$$ Thus $lim_{n\\rightarrow\\infin}||x_n-x^*||\\leq lim_{n\\rightarrow\\infin}(\\gamma^n||x_0-x^*||)=0$ An important inequality $$|max_a f(a)-max_b g(b)| \\leq max_a |f(a)-g(a)|$$\nBellman Operators Bellman operators are a kind of operators that can be applied to functions. They are able to transform the function (mapping the function into the original function space) and thus “update” the target function.\nBellman Optimality Operator Given an MDP, $M = $, let $\\mathcal{V} \\equiv \\mathcal{V}_\\mathcal{S}$ be the space of bounded real-valued functions over $\\mathcal{S}$. We define, point-wise, the Bellman Optimality operator $\\mathcal{T}^*_{\\mathcal{V}}:\\mathcal{V}\\rightarrow \\mathcal{V}$ as:\n$$(\\mathcal{T}^*_{\\mathcal{V}}f)(s)=max_a[r(s,a)+\\gamma \\sum_{s’}p(s’|a,s)f(s’)], \\forall f\\in\\mathcal{V}$$\nWe use $\\mathcal{T}^* = \\mathcal{T}^*_{\\mathcal{V}}$ for convenience.\nIt has some properties.\nFirst, it has one unique fixed point $v^*$. $$\\mathcal{T}^*v^*=v^*$$\nSecond, it is a $\\gamma$-contraction wrt. $||.||_{\\infin}$. $$||\\mathcal{T}^*v^* - \\mathcal{T}^*u||_{\\infin} \\leq \\gamma ||v-u||_{\\infin}$$\nAdditional reference, together with Diana Borsa’s proof in original slide, might help understanding\nThird, it is monotonic. $\\forall u,v \\in \\mathcal{V}$ s.t. $u\\leq v$, component-wise, then $\\mathcal{T}^* u \\leq \\mathcal{T}^*v$\nValue Iteration with Bellman Operator Now with Bellman Operator, we can look at value iteration from a new perspective.\nStart with $v_0$ Update values: $v_{k+1}=\\mathcal{T}^* v_k$ So as $k \\rightarrow \\infin$, $v_k \\rightarrow ||.||_\\infin v^*$. This is a direct application of the Banach Fixed Point Theorem.\nBellman Expectation Operator Similar to Bellman Optimality Equation, we can have Bellman Expectation Operator corresponding to Bellman Expectation Equation.\nGiven an MDP, $M = $, let $\\mathcal{V} \\equiv \\mathcal{V}_\\mathcal{S}$ be the space of bounded real-valued functions over $\\mathcal{S}$. For any policy $\\pi:\\mathcal{S}\\times \\mathcal{A}\\rightarrow [0,1]$, we define, point-wise, the Bellman Expectation Operator $\\mathcal{T}^\\pi_\\mathcal{V}:\\mathcal{V} \\rightarrow \\mathcal{V}$ as:\n$$(\\mathcal{T}^\\pi_{\\mathcal{V}}f)(s)=\\sum_a \\pi(s,a)[r(s,a)+\\gamma\\sum_{s’}p(s’|a,s)f(s’)],\\forall f\\in\\mathcal{V}$$\nSimilarly, it has some properties.\nFirst, it has one unique fixed point.\nSecond, is a $\\gamma$-contraction wrt. to $||.||_\\infin$ $$||\\mathcal{T}^\\pi v - \\mathcal{T}^\\pi u||\\leq \\gamma ||v-u||_\\infin,\\forall u,v \\in \\mathcal{V}$$\nThird, it is monotionic.\nPolicy Evaluation with Bellman Operator Now with Bellman Operator, we can look at policy evaluation from a new perspective.\nStart with $v_0$ Update values: $v_{k+1}=\\mathcal{T}^\\pi v_k$ So as $k \\rightarrow \\infin$, $v_k \\rightarrow ||.||_\\infin v_\\pi$. This is a direct application of the Banach Fixed Point Theorem as well.\nq-Function’s Operator For $q$ function, we can derive very similar optimality \u0026 expectation operator. Please refer to the original slide.\nApproximate Dynamic Programming In the previous DP methods, we have assumed perfect knowledges of the MDP and perfect representation of value functions.\nHowever, we usually don’t have underlying MDP(sampling/estimation error) and we are not able to exactly represent the value function(approximation error).\nObjective: Under the above conditions, come up with a policy $\\pi$ that is (close to) optimal.\nIf we define a approximate operator $\\mathcal{A}\\mathcal{T}$, value iteration may not converge to optimal value function in general cases.\nHowever,\nSample versions of these algorithms converge under mild conditions Even for the function approximation case, the theoretical danger of divergence is rarely materialised in practice There may many value functions that can induce the optimal policy Performance of a Greedy Policy Consider a MDP. Let $q : \\mathcal{S} × \\mathcal{A} \\rightarrow \\mathbb{R}$ be an arbitrary function and let $\\pi$ be the greedy policy associated with $q$, then: $$||q^*-q^\\pi||_\\infin \\leq \\frac{2\\gamma}{1-\\gamma}||q^*-q||_\\infin$$ where $q^*$ is the optimal value function associate with this MDP\nApproximate Policy Iteration Start with $\\pi_0$. Iterate: Policy Evaluation: $q_i = \\mathcal{A}q_{\\pi_i}$, $(q_i \\approx q_{\\pi_i})$ Greedy Improvement: $\\pi_{i+1}=argmax_a q_i(s,a)$ ",
   "wordCount" : "836",
   "inLanguage": "en",
-  "image": "https://dibbla.github.io/papermod-cover.png","datePublished": "2023-01-17T07:05:07+08:00",
+  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2023-01-17T07:05:07+08:00",
   "dateModified": "2023-01-17T07:05:07+08:00",
   "author":{
     "@type": "Person",
@@ -145,14 +146,14 @@ Notice that this part of content has some intense math. So I will not show most 
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/"
+    "@id": "http://localhost:1313/posts/learn_notes/note_for_rl/theory_of_dp/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Dibbla.Space",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://dibbla.github.io/favicon.ico"
+      "url": "http://localhost:1313/favicon.ico"
     }
   }
 }
@@ -174,7 +175,7 @@ Notice that this part of content has some intense math. So I will not show most 
 <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://dibbla.github.io/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -198,7 +199,7 @@ Notice that this part of content has some intense math. So I will not show most 
                 </button>
                 <ul class="lang-switch"><li>|</li>
                     <li>
-                        <a href="https://dibbla.github.io/zh/" title="中文"
+                        <a href="http://localhost:1313/zh/" title="中文"
                             aria-label="中文">中文</a>
                     </li>
                 </ul>
@@ -206,37 +207,37 @@ Notice that this part of content has some intense math. So I will not show most 
         </div>
         <ul id="menu">
             <li>
-                <a href="https://dibbla.github.io/about/" title="About">
+                <a href="http://localhost:1313/about/" title="About">
                     <span>About</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/posts/cheating_sheet" title="CheatSheet">
+                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
                     <span>CheatSheet</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/posts" title="Post">
+                <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/series" title="Series">
+                <a href="http://localhost:1313/series" title="Series">
                     <span>Series</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/categories/" title="Categories">
+                <a href="http://localhost:1313/categories/" title="Categories">
                     <span>Categories</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
                     <span>Search</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/tags/" title="Tags">
+                <a href="http://localhost:1313/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
@@ -247,7 +248,7 @@ Notice that this part of content has some intense math. So I will not show most 
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="https://dibbla.github.io/">Home</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/">Posts</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/learn_notes/note_for_rl/">Household Reinforcement Learning</a></div>
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/">Posts</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/note_for_rl/">Household Reinforcement Learning</a></div>
     <h1 class="post-title entry-hint-parent">
       RL note 3: Theoretical Foundation of DP
     </h1>
@@ -360,18 +361,18 @@ where $q^*$ is the optimal value function associate with this MDP</p>
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="https://dibbla.github.io/tags/rl/">RL</a></li>
-      <li><a href="https://dibbla.github.io/tags/reinforcement-learning/">Reinforcement Learning</a></li>
-      <li><a href="https://dibbla.github.io/tags/machine-learning/">Machine Learning</a></li>
-      <li><a href="https://dibbla.github.io/tags/note/">Note</a></li>
+      <li><a href="http://localhost:1313/tags/rl/">RL</a></li>
+      <li><a href="http://localhost:1313/tags/reinforcement-learning/">Reinforcement Learning</a></li>
+      <li><a href="http://localhost:1313/tags/machine-learning/">Machine Learning</a></li>
+      <li><a href="http://localhost:1313/tags/note/">Note</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/fct_n_mec/">
+  <a class="prev" href="http://localhost:1313/posts/learn_notes/note_for_ml/mini_stat_review/">
     <span class="title">« Prev</span>
     <br>
-    <span>A Mini Scribe for FCT &amp; MEC</span>
+    <span>Mini Review for Super-Basic Statistics</span>
   </a>
-  <a class="next" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/">
+  <a class="next" href="http://localhost:1313/posts/learn_notes/note_for_rl/bellman_mdp/">
     <span class="title">Next »</span>
     <br>
     <span>RL note 2: MDP and Dynamic Programming</span>
@@ -383,7 +384,7 @@ where $q^*$ is the optimal value function associate with this MDP</p>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="https://dibbla.github.io/">Dibbla.Space</a></span> · 
+        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by

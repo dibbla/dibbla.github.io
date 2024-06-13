@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Reading Note on Dibbla.Space</title>
+    <link>https://dibbla.github.io/categories/reading-note/</link>
+    <description>Recent content in Reading Note on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 13 Jun 2024 16:25:43 +0800</lastBuildDate>
+    <atom:link href="https://dibbla.github.io/categories/reading-note/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Sutton &amp; Barto Reading Note: Chapter 1-2</title>
+      <link>https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</link>
+      <pubDate>Thu, 13 Jun 2024 16:25:43 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</guid>
+      <description>I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study.</description>
+    </item>
+  </channel>
+</rss>

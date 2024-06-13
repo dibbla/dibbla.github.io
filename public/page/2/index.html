@@ -74,6 +74,7 @@ onload="renderMathInElement(document.body,
       }
 );"></script>
 
+
   
 
 <meta property="og:title" content="Dibbla.Space" />
@@ -192,68 +193,75 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 2: MDP and Dynamic Programming
+    <h2 class="entry-hint-parent">RL generalization: Generalizable LfO via Inferring Goal Proximity
     </h2>
   </header>
   <div class="entry-content">
-    <p>In the last note, we have seen the bandit setting and several methods to be used. Now we are exploring the full MDP (more than single state) and see what we can do about it. We are going to discuss:
-Formalize the problem in full sequential problem Methods used given the true model is given, which are called dynamic programming As RL note 0 &amp; 1, this note follows the structure and content from DeepMind 2021 RL series....</p>
+    <p>Paper Here; Official Blog Here
+Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
+Preliminaries: LfO and “Goal” idea LfO is an imitation learning setting, where we cannot access the action information of experts’ demonstrations....</p>
   </div>
-  <footer class="entry-footer"><span title='2023-01-09 13:24:16 +0800 HKT'>January 9, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 2: MDP and Dynamic Programming" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/"></a>
+  <footer class="entry-footer"><span title='2022-10-22 16:23:09 +0800 HKT'>October 22, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to RL generalization: Generalizable LfO via Inferring Goal Proximity" href="https://dibbla.github.io/posts/papers/generalizable_lfo_via_inferring_goal_proximity/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 1: Bandit, Exploration &amp; Exploitation
+    <h2 class="entry-hint-parent">A General List of Robotics Paper Resources
     </h2>
   </header>
   <div class="entry-content">
-    <p>As in the RL note 0, I reviewed some core concepts in RL. This note will focus on a more mathematical perspective of RL, which is bandit problem and several methods to balance exploration and exploitation.
-Multi-arm bandit and terminologies Let’s consider a simpler case of RL that we have only one state. So, no matter what the agent does, the state does not change and the observation stays still....</p>
+    <p>Here I listed several resources for Robotics papers. Maybe the list will focus more on Robot Learning aspect.
+First of all, you may check arXiv.RO everyday with my newly developed project Everyday-arXiv.
+There are several different conferences about robotics (of course we can see many CV/ML works published on these conference today).
+RSS Robotics: Science and Systems (RSS). Accepted papers can be accessed via RSS official website.
+CoRL The Conference on Robot Learning (CoRL) is an annual international conference focusing on the intersection of robotics and machine learning....</p>
   </div>
-  <footer class="entry-footer"><span title='2023-01-07 13:29:46 +0800 HKT'>January 7, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 1: Bandit, Exploration &amp; Exploitation" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bandit_explr_exploit/"></a>
+  <footer class="entry-footer"><span title='2022-10-21 19:11:08 +0800 HKT'>October 21, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to A General List of Robotics Paper Resources" href="https://dibbla.github.io/posts/papers/robotics_source_list/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Household DRL 0: DQN
+    <h2 class="entry-hint-parent">Generalization &amp; Imitation Learning: IRL Identifiability Part1
     </h2>
   </header>
   <div class="entry-content">
-    <p>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
-Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:...</p>
+    <p>Paper reference
+Paper1: Towards Resolving Unidentifiability in Inverse Reinforcement Learning HERE
+Paper2: Identifiability in inverse reinforcement learning HERE
+Paper3: Identifiability and generalizability from multiple experts in Inverse Reinforcement Learning HERE
+This papers are quite theoretical and not so easy to read. But they, at least for me, reveals something to do with generalization.
+Preliminaries: IRL &amp; Identifiability IRL, as a subset of Imitation Learning, aims to recover the reward function of certain MDP, given the reward-free environment $E$ and an optimal agent policy $\pi$....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-12-10 01:20:30 +0800 HKT'>December 10, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Household DRL 0: DQN" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/household_dqn/"></a>
+  <footer class="entry-footer"><span title='2022-09-30 17:32:51 +0800 HKT'>September 30, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Generalization &amp; Imitation Learning: IRL Identifiability Part1" href="https://dibbla.github.io/posts/papers/gen_n_imitation_irl_identifiability_1/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL Note 0: Basics
+    <h2 class="entry-hint-parent">Pre-training with RL: APT
     </h2>
   </header>
   <div class="entry-content">
-    <p>It is satisfying to build solid foundation for future research or study. Starting form this note, I’ll do a review of basic RL/DRL knowledge. The notes are organized according to, but not sticking to, DMxUCL Reinforcement Learning Lecture Series 2021. The new course is better than David Silver one as the video quality is improved. But David Silver’s notes &amp; video still helps a lot. Reference and URLs can be found in following:...</p>
+    <p>Behave From the Void: Unsupervised Active Pre-training paper
+The paper, Behave From the Void: Unsupervised Active Pre-training, proposed a new method for pretraining RL agents, APT , which is claimed to beat all baselines on DMControl Suite. As the abstract pointed out: the key novel idea is to explore the environment by maximizing a non-parametric entropy computed in a abstract representation space. This blog will take a look at the motivation, method and explanation of the paper, as well as compare it with the other AAAI paper....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-11-19 15:04:33 +0800 HKT'>November 19, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL Note 0: Basics" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/basics/"></a>
+  <footer class="entry-footer"><span title='2022-09-24 23:24:22 +0800 HKT'>September 24, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Pre-training with RL: APT" href="https://dibbla.github.io/posts/papers/paperpre-training_apt/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Notes on Generalization/Cross-Embodiment Experiments
+    <h2 class="entry-hint-parent">RL generalization: 2 Evaluations
     </h2>
   </header>
   <div class="entry-content">
-    <p>In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
-This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
-As for current AIRL methods:
-However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e....</p>
+    <p>It is obvious that to propose a problem better, one has to illustrate the problem well. RL generalization, as the survey indicated, is a class of problems. And here, we show two benchmark environments and their common experiment settings.
+Procgen Following Coinrun, OpenAI’s team proposed a new testing environment called procgen. Consisting of 16 games, the Procgen provides a convenient way to generate environments procedurally that share the same underlying logic and reward but are different in layout and rendering....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-10-25 22:21:21 +0800 HKT'>October 25, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Notes on Generalization/Cross-Embodiment Experiments" href="https://dibbla.github.io/posts/papers/notes_on_gen_xembody_exps/"></a>
+  <footer class="entry-footer"><span title='2022-09-24 13:06:32 +0800 HKT'>September 24, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to RL generalization: 2 Evaluations" href="https://dibbla.github.io/posts/papers/rlgen_2_benchmarks/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

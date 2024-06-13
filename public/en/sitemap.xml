@@ -3,10 +3,10 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dibbla.github.io/categories/</loc>
-    <lastmod>2023-10-21T11:37:48+08:00</lastmod>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
   </url><url>
     <loc>https://dibbla.github.io/</loc>
-    <lastmod>2023-10-21T11:37:48+08:00</lastmod>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
@@ -18,14 +18,14 @@
                 href="https://dibbla.github.io/"
                 />
   </url><url>
-    <loc>https://dibbla.github.io/tags/imitation-learning/</loc>
-    <lastmod>2023-10-21T11:37:48+08:00</lastmod>
+    <loc>https://dibbla.github.io/tags/machine-learning/</loc>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/series/intervention-based-imitation-learning/</loc>
-    <lastmod>2023-10-21T11:37:48+08:00</lastmod>
+    <loc>https://dibbla.github.io/tags/note/</loc>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
   </url><url>
     <loc>https://dibbla.github.io/posts/</loc>
-    <lastmod>2023-10-21T11:37:48+08:00</lastmod>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
@@ -37,10 +37,31 @@
                 href="https://dibbla.github.io/posts/"
                 />
   </url><url>
+    <loc>https://dibbla.github.io/categories/reading-note/</loc>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
+  </url><url>
     <loc>https://dibbla.github.io/tags/reinforcement-learning/</loc>
-    <lastmod>2023-10-21T11:37:48+08:00</lastmod>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
+  </url><url>
+    <loc>https://dibbla.github.io/categories/reinforcement-learning/</loc>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
   </url><url>
     <loc>https://dibbla.github.io/tags/rl/</loc>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
+  </url><url>
+    <loc>https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</loc>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
+  </url><url>
+    <loc>https://dibbla.github.io/tags/</loc>
+    <lastmod>2024-06-13T16:25:43+08:00</lastmod>
+  </url><url>
+    <loc>https://dibbla.github.io/posts/learn_notes/rl_n_drl/</loc>
+    <lastmod>2024-06-13T16:24:31+08:00</lastmod>
+  </url><url>
+    <loc>https://dibbla.github.io/tags/imitation-learning/</loc>
+    <lastmod>2023-10-21T11:37:48+08:00</lastmod>
+  </url><url>
+    <loc>https://dibbla.github.io/series/intervention-based-imitation-learning/</loc>
     <lastmod>2023-10-21T11:37:48+08:00</lastmod>
   </url><url>
     <loc>https://dibbla.github.io/categories/rl-blogs/</loc>
@@ -49,32 +70,8 @@
     <loc>https://dibbla.github.io/series/</loc>
     <lastmod>2023-10-21T11:37:48+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/tags/</loc>
-    <lastmod>2023-10-21T11:37:48+08:00</lastmod>
-  </url><url>
     <loc>https://dibbla.github.io/posts/papers/iil_family/</loc>
     <lastmod>2023-10-21T11:37:48+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/series/household-rl-notes/</loc>
-    <lastmod>2023-05-18T07:17:44+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/tags/machine-learning/</loc>
-    <lastmod>2023-05-18T07:17:44+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/tags/note/</loc>
-    <lastmod>2023-05-18T07:17:44+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/categories/reinforcement-learning-note/</loc>
-    <lastmod>2023-05-18T07:17:44+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_2/</loc>
-    <lastmod>2023-05-18T07:17:44+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/posts/learn_notes/note_for_rl/mc_and_td_1/</loc>
-    <lastmod>2023-05-16T07:24:49+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/posts/blogs/</loc>
-    <lastmod>2023-05-16T04:33:31+08:00</lastmod>
   </url><url>
     <loc>https://dibbla.github.io/posts/learn_notes/note_for_ml/fct_n_mec/</loc>
     <lastmod>2023-02-27T09:41:52+08:00</lastmod>
@@ -91,23 +88,14 @@
     <loc>https://dibbla.github.io/tags/ml-theory/</loc>
     <lastmod>2023-02-27T09:41:52+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/posts/learn_notes/note_for_rl/theory_of_dp/</loc>
-    <lastmod>2023-01-17T07:05:07+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/posts/learn_notes/note_for_rl/bellman_mdp/</loc>
-    <lastmod>2023-01-09T13:24:16+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/posts/learn_notes/note_for_rl/bandit_explr_exploit/</loc>
-    <lastmod>2023-01-07T13:29:46+08:00</lastmod>
-  </url><url>
-    <loc>https://dibbla.github.io/posts/learn_notes/note_for_rl/household_dqn/</loc>
+    <loc>https://dibbla.github.io/posts/learn_notes/rl_n_drl/household_dqn/</loc>
     <lastmod>2022-12-10T01:20:30+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/posts/learn_notes/note_for_rl/basics/</loc>
-    <lastmod>2022-11-19T15:04:33+08:00</lastmod>
+    <loc>https://dibbla.github.io/series/household-rl-notes/</loc>
+    <lastmod>2022-12-10T01:20:30+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/posts/learn_notes/note_for_rl/</loc>
-    <lastmod>2022-11-19T14:59:18+08:00</lastmod>
+    <loc>https://dibbla.github.io/categories/reinforcement-learning-note/</loc>
+    <lastmod>2022-12-10T01:20:30+08:00</lastmod>
   </url><url>
     <loc>https://dibbla.github.io/tags/inverse-rl/</loc>
     <lastmod>2022-10-25T22:21:21+08:00</lastmod>

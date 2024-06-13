@@ -71,6 +71,7 @@ onload="renderMathInElement(document.body,
       }
 );"></script>
 
+
   
 
 <meta property="og:title" content="RL" />
@@ -181,69 +182,72 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL note 1: Bandit, Exploration &amp; Exploitation
+    <h2 class="entry-hint-parent">Generalization &amp; Imitation Learning: IRL Identifiability Part1
     </h2>
   </header>
   <div class="entry-content">
-    <p>As in the RL note 0, I reviewed some core concepts in RL. This note will focus on a more mathematical perspective of RL, which is bandit problem and several methods to balance exploration and exploitation.
-Multi-arm bandit and terminologies Let’s consider a simpler case of RL that we have only one state. So, no matter what the agent does, the state does not change and the observation stays still....</p>
+    <p>Paper reference
+Paper1: Towards Resolving Unidentifiability in Inverse Reinforcement Learning HERE
+Paper2: Identifiability in inverse reinforcement learning HERE
+Paper3: Identifiability and generalizability from multiple experts in Inverse Reinforcement Learning HERE
+This papers are quite theoretical and not so easy to read. But they, at least for me, reveals something to do with generalization.
+Preliminaries: IRL &amp; Identifiability IRL, as a subset of Imitation Learning, aims to recover the reward function of certain MDP, given the reward-free environment $E$ and an optimal agent policy $\pi$....</p>
   </div>
-  <footer class="entry-footer"><span title='2023-01-07 13:29:46 +0800 HKT'>January 7, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL note 1: Bandit, Exploration &amp; Exploitation" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/bandit_explr_exploit/"></a>
+  <footer class="entry-footer"><span title='2022-09-30 17:32:51 +0800 HKT'>September 30, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Generalization &amp; Imitation Learning: IRL Identifiability Part1" href="https://dibbla.github.io/posts/papers/gen_n_imitation_irl_identifiability_1/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Household DRL 0: DQN
+    <h2 class="entry-hint-parent">Pre-training with RL: APT
     </h2>
   </header>
   <div class="entry-content">
-    <p>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
-Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:...</p>
+    <p>Behave From the Void: Unsupervised Active Pre-training paper
+The paper, Behave From the Void: Unsupervised Active Pre-training, proposed a new method for pretraining RL agents, APT , which is claimed to beat all baselines on DMControl Suite. As the abstract pointed out: the key novel idea is to explore the environment by maximizing a non-parametric entropy computed in a abstract representation space. This blog will take a look at the motivation, method and explanation of the paper, as well as compare it with the other AAAI paper....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-12-10 01:20:30 +0800 HKT'>December 10, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Household DRL 0: DQN" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/household_dqn/"></a>
+  <footer class="entry-footer"><span title='2022-09-24 23:24:22 +0800 HKT'>September 24, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Pre-training with RL: APT" href="https://dibbla.github.io/posts/papers/paperpre-training_apt/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL Note 0: Basics
+    <h2 class="entry-hint-parent">RL generalization: 2 Evaluations
     </h2>
   </header>
   <div class="entry-content">
-    <p>It is satisfying to build solid foundation for future research or study. Starting form this note, I’ll do a review of basic RL/DRL knowledge. The notes are organized according to, but not sticking to, DMxUCL Reinforcement Learning Lecture Series 2021. The new course is better than David Silver one as the video quality is improved. But David Silver’s notes &amp; video still helps a lot. Reference and URLs can be found in following:...</p>
+    <p>It is obvious that to propose a problem better, one has to illustrate the problem well. RL generalization, as the survey indicated, is a class of problems. And here, we show two benchmark environments and their common experiment settings.
+Procgen Following Coinrun, OpenAI’s team proposed a new testing environment called procgen. Consisting of 16 games, the Procgen provides a convenient way to generate environments procedurally that share the same underlying logic and reward but are different in layout and rendering....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-11-19 15:04:33 +0800 HKT'>November 19, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL Note 0: Basics" href="https://dibbla.github.io/posts/learn_notes/note_for_rl/basics/"></a>
+  <footer class="entry-footer"><span title='2022-09-24 13:06:32 +0800 HKT'>September 24, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to RL generalization: 2 Evaluations" href="https://dibbla.github.io/posts/papers/rlgen_2_benchmarks/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Notes on Generalization/Cross-Embodiment Experiments
+    <h2 class="entry-hint-parent">Representation Learning with RL: SPR
     </h2>
   </header>
   <div class="entry-content">
-    <p>In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
-This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
-As for current AIRL methods:
-However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e....</p>
+    <p>Data-Efficient Reinforcement Learning with Self-Predictive Representations
+As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
+The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-10-25 22:21:21 +0800 HKT'>October 25, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Notes on Generalization/Cross-Embodiment Experiments" href="https://dibbla.github.io/posts/papers/notes_on_gen_xembody_exps/"></a>
+  <footer class="entry-footer"><span title='2022-09-01 10:50:43 +0800 HKT'>September 1, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Representation Learning with RL: SPR" href="https://dibbla.github.io/posts/papers/representation_learning_spr/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL generalization: Generalizable LfO via Inferring Goal Proximity
+    <h2 class="entry-hint-parent">Representation Learning with RL: SimCLR to PSM
     </h2>
   </header>
   <div class="entry-content">
-    <p>Paper Here; Official Blog Here
-Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
-Preliminaries: LfO and “Goal” idea LfO is an imitation learning setting, where we cannot access the action information of experts’ demonstrations....</p>
+    <p>Representation learning has been widely used and studied in CV&amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
+SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-10-22 16:23:09 +0800 HKT'>October 22, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL generalization: Generalizable LfO via Inferring Goal Proximity" href="https://dibbla.github.io/posts/papers/generalizable_lfo_via_inferring_goal_proximity/"></a>
+  <footer class="entry-footer"><span title='2022-08-30 12:06:02 +0800 HKT'>August 30, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Representation Learning with RL: SimCLR to PSM" href="https://dibbla.github.io/posts/papers/represntation_learning_to_psm/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

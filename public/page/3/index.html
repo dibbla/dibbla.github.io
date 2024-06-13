@@ -74,6 +74,7 @@ onload="renderMathInElement(document.body,
       }
 );"></script>
 
+
   
 
 <meta property="og:title" content="Dibbla.Space" />
@@ -192,75 +193,74 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL generalization: Generalizable LfO via Inferring Goal Proximity
+    <h2 class="entry-hint-parent">Entropy and Mutual Info
     </h2>
   </header>
   <div class="entry-content">
-    <p>Paper Here; Official Blog Here
-Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
-Preliminaries: LfO and “Goal” idea LfO is an imitation learning setting, where we cannot access the action information of experts’ demonstrations....</p>
+    <p>Reference: Here, which is a well-written introduction to both concepts.
+Entropy “The entropy of a random variable is a function which attempts to characterize the “unpredictability” of a random variable.” The unpredictability is both related to the frequency and the number of outcomes. A fair 666-sided die is more unpredictable than 6-sided die. But if we cheat on 666-sided one by making the side with number 1 super heavy, we may then find the 666-sided die more predictable....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-10-22 16:23:09 +0800 HKT'>October 22, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL generalization: Generalizable LfO via Inferring Goal Proximity" href="https://dibbla.github.io/posts/papers/generalizable_lfo_via_inferring_goal_proximity/"></a>
+  <footer class="entry-footer"><span title='2022-09-19 19:21:17 +0800 HKT'>September 19, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Entropy and Mutual Info" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/entropy_and_mutual_info/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">A General List of Robotics Paper Resources
+    <h2 class="entry-hint-parent">Representation Learning with RL: SPR
     </h2>
   </header>
   <div class="entry-content">
-    <p>Here I listed several resources for Robotics papers. Maybe the list will focus more on Robot Learning aspect.
-First of all, you may check arXiv.RO everyday with my newly developed project Everyday-arXiv.
-There are several different conferences about robotics (of course we can see many CV/ML works published on these conference today).
-RSS Robotics: Science and Systems (RSS). Accepted papers can be accessed via RSS official website.
-CoRL The Conference on Robot Learning (CoRL) is an annual international conference focusing on the intersection of robotics and machine learning....</p>
+    <p>Data-Efficient Reinforcement Learning with Self-Predictive Representations
+As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
+The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-10-21 19:11:08 +0800 HKT'>October 21, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to A General List of Robotics Paper Resources" href="https://dibbla.github.io/posts/papers/robotics_source_list/"></a>
+  <footer class="entry-footer"><span title='2022-09-01 10:50:43 +0800 HKT'>September 1, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Representation Learning with RL: SPR" href="https://dibbla.github.io/posts/papers/representation_learning_spr/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Generalization &amp; Imitation Learning: IRL Identifiability Part1
+    <h2 class="entry-hint-parent">Representation Learning with RL: SimCLR to PSM
     </h2>
   </header>
   <div class="entry-content">
-    <p>Paper reference
-Paper1: Towards Resolving Unidentifiability in Inverse Reinforcement Learning HERE
-Paper2: Identifiability in inverse reinforcement learning HERE
-Paper3: Identifiability and generalizability from multiple experts in Inverse Reinforcement Learning HERE
-This papers are quite theoretical and not so easy to read. But they, at least for me, reveals something to do with generalization.
-Preliminaries: IRL &amp; Identifiability IRL, as a subset of Imitation Learning, aims to recover the reward function of certain MDP, given the reward-free environment $E$ and an optimal agent policy $\pi$....</p>
+    <p>Representation learning has been widely used and studied in CV&amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
+SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure....</p>
   </div>
-  <footer class="entry-footer"><span title='2022-09-30 17:32:51 +0800 HKT'>September 30, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Generalization &amp; Imitation Learning: IRL Identifiability Part1" href="https://dibbla.github.io/posts/papers/gen_n_imitation_irl_identifiability_1/"></a>
+  <footer class="entry-footer"><span title='2022-08-30 12:06:02 +0800 HKT'>August 30, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Representation Learning with RL: SimCLR to PSM" href="https://dibbla.github.io/posts/papers/represntation_learning_to_psm/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Pre-training with RL: APT
+    <h2 class="entry-hint-parent">Compute Gradient for Matrix
     </h2>
   </header>
   <div class="entry-content">
-    <p>Behave From the Void: Unsupervised Active Pre-training paper
-The paper, Behave From the Void: Unsupervised Active Pre-training, proposed a new method for pretraining RL agents, APT , which is claimed to beat all baselines on DMControl Suite. As the abstract pointed out: the key novel idea is to explore the environment by maximizing a non-parametric entropy computed in a abstract representation space. This blog will take a look at the motivation, method and explanation of the paper, as well as compare it with the other AAAI paper....</p>
+    <p>This is an additional but useful note.
+First recap the derivatives for scalars, for example: $\frac{dy}{dx} = nx^{n-1}$ for $y = x^n$. And we all know the rules for different kinds of functions/composed functions.
+Note that the derivative does not always exist.
+When we generalize derivatives to gradients, we are generalizing scalars vectors. In this case, the shape matters.
+scalar vector scalar $\frac{\partial y}{\partial x}$ $\frac{\partial y}{\partial \textbf{x}}$ scalar $\frac{\partial \textbf{y}}{\partial x}$ $\frac{\partial \textbf{y}}{\partial \textbf{x}}$ Case 1: y is scalar, x is vector $$x = [x_1,x_2,x_3,\cdots,x_n]^T$$ $$\frac{\partial y}{\partial \textbf{x}}=[\frac{\partial y}{\partial x_1},\frac{\partial y}{\partial x_2},\cdots,\frac{\partial y}{\partial x_n}]$$...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-09-24 23:24:22 +0800 HKT'>September 24, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Pre-training with RL: APT" href="https://dibbla.github.io/posts/papers/paperpre-training_apt/"></a>
+  <footer class="entry-footer"><span title='2022-08-06 23:06:51 +0800 HKT'>August 6, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Compute Gradient for Matrix" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/gradient_for_matrix/"></a>
 </article>
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">RL generalization: 2 Evaluations
+    <h2 class="entry-hint-parent">Hanabi Paper List
     </h2>
   </header>
   <div class="entry-content">
-    <p>It is obvious that to propose a problem better, one has to illustrate the problem well. RL generalization, as the survey indicated, is a class of problems. And here, we show two benchmark environments and their common experiment settings.
-Procgen Following Coinrun, OpenAI’s team proposed a new testing environment called procgen. Consisting of 16 games, the Procgen provides a convenient way to generate environments procedurally that share the same underlying logic and reward but are different in layout and rendering....</p>
+    <p>Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
+Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
+Survey The Hanabi challenge: A new frontier for AI research Check here
+The 2018 Hanabi Competition Check here
+MCTS Re-determinizing MCTS in Hanabi Check here...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-09-24 13:06:32 +0800 HKT'>September 24, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to RL generalization: 2 Evaluations" href="https://dibbla.github.io/posts/papers/rlgen_2_benchmarks/"></a>
+  <footer class="entry-footer"><span title='2022-07-16 22:46:22 +0800 HKT'>July 16, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Hanabi Paper List" href="https://dibbla.github.io/posts/papers/hanabi_paper_list/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
