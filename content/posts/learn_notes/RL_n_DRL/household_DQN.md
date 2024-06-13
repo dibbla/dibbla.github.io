@@ -33,10 +33,10 @@ This value represents the expectation of return of taking action $A_t$ at state 
 And the learning process is simple: just meet different states and update $q$ with received reward.
 <center>
 
-```mermaid
+{{<mermaid>}}
 graph TD;
 a[initialize Q]-->b[fetch initial state]-->c[choose action with epsilon-greedy]-->d[get reward & update q-value]--Again-->a
-```
+{{</mermaid>}}
 </center>
 
 Q-Learning is actually trying to approximate $q*$, the optimal $q$ and it update the current $q$ with the following rule:
@@ -71,9 +71,8 @@ The first network $q_w(S,A)$ is updated in common manner with gradient decent. T
 Now we are able to construct DQN:
 <center>
 
-```mermaid
+{{<mermaid>}}
 graph TD;
 a[get initial state]-->b[select action with epsilon-greedy]-->c[take action and record in buffer]-->d{enough data?}--No-->b
 d--Yes-->e[sample N data from buffer]-->f[compute loss & update NN1]--Optional-->g[update NN2]
-```
-</center>
+{{</mermaid>}}
