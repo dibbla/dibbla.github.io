@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Generative Models on Dibbla.Space</title>
+    <link>http://localhost:1313/tags/generative-models/</link>
+    <description>Recent content in Generative Models on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 13 Jun 2024 22:47:52 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/generative-models/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Diffusion Family: DDPM and DDIM</title>
+      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_ddim/</link>
+      <pubDate>Thu, 13 Jun 2024 22:47:52 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_ddim/</guid>
+      <description>$$ \gdef\xt{\mathbf{x}_t} \gdef\x{\mathbf{x}} \gdef\normal{\mathcal{N}} $$
+This note is the first part of my series of diffusion models, which includes DDPM and DDIM. The note will mainly focus on the basic concepts and important math, with a code implementation open-sourced. This note is not written for beginners with no idea about generative models, but for those who have some basic knowledge about generative models and want to dive into diffusion models.</description>
+    </item>
+  </channel>
+</rss>

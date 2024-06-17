@@ -13,6 +13,11 @@ pygmentsUseClasses: true
 minify:
   disableXML: true
 
+label:
+    text: "Home"
+    icon: /favicon.ico
+    iconHeight: 35
+
 languages:
   en:
     languageName: "English"
