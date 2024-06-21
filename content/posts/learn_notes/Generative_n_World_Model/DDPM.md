@@ -1,5 +1,5 @@
 ---
-title: "Diffusion Family: DDPM and DDIM"
+title: "Diffusion Family: DDPM"
 date: 2024-06-13T22:47:52+08:00
 draft: false
 categories:
