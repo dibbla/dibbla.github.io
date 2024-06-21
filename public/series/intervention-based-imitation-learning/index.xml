@@ -2,22 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Intervention-Based Imitation Learning on Dibbla.Space</title>
-    <link>https://dibbla.github.io/series/intervention-based-imitation-learning/</link>
+    <link>http://localhost:1313/series/intervention-based-imitation-learning/</link>
     <description>Recent content in Intervention-Based Imitation Learning on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>https://dibbla.github.io/papermod-cover.png</url>
-      <link>https://dibbla.github.io/papermod-cover.png</link>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Sat, 21 Oct 2023 11:37:48 +0800</lastBuildDate>
-    <atom:link href="https://dibbla.github.io/series/intervention-based-imitation-learning/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/series/intervention-based-imitation-learning/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>The Intervention-based Imitation Learning (IIL) Family</title>
-      <link>https://dibbla.github.io/posts/papers/iil_family/</link>
+      <link>http://localhost:1313/posts/papers/iil_family/</link>
       <pubDate>Sat, 21 Oct 2023 11:37:48 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/iil_family/</guid>
+      <guid>http://localhost:1313/posts/papers/iil_family/</guid>
       <description>From DAgger, to HG-DAgger and more recent advances
 DAgger Dataset Aggregation (DAgger) is a imitation learning algorithm proposed in AISTAT11 paper A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning by Stéphane Ross, Geoffrey J. Gordon and J. Andrew Bagnell. It is a simple yet effective algorithm that has been widely used in imitation learning, and as you can tell from the title, it&amp;rsquo;s not related to human-in-the-loop RL.</description>
     </item>

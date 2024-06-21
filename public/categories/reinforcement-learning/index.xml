@@ -2,30 +2,30 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Reinforcement Learning on Dibbla.Space</title>
-    <link>https://dibbla.github.io/categories/reinforcement-learning/</link>
+    <link>http://localhost:1313/categories/reinforcement-learning/</link>
     <description>Recent content in Reinforcement Learning on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>https://dibbla.github.io/papermod-cover.png</url>
-      <link>https://dibbla.github.io/papermod-cover.png</link>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Sun, 16 Jun 2024 16:02:37 +0800</lastBuildDate>
-    <atom:link href="https://dibbla.github.io/categories/reinforcement-learning/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/categories/reinforcement-learning/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Sutton &amp; Barto Reading Note: Chapter 3</title>
-      <link>https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/</link>
+      <link>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/</link>
       <pubDate>Sun, 16 Jun 2024 16:02:37 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/</guid>
+      <guid>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/</guid>
       <description>In the last note, we have covered first 2 chapters of the book, and discussed about the tabular cases of RL(Bandit problems). In this note, we will discuss the Finite Markov Decision Process(MDP) and the Bellman Equation.
 Agent-Environment Interface, Goals and Rewards As in this series we assume readers have some ideas about &amp;ldquo;RL learns from interactions with the environment&amp;rdquo;, we will only briefly introduce the agent-environment interface here. It can be illustrated in a diagram as below:</description>
     </item>
     <item>
       <title>Sutton &amp; Barto Reading Note: Chapter 1-2</title>
-      <link>https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</link>
+      <link>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</link>
       <pubDate>Thu, 13 Jun 2024 16:25:43 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</guid>
+      <guid>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</guid>
       <description>I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study.</description>
     </item>
   </channel>

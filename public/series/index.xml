@@ -2,50 +2,50 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Series on Dibbla.Space</title>
-    <link>https://dibbla.github.io/series/</link>
+    <link>http://localhost:1313/series/</link>
     <description>Recent content in Series on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>https://dibbla.github.io/papermod-cover.png</url>
-      <link>https://dibbla.github.io/papermod-cover.png</link>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Sat, 21 Oct 2023 11:37:48 +0800</lastBuildDate>
-    <atom:link href="https://dibbla.github.io/series/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/series/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Intervention-Based Imitation Learning</title>
-      <link>https://dibbla.github.io/series/intervention-based-imitation-learning/</link>
+      <link>http://localhost:1313/series/intervention-based-imitation-learning/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/series/intervention-based-imitation-learning/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Household RL Notes</title>
-      <link>https://dibbla.github.io/series/household-rl-notes/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/series/household-rl-notes/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>RL Generalization</title>
-      <link>https://dibbla.github.io/series/rl-generalization/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/series/rl-generalization/</guid>
+      <guid>http://localhost:1313/series/intervention-based-imitation-learning/</guid>
       <description></description>
     </item>
     <item>
       <title>ML Baiscs</title>
-      <link>https://dibbla.github.io/series/ml-baiscs/</link>
+      <link>http://localhost:1313/series/ml-baiscs/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/series/ml-baiscs/</guid>
+      <guid>http://localhost:1313/series/ml-baiscs/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Household RL Notes</title>
+      <link>http://localhost:1313/series/household-rl-notes/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/series/household-rl-notes/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RL Generalization</title>
+      <link>http://localhost:1313/series/rl-generalization/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/series/rl-generalization/</guid>
       <description></description>
     </item>
     <item>
       <title>ML Note With HYL</title>
-      <link>https://dibbla.github.io/series/ml-note-with-hyl/</link>
+      <link>http://localhost:1313/series/ml-note-with-hyl/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/series/ml-note-with-hyl/</guid>
+      <guid>http://localhost:1313/series/ml-note-with-hyl/</guid>
       <description></description>
     </item>
   </channel>

@@ -2,14 +2,14 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <sitemap>
-    <loc>https://dibbla.github.io/en/sitemap.xml</loc>
+    <loc>http://localhost:1313/en/sitemap.xml</loc>
     
       <lastmod>2024-06-16T16:02:37+08:00</lastmod>
     
   </sitemap>
   
   <sitemap>
-    <loc>https://dibbla.github.io/zh/sitemap.xml</loc>
+    <loc>http://localhost:1313/zh/sitemap.xml</loc>
     
       <lastmod>2022-06-28T14:07:49+08:00</lastmod>
     

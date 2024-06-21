@@ -2,183 +2,211 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Tags on Dibbla.Space</title>
-    <link>https://dibbla.github.io/tags/</link>
+    <link>http://localhost:1313/tags/</link>
     <description>Recent content in Tags on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>https://dibbla.github.io/papermod-cover.png</url>
-      <link>https://dibbla.github.io/papermod-cover.png</link>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Sun, 16 Jun 2024 16:02:37 +0800</lastBuildDate>
-    <atom:link href="https://dibbla.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Machine Learning</title>
-      <link>https://dibbla.github.io/tags/machine-learning/</link>
+      <link>http://localhost:1313/tags/machine-learning/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/machine-learning/</guid>
+      <guid>http://localhost:1313/tags/machine-learning/</guid>
       <description></description>
     </item>
     <item>
       <title>Note</title>
-      <link>https://dibbla.github.io/tags/note/</link>
+      <link>http://localhost:1313/tags/note/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/note/</guid>
+      <guid>http://localhost:1313/tags/note/</guid>
       <description></description>
     </item>
     <item>
       <title>Reinforcement Learning</title>
-      <link>https://dibbla.github.io/tags/reinforcement-learning/</link>
+      <link>http://localhost:1313/tags/reinforcement-learning/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/reinforcement-learning/</guid>
+      <guid>http://localhost:1313/tags/reinforcement-learning/</guid>
       <description></description>
     </item>
     <item>
       <title>RL</title>
-      <link>https://dibbla.github.io/tags/rl/</link>
+      <link>http://localhost:1313/tags/rl/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/rl/</guid>
+      <guid>http://localhost:1313/tags/rl/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>DDIM</title>
+      <link>http://localhost:1313/tags/ddim/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ddim/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>DDPM</title>
+      <link>http://localhost:1313/tags/ddpm/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ddpm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Diffusion Models</title>
+      <link>http://localhost:1313/tags/diffusion-models/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/diffusion-models/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Generative Models</title>
+      <link>http://localhost:1313/tags/generative-models/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/generative-models/</guid>
       <description></description>
     </item>
     <item>
       <title>Imitation Learning</title>
-      <link>https://dibbla.github.io/tags/imitation-learning/</link>
+      <link>http://localhost:1313/tags/imitation-learning/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/imitation-learning/</guid>
+      <guid>http://localhost:1313/tags/imitation-learning/</guid>
       <description></description>
     </item>
     <item>
       <title>CS294 082</title>
-      <link>https://dibbla.github.io/tags/cs294-082/</link>
+      <link>http://localhost:1313/tags/cs294-082/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/cs294-082/</guid>
+      <guid>http://localhost:1313/tags/cs294-082/</guid>
       <description></description>
     </item>
     <item>
       <title>Info Theory</title>
-      <link>https://dibbla.github.io/tags/info-theory/</link>
+      <link>http://localhost:1313/tags/info-theory/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/info-theory/</guid>
+      <guid>http://localhost:1313/tags/info-theory/</guid>
       <description></description>
     </item>
     <item>
       <title>ML Theory</title>
-      <link>https://dibbla.github.io/tags/ml-theory/</link>
+      <link>http://localhost:1313/tags/ml-theory/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/ml-theory/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Inverse RL</title>
-      <link>https://dibbla.github.io/tags/inverse-rl/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/inverse-rl/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Generalization</title>
-      <link>https://dibbla.github.io/tags/generalization/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/generalization/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Goal-Conditioned RL</title>
-      <link>https://dibbla.github.io/tags/goal-conditioned-rl/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/goal-conditioned-rl/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Paper List</title>
-      <link>https://dibbla.github.io/tags/paper-list/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/paper-list/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Robotics</title>
-      <link>https://dibbla.github.io/tags/robotics/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/robotics/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Pre-Training</title>
-      <link>https://dibbla.github.io/tags/pre-training/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/pre-training/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Statistic</title>
-      <link>https://dibbla.github.io/tags/statistic/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/statistic/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Representation Learning</title>
-      <link>https://dibbla.github.io/tags/representation-learning/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/representation-learning/</guid>
+      <guid>http://localhost:1313/tags/ml-theory/</guid>
       <description></description>
     </item>
     <item>
       <title>Gradient</title>
-      <link>https://dibbla.github.io/tags/gradient/</link>
+      <link>http://localhost:1313/tags/gradient/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/gradient/</guid>
+      <guid>http://localhost:1313/tags/gradient/</guid>
       <description></description>
     </item>
     <item>
       <title>Liner Algebra</title>
-      <link>https://dibbla.github.io/tags/liner-algebra/</link>
+      <link>http://localhost:1313/tags/liner-algebra/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/liner-algebra/</guid>
+      <guid>http://localhost:1313/tags/liner-algebra/</guid>
       <description></description>
     </item>
     <item>
       <title>Matrix</title>
-      <link>https://dibbla.github.io/tags/matrix/</link>
+      <link>http://localhost:1313/tags/matrix/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/matrix/</guid>
+      <guid>http://localhost:1313/tags/matrix/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Inverse RL</title>
+      <link>http://localhost:1313/tags/inverse-rl/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/inverse-rl/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Generalization</title>
+      <link>http://localhost:1313/tags/generalization/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/generalization/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Goal-Conditioned RL</title>
+      <link>http://localhost:1313/tags/goal-conditioned-rl/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/goal-conditioned-rl/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Paper List</title>
+      <link>http://localhost:1313/tags/paper-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/paper-list/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Robotics</title>
+      <link>http://localhost:1313/tags/robotics/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/robotics/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Pre-Training</title>
+      <link>http://localhost:1313/tags/pre-training/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/pre-training/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Statistic</title>
+      <link>http://localhost:1313/tags/statistic/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/statistic/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Representation Learning</title>
+      <link>http://localhost:1313/tags/representation-learning/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/representation-learning/</guid>
       <description></description>
     </item>
     <item>
       <title>Hanabi</title>
-      <link>https://dibbla.github.io/tags/hanabi/</link>
+      <link>http://localhost:1313/tags/hanabi/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/hanabi/</guid>
+      <guid>http://localhost:1313/tags/hanabi/</guid>
       <description></description>
     </item>
     <item>
       <title>Hung-Yi Lee</title>
-      <link>https://dibbla.github.io/tags/hung-yi-lee/</link>
+      <link>http://localhost:1313/tags/hung-yi-lee/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/hung-yi-lee/</guid>
+      <guid>http://localhost:1313/tags/hung-yi-lee/</guid>
       <description></description>
     </item>
     <item>
       <title>HYL</title>
-      <link>https://dibbla.github.io/tags/hyl/</link>
+      <link>http://localhost:1313/tags/hyl/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/hyl/</guid>
+      <guid>http://localhost:1313/tags/hyl/</guid>
       <description></description>
     </item>
     <item>
       <title>RNN</title>
-      <link>https://dibbla.github.io/tags/rnn/</link>
+      <link>http://localhost:1313/tags/rnn/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/rnn/</guid>
+      <guid>http://localhost:1313/tags/rnn/</guid>
       <description></description>
     </item>
     <item>
       <title>Optimization</title>
-      <link>https://dibbla.github.io/tags/optimization/</link>
+      <link>http://localhost:1313/tags/optimization/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://dibbla.github.io/tags/optimization/</guid>
+      <guid>http://localhost:1313/tags/optimization/</guid>
       <description></description>
     </item>
   </channel>
