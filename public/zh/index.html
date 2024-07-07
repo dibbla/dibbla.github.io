@@ -21,8 +21,8 @@
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="https://dibbla.github.io/zh/index.xml">
 <link rel="alternate" type="application/json" href="https://dibbla.github.io/zh/index.json">
-<link rel="alternate" hreflang="en" href="https://dibbla.github.io/">
 <link rel="alternate" hreflang="zh" href="https://dibbla.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://dibbla.github.io/">
 <noscript>
     <style>
         #theme-toggle,
@@ -161,6 +161,11 @@ onload="renderMathInElement(document.body,
                 </a>
             </li>
             <li>
+                <a href="https://dibbla.github.io/zh/posts.zh/recipes.zh" title="菜谱">
+                    <span>菜谱</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://dibbla.github.io/zh/search/" title="搜索">
                     <span>搜索</span>
                 </a>
@@ -213,6 +218,18 @@ This site is under aggressive development. Maybe return later for more content. 
 </div>
 
     </footer>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">扩散家族: DDPM
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>翻译自英文版本 在这篇博客中，我们将尝试理解扩散家族中的成员——DDPM。鉴于变分自编码器（VAE）和扩散模型共享的常见结构，我们首先讨论一些重要的VAE内容，然后介绍DDPM。这篇博客试图做到自成体系并在数学上清晰，但假定读者有一定的VAE和生成模型的先验知识。 参考文献: VAE 在 Wikipedia Lil’Log 什么是扩散模型? 滑铁卢大学 STAT940 第17讲 by Ali Ghodsi VAE 和 ELBO 在生成模型中，我们的主要目标是观察数据集，学习其底层分布，然后从学习到的分布中生成新样本。在VAE方案中，我们采用类似于自编码器的结构，如下图所示： graph LR A[输入] --&gt; B[编码器] B --&gt; C[潜在空间] C --&gt; D[解码器] D --&gt; E[输出] N((噪声)) --&gt; C 在推理过程中，我们会舍弃编码器，采样一些噪声来构建潜在变量，然后使用解码器生成样本。潜在变量通常从标准高斯分布中采样。 我知道这可能仍然不清楚，所以让我们深入数学细节。 假设我们有一些数据，我们可以用参数 $\theta$ 来建模数据分布。分布可以表示为 $p_\theta(x) = p(x|\theta)$。问题是我们不知道参数 $\theta$，这正是我们想要学习的。我们能最大化数据的似然吗？可以，但这可能难以优化好，并且我们失去了生成新样本的能力。 VAE引入了潜在变量 $z$ 来建模数据的复杂结构，它与数据 $x$ 具有联合分布。然后 $p_\theta(x)$ 是 $p_\theta(x, z)$ 的边缘分布。我们可以将边缘分布写为： $$ p_\theta(x) = \int p_\theta(x, z) dz $$ 根据简单的概率规则，我们进一步写成： $$ p_\theta(x) = \int p_\theta(x|z)p_\theta(z) dz $$...</p>
+  </div>
+  <footer class="entry-footer"><span title='2024-06-13 22:47:52 +0800 HKT'>六月 13, 2024</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to 扩散家族: DDPM" href="https://dibbla.github.io/zh/posts.zh/learn_notes.zh/generative_n_world_model/ddpm/"></a>
 </article>
     </main>
     

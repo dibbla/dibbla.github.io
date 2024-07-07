@@ -15,16 +15,6 @@
     <atom:link href="https://dibbla.github.io/tags/ddim/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Diffusion Family: DDPM</title>
-      <link>https://dibbla.github.io/posts.zh/learn_notes.zh/generative_n_world_model/ddpm/</link>
-      <pubDate>Thu, 13 Jun 2024 22:47:52 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts.zh/learn_notes.zh/generative_n_world_model/ddpm/</guid>
-      <description>In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.
-References:
-VAE on Wikipedia
-Lil&amp;rsquo;Log What are Diffusion Models?</description>
-    </item>
-    <item>
-      <title>Diffusion Family: DDPM</title>
       <link>https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm/</link>
       <pubDate>Thu, 13 Jun 2024 22:47:52 +0800</pubDate>
       <guid>https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm/</guid>

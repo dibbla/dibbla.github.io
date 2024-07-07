@@ -5,9 +5,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Generative Models and World Models | Dibbla.Space</title>
+<title>生成模型与世界模型 | Dibbla.Space</title>
 <meta name="keywords" content="">
-<meta name="description" content="Notes on generative models, as well as world models which I find to be closely related.">
+<meta name="description" content="关于生成模型的笔记，以及我认为与之密切相关的世界模型。">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="https://dibbla.github.io/zh/posts.zh/learn_notes.zh/generative_n_world_model/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
@@ -74,7 +74,7 @@ onload="renderMathInElement(document.body,
 
   
 
-<meta property="og:title" content="Generative Models and World Models" />
+<meta property="og:title" content="生成模型与世界模型" />
 <meta property="og:description" content="Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dibbla.github.io/zh/posts.zh/learn_notes.zh/generative_n_world_model/" />
@@ -83,7 +83,7 @@ onload="renderMathInElement(document.body,
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://dibbla.github.io/papermod-cover.png" />
-<meta name="twitter:title" content="Generative Models and World Models"/>
+<meta name="twitter:title" content="生成模型与世界模型"/>
 <meta name="twitter:description" content="Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod"/>
 
 
@@ -95,13 +95,13 @@ onload="renderMathInElement(document.body,
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "Posts.zhs",
+      "name": "博文",
       "item": "https://dibbla.github.io/zh/posts.zh/"
     }, 
     {
       "@type": "ListItem",
       "position":  2 ,
-      "name": "Generative Models and World Models",
+      "name": "生成模型与世界模型",
       "item": "https://dibbla.github.io/zh/posts.zh/learn_notes.zh/generative_n_world_model/"
     }
   ]
@@ -166,6 +166,11 @@ onload="renderMathInElement(document.body,
                 </a>
             </li>
             <li>
+                <a href="https://dibbla.github.io/zh/posts.zh/recipes.zh" title="菜谱">
+                    <span>菜谱</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://dibbla.github.io/zh/search/" title="搜索">
                     <span>搜索</span>
                 </a>
@@ -174,15 +179,29 @@ onload="renderMathInElement(document.body,
     </nav>
 </header>
 <main class="main"> 
-<header class="page-header"><div class="breadcrumbs"><a href="https://dibbla.github.io/zh/">主页</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/zh/posts.zh/">Posts.zhs</a></div>
+<header class="page-header"><div class="breadcrumbs"><a href="https://dibbla.github.io/zh/">主页</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/zh/posts.zh/">博文</a></div>
   <h1>
-    Generative Models and World Models
+    生成模型与世界模型
   </h1>
 </header>
-<div class="post-content"><p>Notes on generative models, as well as world models which I find to be closely related.</p>
+<div class="post-content"><!-- Notes on generative models, as well as world models which I find to be closely related. -->
+<!-- 中文 -->
+<p>关于生成模型的笔记，以及我认为与之密切相关的世界模型。</p>
 
 
 </div>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">扩散家族: DDPM
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>翻译自英文版本 在这篇博客中，我们将尝试理解扩散家族中的成员——DDPM。鉴于变分自编码器（VAE）和扩散模型共享的常见结构，我们首先讨论一些重要的VAE内容，然后介绍DDPM。这篇博客试图做到自成体系并在数学上清晰，但假定读者有一定的VAE和生成模型的先验知识。 参考文献: VAE 在 Wikipedia Lil’Log 什么是扩散模型? 滑铁卢大学 STAT940 第17讲 by Ali Ghodsi VAE 和 ELBO 在生成模型中，我们的主要目标是观察数据集，学习其底层分布，然后从学习到的分布中生成新样本。在VAE方案中，我们采用类似于自编码器的结构，如下图所示： graph LR A[输入] --&gt; B[编码器] B --&gt; C[潜在空间] C --&gt; D[解码器] D --&gt; E[输出] N((噪声)) --&gt; C 在推理过程中，我们会舍弃编码器，采样一些噪声来构建潜在变量，然后使用解码器生成样本。潜在变量通常从标准高斯分布中采样。 我知道这可能仍然不清楚，所以让我们深入数学细节。 假设我们有一些数据，我们可以用参数 $\theta$ 来建模数据分布。分布可以表示为 $p_\theta(x) = p(x|\theta)$。问题是我们不知道参数 $\theta$，这正是我们想要学习的。我们能最大化数据的似然吗？可以，但这可能难以优化好，并且我们失去了生成新样本的能力。 VAE引入了潜在变量 $z$ 来建模数据的复杂结构，它与数据 $x$ 具有联合分布。然后 $p_\theta(x)$ 是 $p_\theta(x, z)$ 的边缘分布。我们可以将边缘分布写为： $$ p_\theta(x) = \int p_\theta(x, z) dz $$ 根据简单的概率规则，我们进一步写成： $$ p_\theta(x) = \int p_\theta(x|z)p_\theta(z) dz $$...</p>
+  </div>
+  <footer class="entry-footer"><span title='2024-06-13 22:47:52 +0800 HKT'>六月 13, 2024</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to 扩散家族: DDPM" href="https://dibbla.github.io/zh/posts.zh/learn_notes.zh/generative_n_world_model/ddpm/"></a>
+</article>
     </main>
     
 <footer class="footer">

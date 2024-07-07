@@ -65,6 +65,9 @@ languages:
         - name: "博文"
           url: "/posts.zh"
           weight: 9
+        - name: "菜谱"
+          url: "/posts.zh/recipes.zh"
+          weight: 9
         - name: "搜索"
           url: "search/"
           weight: 10
