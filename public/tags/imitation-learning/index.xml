@@ -15,6 +15,14 @@
     <atom:link href="https://dibbla.github.io/tags/imitation-learning/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>The Intervention-based Imitation Learning (IIL) Family</title>
+      <link>https://dibbla.github.io/posts.zh/papers.zh/iil_family/</link>
+      <pubDate>Sat, 21 Oct 2023 11:37:48 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts.zh/papers.zh/iil_family/</guid>
+      <description>From DAgger, to HG-DAgger and more recent advances
+DAgger Dataset Aggregation (DAgger) is a imitation learning algorithm proposed in AISTAT11 paper A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning by Stéphane Ross, Geoffrey J. Gordon and J. Andrew Bagnell. It is a simple yet effective algorithm that has been widely used in imitation learning, and as you can tell from the title, it&amp;rsquo;s not related to human-in-the-loop RL.</description>
+    </item>
+    <item>
+      <title>The Intervention-based Imitation Learning (IIL) Family</title>
       <link>https://dibbla.github.io/posts/papers/iil_family/</link>
       <pubDate>Sat, 21 Oct 2023 11:37:48 +0800</pubDate>
       <guid>https://dibbla.github.io/posts/papers/iil_family/</guid>

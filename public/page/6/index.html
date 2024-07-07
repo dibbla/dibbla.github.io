@@ -193,53 +193,6 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Tutorial 1: Optimizers
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>By Yinggan XU Dibbla
-The tutorial video can be found here This notebook will only cover the basic optimizers and their ideas. However, the optimizers for DL remains a very interesting question.
-Background Knowledge $\mu$-strong Convexity We can refer to this note. A function $f$ is $\mu$-strong convex if:
-$$f(y)\ge f(x)&#43;\nabla f(x)^T(y-x) &#43; \frac{\mu}{2}||y-x||^2\newline \text{for some $\mu\ge0$ and for all $x,y$}$$
-Note that Strong convexity doesn’t necessarily require the function to be differentiable, and the gradient is replaced by the sub-gradient when the function is non-smooth....</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-07-02 15:00:02 +0800 HKT'>July 2, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Tutorial 1: Optimizers" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial1/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Linux
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Environment PATH &amp; .bashrc Add a dir to PATH Add this line to .bashrc if your dir is “/home/yinggan/.local/bin”:
-export PATH=&#34;/home/yinggan/.local/bin:$PATH&#34; Disk Check disk status df -h Check file disk usage du --max-depth=1 -h [file position] You can search further for du command.
-ls -lh This also works.
-Python Environment VSC install tensorboard extension The VSC auto run this command
-/bin/python3 /home/yinggan/.vscode-server/extensions/ms-python.python-2022.10.1/pythonFiles/shell_exec.py /bin/python3 -m pip install -U tensorboard /tmp/tmp-3690113vmd9xrwV8cpD.log And we also have warnings:...</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-07-01 13:48:53 +0800 HKT'>July 1, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Linux" href="http://localhost:1313/posts/cheating_sheet/linux/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Lecture 3: Validation &amp; Why Deep?
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>By Yinggan XU Dibbla
-In this Lecture, Lee introduces the idea of select best model through validation set performance. Lee also explains how deep NN outperforms fat (wide) NN.
-Validation set The CORE question we want to figure out is Why I used validation set but still overfit?
-graph LR id1[model 1 with para space H1] id2[model 2 with para space H2] id3[model 3 with para space H3] id4[Validation Set] id1--&gt;id4 id2--&gt;id4 id3--&gt;id4 id5[Validation-Loss-1=0....</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-06-28 00:04:42 +0800 HKT'>June 28, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Lecture 3: Validation &amp; Why Deep?" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture3/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">Lecture 1&amp;2: Basics of ML and Why Fail
     </h2>
   </header>

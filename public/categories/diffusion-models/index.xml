@@ -11,8 +11,31 @@
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 13 Jun 2024 22:47:52 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 28 Jun 2024 21:24:58 +0800</lastBuildDate>
     <atom:link href="https://dibbla.github.io/categories/diffusion-models/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>DDPM: Implementation Matters!</title>
+      <link>https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/</link>
+      <pubDate>Fri, 28 Jun 2024 21:24:58 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/</guid>
+      <description>Implementation really matters when it comes to training Diffusion Models. In this post, we will discuss some tircks, some problems I encountered, coding details and model architectures that avoid awkward failure of noise in noise out.
+Our goal is to generate satisfying samples from 2 common datasets: MNIST (easier) and CIFAR-10 (harder).
+References:
+The Annotated Diffusion Model
+Diffusers
+Lil&amp;rsquo;Log What are Diffusion Models?
+UNet Architecture UNet is a common architecture for image generation.</description>
+    </item>
+    <item>
+      <title>Diffusion Family: DDPM</title>
+      <link>https://dibbla.github.io/posts.zh/learn_notes.zh/generative_n_world_model/ddpm/</link>
+      <pubDate>Thu, 13 Jun 2024 22:47:52 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts.zh/learn_notes.zh/generative_n_world_model/ddpm/</guid>
+      <description>In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.
+References:
+VAE on Wikipedia
+Lil&amp;rsquo;Log What are Diffusion Models?</description>
+    </item>
     <item>
       <title>Diffusion Family: DDPM</title>
       <link>https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm/</link>

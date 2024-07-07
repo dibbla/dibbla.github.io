@@ -15,6 +15,17 @@
     <atom:link href="https://dibbla.github.io/tags/robotics/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>A General List of Robotics Paper Resources</title>
+      <link>https://dibbla.github.io/posts.zh/papers.zh/robotics_source_list/</link>
+      <pubDate>Fri, 21 Oct 2022 19:11:08 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts.zh/papers.zh/robotics_source_list/</guid>
+      <description>Here I listed several resources for Robotics papers. Maybe the list will focus more on Robot Learning aspect.
+First of all, you may check arXiv.RO everyday with my newly developed project Everyday-arXiv.
+There are several different conferences about robotics (of course we can see many CV/ML works published on these conference today).
+RSS Robotics: Science and Systems (RSS). Accepted papers can be accessed via RSS official website.
+CoRL The Conference on Robot Learning (CoRL) is an annual international conference focusing on the intersection of robotics and machine learning.</description>
+    </item>
+    <item>
+      <title>A General List of Robotics Paper Resources</title>
       <link>https://dibbla.github.io/posts/papers/robotics_source_list/</link>
       <pubDate>Fri, 21 Oct 2022 19:11:08 +0800</pubDate>
       <guid>https://dibbla.github.io/posts/papers/robotics_source_list/</guid>

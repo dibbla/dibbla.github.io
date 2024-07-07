@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>RL and Deep RL on Dibbla.Space</title>
+    <link>https://dibbla.github.io/zh/posts.zh/learn_notes.zh/rl_n_drl/</link>
+    <description>Recent content in RL and Deep RL on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>zh</language>
+    <lastBuildDate></lastBuildDate>
+    <atom:link href="https://dibbla.github.io/zh/posts.zh/learn_notes.zh/rl_n_drl/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

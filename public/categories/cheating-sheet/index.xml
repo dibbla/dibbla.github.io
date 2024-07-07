@@ -15,6 +15,13 @@
     <atom:link href="https://dibbla.github.io/categories/cheating-sheet/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>DL Basics</title>
+      <link>https://dibbla.github.io/posts.zh/cheating_sheet.zh/dl_basics/</link>
+      <pubDate>Fri, 15 Jul 2022 11:59:43 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts.zh/cheating_sheet.zh/dl_basics/</guid>
+      <description>Epoch An epoch means put the whole training set into network for training once. . Batch A whole dataset might be too large for us to compute. So we divide it into several batches, and put batches into the network. This also indicates that we may update the network for multiple times in a single epoch. . Iteration Interation number indicates how many times we need to put a dataset into the network.</description>
+    </item>
+    <item>
+      <title>DL Basics</title>
       <link>https://dibbla.github.io/posts/cheating_sheet/dl_basics/</link>
       <pubDate>Fri, 15 Jul 2022 11:59:43 +0800</pubDate>
       <guid>https://dibbla.github.io/posts/cheating_sheet/dl_basics/</guid>

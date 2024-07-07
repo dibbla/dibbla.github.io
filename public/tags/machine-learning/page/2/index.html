@@ -182,6 +182,48 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Household DRL 0: DQN
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
+Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:...</p>
+  </div>
+  <footer class="entry-footer"><span title='2022-12-10 01:20:30 +0800 HKT'>December 10, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Household DRL 0: DQN" href="https://dibbla.github.io/posts/learn_notes/rl_n_drl/household_dqn/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Entropy and Mutual Info
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Reference: Here, which is a well-written introduction to both concepts.
+Entropy “The entropy of a random variable is a function which attempts to characterize the “unpredictability” of a random variable.” The unpredictability is both related to the frequency and the number of outcomes. A fair 666-sided die is more unpredictable than 6-sided die. But if we cheat on 666-sided one by making the side with number 1 super heavy, we may then find the 666-sided die more predictable....</p>
+  </div>
+  <footer class="entry-footer"><span title='2022-09-19 19:21:17 +0800 HKT'>September 19, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Entropy and Mutual Info" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/entropy_and_mutual_info/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Compute Gradient for Matrix
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>This is an additional but useful note.
+First recap the derivatives for scalars, for example: $\frac{dy}{dx} = nx^{n-1}$ for $y = x^n$. And we all know the rules for different kinds of functions/composed functions.
+Note that the derivative does not always exist.
+When we generalize derivatives to gradients, we are generalizing scalars vectors. In this case, the shape matters.
+scalar vector scalar $\frac{\partial y}{\partial x}$ $\frac{\partial y}{\partial \textbf{x}}$ scalar $\frac{\partial \textbf{y}}{\partial x}$ $\frac{\partial \textbf{y}}{\partial \textbf{x}}$ Case 1: y is scalar, x is vector $$x = [x_1,x_2,x_3,\cdots,x_n]^T$$ $$\frac{\partial y}{\partial \textbf{x}}=[\frac{\partial y}{\partial x_1},\frac{\partial y}{\partial x_2},\cdots,\frac{\partial y}{\partial x_n}]$$...</p>
+  </div>
+  <footer class="entry-footer"><span title='2022-08-06 23:06:51 +0800 HKT'>August 6, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Compute Gradient for Matrix" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/gradient_for_matrix/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Tutorial 3-1: RNN
     </h2>
   </header>
@@ -210,55 +252,12 @@ Before that, we need to know the structure of a picture....</p>
   <footer class="entry-footer"><span title='2022-07-03 15:35:54 +0800 HKT'>July 3, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
   <a class="entry-link" aria-label="post link to Tutorial 2: CNN" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/hyl_tutorial2/"></a>
 </article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Tutorial 1: Optimizers
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>By Yinggan XU Dibbla
-The tutorial video can be found here This notebook will only cover the basic optimizers and their ideas. However, the optimizers for DL remains a very interesting question.
-Background Knowledge $\mu$-strong Convexity We can refer to this note. A function $f$ is $\mu$-strong convex if:
-$$f(y)\ge f(x)&#43;\nabla f(x)^T(y-x) &#43; \frac{\mu}{2}||y-x||^2\newline \text{for some $\mu\ge0$ and for all $x,y$}$$
-Note that Strong convexity doesn’t necessarily require the function to be differentiable, and the gradient is replaced by the sub-gradient when the function is non-smooth....</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-07-02 15:00:02 +0800 HKT'>July 2, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Tutorial 1: Optimizers" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/hyl_tutorial1/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Lecture 3: Validation &amp; Why Deep?
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>By Yinggan XU Dibbla
-In this Lecture, Lee introduces the idea of select best model through validation set performance. Lee also explains how deep NN outperforms fat (wide) NN.
-Validation set The CORE question we want to figure out is Why I used validation set but still overfit?
-graph LR id1[model 1 with para space H1] id2[model 2 with para space H2] id3[model 3 with para space H3] id4[Validation Set] id1--&gt;id4 id2--&gt;id4 id3--&gt;id4 id5[Validation-Loss-1=0....</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-06-28 00:04:42 +0800 HKT'>June 28, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Lecture 3: Validation &amp; Why Deep?" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/hyl_lecture3/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Lecture 1&amp;2: Basics of ML and Why Fail
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>By Yinggan XU Dibbla
-The notebook basically is a summary for what is mentioned in Hung-Yi Lee’s ML course 2022. Sometimes people have contradictive ideas like whether PPO is an off-policy algorithm (or my grammar mistakes in the notebook) , but in this notebook, I’m going to make things aligned with Hung-Yi Lee’s idea.
-Lecture 1 - Intro &amp; Basic Idea of ML The basic idea of ML, according to Lee, is to find a function....</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-06-27 21:17:47 +0800 HKT'>June 27, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Lecture 1&amp;2: Basics of ML and Why Fail" href="https://dibbla.github.io/posts/learn_notes/note_for_ml/hyl_lecture12/"></a>
-</article>
 <footer class="page-footer">
   <nav class="pagination">
     <a class="prev" href="https://dibbla.github.io/tags/machine-learning/">
       «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://dibbla.github.io/tags/machine-learning/page/3/">Next&nbsp;&nbsp;»
     </a>
   </nav>
 </footer>

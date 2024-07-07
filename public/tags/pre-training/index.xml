@@ -15,6 +15,14 @@
     <atom:link href="https://dibbla.github.io/tags/pre-training/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Pre-training with RL: APT</title>
+      <link>https://dibbla.github.io/posts.zh/papers.zh/paperpre-training_apt/</link>
+      <pubDate>Sat, 24 Sep 2022 23:24:22 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts.zh/papers.zh/paperpre-training_apt/</guid>
+      <description>Behave From the Void: Unsupervised Active Pre-training paper
+The paper, Behave From the Void: Unsupervised Active Pre-training, proposed a new method for pretraining RL agents, APT , which is claimed to beat all baselines on DMControl Suite. As the abstract pointed out: the key novel idea is to explore the environment by maximizing a non-parametric entropy computed in a abstract representation space. This blog will take a look at the motivation, method and explanation of the paper, as well as compare it with the other AAAI paper.</description>
+    </item>
+    <item>
+      <title>Pre-training with RL: APT</title>
       <link>https://dibbla.github.io/posts/papers/paperpre-training_apt/</link>
       <pubDate>Sat, 24 Sep 2022 23:24:22 +0800</pubDate>
       <guid>https://dibbla.github.io/posts/papers/paperpre-training_apt/</guid>

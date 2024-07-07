@@ -15,6 +15,17 @@
     <atom:link href="https://dibbla.github.io/tags/hanabi/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Hanabi Paper List</title>
+      <link>https://dibbla.github.io/posts.zh/papers.zh/hanabi_paper_list/</link>
+      <pubDate>Sat, 16 Jul 2022 22:46:22 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts.zh/papers.zh/hanabi_paper_list/</guid>
+      <description>Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
+Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
+Survey The Hanabi challenge: A new frontier for AI research Check here
+The 2018 Hanabi Competition Check here
+MCTS Re-determinizing MCTS in Hanabi Check here</description>
+    </item>
+    <item>
+      <title>Hanabi Paper List</title>
       <link>https://dibbla.github.io/posts/papers/hanabi_paper_list/</link>
       <pubDate>Sat, 16 Jul 2022 22:46:22 +0800</pubDate>
       <guid>https://dibbla.github.io/posts/papers/hanabi_paper_list/</guid>

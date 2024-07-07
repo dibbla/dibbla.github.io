@@ -15,6 +15,14 @@
     <atom:link href="https://dibbla.github.io/categories/reinforcement-learning-note/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Household DRL 0: DQN</title>
+      <link>https://dibbla.github.io/posts.zh/learn_notes.zh/rl_n_drl/household_dqn/</link>
+      <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
+      <guid>https://dibbla.github.io/posts.zh/learn_notes.zh/rl_n_drl/household_dqn/</guid>
+      <description>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
+Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:</description>
+    </item>
+    <item>
+      <title>Household DRL 0: DQN</title>
       <link>https://dibbla.github.io/posts/learn_notes/rl_n_drl/household_dqn/</link>
       <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
       <guid>https://dibbla.github.io/posts/learn_notes/rl_n_drl/household_dqn/</guid>

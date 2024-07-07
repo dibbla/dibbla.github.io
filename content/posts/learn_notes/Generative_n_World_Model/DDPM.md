@@ -10,7 +10,6 @@ tags:
 - Diffusion Models
 - DDPM
 - DDIM
-- Diffusion Models
 ---
 
 In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.
@@ -283,7 +282,7 @@ Now we go back to the loss derivation. First we look at the KL divergence, and o
 
 The KL divergence term is then the KL divergence between distribution $q(x)=\mathcal{N}(x|\mu_q, \Sigma_q)$ and $p(x)=\mathcal{N}(x|\mu_p, \Sigma_p)$, where for $p$ the mean is $\mu_\theta(x_t, t)=\frac{1}{\sqrt{\alpha_t}}(x_t - \frac{1-\alpha_t}{\sqrt{1-\bar{\alpha}\_t}}\epsilon_\theta(x_t, t))$.
 
-The losee function is then:
+The loss function is then:
 $$
 \begin{aligned}
 &\ L_t \\\\

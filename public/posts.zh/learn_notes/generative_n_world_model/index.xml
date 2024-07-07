@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Generative Models and World Models on Dibbla.Space</title>
+    <link>http://localhost:1313/posts.zh/learn_notes/generative_n_world_model/</link>
+    <description>Recent content in Generative Models and World Models on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 13 Jun 2024 22:47:52 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/posts.zh/learn_notes/generative_n_world_model/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Diffusion Family: DDPM</title>
+      <link>http://localhost:1313/posts.zh/learn_notes/generative_n_world_model/ddpm/</link>
+      <pubDate>Thu, 13 Jun 2024 22:47:52 +0800</pubDate>
+      <guid>http://localhost:1313/posts.zh/learn_notes/generative_n_world_model/ddpm/</guid>
+      <description>In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.
+References:
+VAE on Wikipedia
+Lil&amp;rsquo;Log What are Diffusion Models?</description>
+    </item>
+  </channel>
+</rss>
