@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Guided Diffusion on Dibbla.Space</title>
+    <link>http://localhost:1313/tags/guided-diffusion/</link>
+    <description>Recent content in Guided Diffusion on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 11 Jul 2024 21:54:18 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/guided-diffusion/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Diffusion Family: Classifier Guided Diffusion Models</title>
+      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/</link>
+      <pubDate>Thu, 11 Jul 2024 21:54:18 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/</guid>
+      <description>We have talked about DDPM, which generates samples from Gaussian noises. But here is the problem, the samples are not conditioned on any information, thus cannot be controlled. In this post, we will talk about how to condition the diffusion models on some information, which is called classifier guided diffusion models.</description>
+    </item>
+  </channel>
+</rss>

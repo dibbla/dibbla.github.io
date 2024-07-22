@@ -21,8 +21,8 @@
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="https://dibbla.github.io/index.xml">
 <link rel="alternate" type="application/json" href="https://dibbla.github.io/index.json">
-<link rel="alternate" hreflang="zh" href="https://dibbla.github.io/zh/">
 <link rel="alternate" hreflang="en" href="https://dibbla.github.io/">
+<link rel="alternate" hreflang="zh" href="https://dibbla.github.io/zh/">
 <noscript>
     <style>
         #theme-toggle,
@@ -238,7 +238,21 @@ This site is under aggressive development. Maybe return later for more content. 
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">DDPM: Implementation Matters!
+    <h2 class="entry-hint-parent">Diffusion Family: Score Matching Langevin Dynamics
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>References:
+Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan
+Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let’s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat)....</p>
+  </div>
+  <footer class="entry-footer"><span title='2024-07-15 22:00:37 +0800 HKT'>July 15, 2024</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Diffusion Family: Score Matching Langevin Dynamics" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Diffusion Family: DDPM? Implementation Matters!
     </h2>
   </header>
   <div class="entry-content">
@@ -251,7 +265,7 @@ Lil’Log What are Diffusion Models?
 UNet Architecture UNet is a common architecture for image generation....</p>
   </div>
   <footer class="entry-footer"><span title='2024-06-28 21:24:58 +0800 HKT'>June 28, 2024</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to DDPM: Implementation Matters!" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/"></a>
+  <a class="entry-link" aria-label="post link to Diffusion Family: DDPM? Implementation Matters!" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/"></a>
 </article>
 
 <article class="post-entry"> 
@@ -292,19 +306,6 @@ Lil’Log What are Diffusion Models?...</p>
   </div>
   <footer class="entry-footer"><span title='2024-06-13 16:25:43 +0800 HKT'>June 13, 2024</span>&nbsp;·&nbsp;Dibbla</footer>
   <a class="entry-link" aria-label="post link to Sutton &amp; Barto Reading Note: Chapter 1-2" href="https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">The Intervention-based Imitation Learning (IIL) Family
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>From DAgger, to HG-DAgger and more recent advances
-DAgger Dataset Aggregation (DAgger) is a imitation learning algorithm proposed in AISTAT11 paper A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning by Stéphane Ross, Geoffrey J. Gordon and J. Andrew Bagnell. It is a simple yet effective algorithm that has been widely used in imitation learning, and as you can tell from the title, it’s not related to human-in-the-loop RL....</p>
-  </div>
-  <footer class="entry-footer"><span title='2023-10-21 11:37:48 +0800 HKT'>October 21, 2023</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to The Intervention-based Imitation Learning (IIL) Family" href="https://dibbla.github.io/posts/papers/iil_family/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

@@ -1,5 +1,5 @@
 ---
-title: "DDPM: Implementation Matters!"
+title: "Diffusion Family: DDPM? Implementation Matters!"
 date: 2024-06-28T21:24:58+08:00
 draft: false
 categories:
