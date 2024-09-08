@@ -1,26 +1,26 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto">
 
-<head><meta charset="utf-8">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>Diffusion Family: Score Matching Langevin Dynamics | Dibbla.Space</title>
+<title>Diffusion Family: Score Matching Langevin Dynamics and More | Dibbla.Space</title>
 <meta name="keywords" content="Generative Models, Diffusion Models, Score Matching">
 <meta name="description" content="References:
-Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan
+Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan Dr. Yang Song&rsquo;s blog on Score Matching
 Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).">
 <meta name="author" content="Dibbla">
-<link rel="canonical" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/">
+<link rel="canonical" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
-<link rel="icon" href="https://dibbla.github.io/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="https://dibbla.github.io/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://dibbla.github.io/favicon-32x32.png">
-<link rel="apple-touch-icon" href="https://dibbla.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://dibbla.github.io/safari-pinned-tab.svg">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/">
 <noscript>
     <style>
         #theme-toggle,
@@ -75,23 +75,23 @@ onload="renderMathInElement(document.body,
 
   
 
-<meta property="og:title" content="Diffusion Family: Score Matching Langevin Dynamics" />
+<meta property="og:title" content="Diffusion Family: Score Matching Langevin Dynamics and More" />
 <meta property="og:description" content="References:
-Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan
+Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan Dr. Yang Song&rsquo;s blog on Score Matching
 Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat)." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/" />
-<meta property="og:image" content="https://dibbla.github.io/papermod-cover.png" />
+<meta property="og:url" content="http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/" />
+<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
 <meta property="article:section" content="posts" />
 <meta property="article:published_time" content="2024-07-15T22:00:37+08:00" />
 <meta property="article:modified_time" content="2024-07-15T22:00:37+08:00" />
 
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://dibbla.github.io/papermod-cover.png" />
-<meta name="twitter:title" content="Diffusion Family: Score Matching Langevin Dynamics"/>
+<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
+<meta name="twitter:title" content="Diffusion Family: Score Matching Langevin Dynamics and More"/>
 <meta name="twitter:description" content="References:
-Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan
+Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan Dr. Yang Song&rsquo;s blog on Score Matching
 Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat)."/>
 
 
@@ -104,25 +104,25 @@ Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a 
       "@type": "ListItem",
       "position":  1 ,
       "name": "Posts",
-      "item": "https://dibbla.github.io/posts/"
+      "item": "http://localhost:1313/posts/"
     }, 
     {
       "@type": "ListItem",
       "position":  2 ,
       "name": "Notes",
-      "item": "https://dibbla.github.io/posts/learn_notes/"
+      "item": "http://localhost:1313/posts/learn_notes/"
     }, 
     {
       "@type": "ListItem",
       "position":  3 ,
       "name": "Generative Models and World Models",
-      "item": "https://dibbla.github.io/posts/learn_notes/generative_n_world_model/"
+      "item": "http://localhost:1313/posts/learn_notes/generative_n_world_model/"
     }, 
     {
       "@type": "ListItem",
       "position":  4 ,
-      "name": "Diffusion Family: Score Matching Langevin Dynamics",
-      "item": "https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/"
+      "name": "Diffusion Family: Score Matching Langevin Dynamics and More",
+      "item": "http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/"
     }
   ]
 }
@@ -131,16 +131,16 @@ Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a 
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Diffusion Family: Score Matching Langevin Dynamics",
-  "name": "Diffusion Family: Score Matching Langevin Dynamics",
-  "description": "References:\nTutorial on Diffusion Models for Imaging and Vision by Stanley Chan\nBasics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let\u0026rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).",
+  "headline": "Diffusion Family: Score Matching Langevin Dynamics and More",
+  "name": "Diffusion Family: Score Matching Langevin Dynamics and More",
+  "description": "References:\nTutorial on Diffusion Models for Imaging and Vision by Stanley Chan Dr. Yang Song\u0026rsquo;s blog on Score Matching\nBasics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let\u0026rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).",
   "keywords": [
     "Generative Models", "Diffusion Models", "Score Matching"
   ],
-  "articleBody": " References:\nTutorial on Diffusion Models for Imaging and Vision by Stanley Chan\nBasics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let’s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).\nThe Langevin Dynamics saples data from an iterative procdure, with $t=1,2,3,…,T$: $$ x_{t+1} = x_t + \\tau \\nabla_x \\log p(x_t) + \\sqrt{2\\tau}z,\\quad z\\sim \\mathcal{N}(0, I) $$\nIf ignored the noise term $\\sqrt{2\\tau}z$, the Langevin Dynamics is exactly the gradient decent of the log-likelihood of the data. The decent direction $\\nabla_x \\log p(x_t)$ makes the data converge to distribution $p(x)$.\nAnother way to think of this is to consider the $x$ to be a peak of a hill (like the tip of a Gaussian distribution), and the $\\nabla_x \\log p(x_t)$ is the force that pushes the $x$ to the bottom of the hill. So the Langevin Dynamics is equivalent to: $$ x^\\star = \\argmax_x \\log p(x) $$\nNotice that the distribution is fixed, but we move around with $x$ to find the peak of the distribution.\nAfter we have the regular gradient decent, we add a noise with fixed step size $\\sqrt{2\\tau}z$ to the $x$ to make the sampling go around and oscillate around the peak. In this view, Langevin dynamics is stochastic gradient decent.\nStein’s Score Function In the previous section, the distribution $p(x)$ is assumed to be fixed. Now we parametrize the distribution with a parameter $\\theta$, and the distribution becomes $p_\\theta(x)$.\nThe Stein’s score function is defined as: $$ s_\\theta(x) \\triangleq \\nabla_x \\log p_\\theta(x) $$\nDo not confuse with ordinary score function which is about $\\theta$: $$ s_x(\\theta) = \\nabla_\\theta \\log p_\\theta(x) $$\nNow we call Stein’s score function as the score function.\nThe score function is the gradient w.r.t. $x$. It is a vector field, and we can see from a 2-D example: $$ \\nabla_x \\log p_\\theta(x) = \\begin{bmatrix} \\frac{\\partial}{\\partial x_1}\\log p_\\theta(x) \\\\ \\\\ \\frac{\\partial}{\\partial x_2}\\log p_\\theta(x) \\end{bmatrix} $$\nScore Matching Recall Stein’s score function $s_\\theta(x) = \\nabla_x \\log p_\\theta(x)$. We actually have no access to the true distribution $p_\\theta(x)$, and that’s exactly what we want when training generative models.\nWhile many ways can be used to build an approximation to the true distribution, we introduce denoising score matching.\nWe optimize the following objective: $$ J_{\\text{DSM}}(\\theta) \\triangleq \\mathbb{E}_{x, x’\\sim q(x,x’)}\\left[\\frac{1}{2}|s_\\theta(x) - \\nabla_x \\log p_\\theta(x|x’)|^2\\right] $$\nQuestion: Why such objective matches socres? How does it help with estimating $\\theta$?\nSee the next section 😎\nwhere we can understand $x’$ as a constructed variable which has a joint distribution with $x$. In diffusion models’ context, it is a noisy version of the original data.\nFor Gaussian process of $x$, that $q(x|x’) = \\mathcal{N}(x|x’, \\sigma^2 I)$, we let $x = x’ + \\sigma z$, and the objective becomes: $$ \\begin{aligned} \\nabla_x \\log q(x|x’) \u0026= \\nabla_x \\log \\frac{1}{(\\sqrt{2\\pi\\sigma^2})^d}\\exp\\left(-\\frac{1}{2\\sigma^2}|x-x’|^2\\right) \\\\ \u0026= \\nabla_x \\left(-\\frac{d}{2}\\log(2\\pi\\sigma^2) - \\frac{1}{2\\sigma^2}|x-x’|^2\\right) \\\\ \u0026= -\\frac{1}{\\sigma^2}(x-x’)\\\\ \u0026= -\\frac{z}{\\sigma^2} \\end{aligned} $$\nSubstitute this into the objective, we have: $$ J_{\\text{DSM}}(\\theta) = \\mathbb{E}_{q(x’)}\\left[\\frac{1}{2}|s_\\theta(x’ + \\sigma z) + \\frac{z}{\\sigma^2}|^2\\right] $$\nAnswer to the Question Up in the previous section, we employed the denoising score matching objective to estimate $\\theta$, where the distribution $p_\\theta(x)$ is implemented as a neural network. However, readers might wonder why such objective can help us estimate $\\theta$.\nThe answer is that the objective is equivalent to minimizing the other explicit score matching objective. Consider several datapoints $x_1, x_2, …, x_n$, we can write the kernel density estimation as: $$ q(x) = \\frac{1}{M}\\sum^M_{m=1}\\frac{1}{h}K(\\frac{x-x_m}{h}) $$\nwhere $K$ is the kernel function, and $h$ is the bandwidth. One example of kernel function is the Gaussian kernel: $$ K(x) = \\frac{1}{\\sqrt{2\\pi}}\\exp(-\\frac{1}{2}x^2) $$\nWhile kernel density estimation is not what we concerned the most, $q(x)$ we construct is at best an approximation to the true distribution $p(x)$. Although $p(x)$ is never accesible, we can learn score $s_\\theta(x)$ based on $q(x)$. This gives explicit score matching objective: $$ J_{\\text{ESM}}(\\theta) = \\mathbb{E}_{x\\sim q(x)}\\left[\\frac{1}{2}|s_\\theta(x) - \\nabla_x \\log p_\\theta(x)|^2\\right] $$\nOnce we well-trained the network $s_\\theta$, we can replace it in the Langevin Dynamics to sample $x_{t+1} = x_t + \\tau s_\\theta(x_t) + \\sqrt{2\\tau}z$. The sample process leads to the underlying distribution $p(x)$.\nBy P. Vincent’s work, A connection between score matching and denoising autoencoders, there exists a connection between denoising score matching and explicit score matching. The denoising score matching objective is equivalent to the explicit score matching objective, up to a constant term. This means that the denoising score matching objective can help us estimate $\\theta$.\n",
-  "wordCount" : "787",
+  "articleBody": " References:\nTutorial on Diffusion Models for Imaging and Vision by Stanley Chan Dr. Yang Song’s blog on Score Matching\nBasics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let’s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).\nThe Langevin Dynamics saples data from an iterative procdure, with $t=1,2,3,…,T$: $$ x_{t+1} = x_t + \\tau \\nabla_x \\log p(x_t) + \\sqrt{2\\tau}z,\\quad z\\sim \\mathcal{N}(0, I) $$\nIf ignored the noise term $\\sqrt{2\\tau}z$, the Langevin Dynamics is exactly the gradient decent of the log-likelihood of the data. The decent direction $\\nabla_x \\log p(x_t)$ makes the data converge to distribution $p(x)$.\nAnother way to think of this is to consider the $x$ to be a peak of a hill (like the tip of a Gaussian distribution), and the $\\nabla_x \\log p(x_t)$ is the force that pushes the $x$ to the bottom of the hill. So the Langevin Dynamics is equivalent to: $$ x^\\star = \\argmax_x \\log p(x) $$\nNotice that the distribution is fixed, but we move around with $x$ to find t he peak of the distribution.\nAfter we have the regular gradient decent, we add a noise with fixed step size $\\sqrt{2\\tau}z$ to the $x$ to make the sampling go around and oscillate around the peak. In this view, Langevin dynamics is stochastic gradient decent.\nStein’s Score Function In the previous section, the distribution $p(x)$ is assumed to be fixed. Now we parametrize the distribution with a parameter $\\theta$, and the distribution becomes $p_\\theta(x)$.\nThe Stein’s score function is defined as: $$ s_\\theta(x) \\triangleq \\nabla_x \\log p_\\theta(x) $$\nDo not confuse with ordinary score function which is about $\\theta$: $$ s_x(\\theta) = \\nabla_\\theta \\log p_\\theta(x) $$\nNow we call Stein’s score function as the score function.\nThe score function is the gradient w.r.t. $x$. It is a vector field, and we can see from a 2-D example: $$ \\nabla_x \\log p_\\theta(x) = \\begin{bmatrix} \\frac{\\partial}{\\partial x_1}\\log p_\\theta(x) \\\\ \\\\ \\frac{\\partial}{\\partial x_2}\\log p_\\theta(x) \\end{bmatrix} $$\nEdited \u0026 Updated on Sep 4th 2024\nScore Matching for Generative Models Having some idea about the score function, we can now take a look at 2 papers by Dr. Yang Song from Standford and OpenAI. The first one is Generative Modeling by Estimating Gradients of the Data Distribution. We will take a score-based model perspective instead of the traditional diffusion model view in this blog series(but we will soon see that they are deeply connected).\nGenerative Modeling by Estimating Gradients of the Data Distribution Before focusing on the score matching, the big picture is that we want to model the data distribution $p(x)$ and sample new data out of it. In likelihood-based models, we directly model the PDF with parameters. The PDF looks like\n$$ p_\\theta(x) = \\frac{1}{Z(\\theta)}\\exp(f_\\theta(x)) $$\nwhere $Z(\\theta)$ is viewed as a normalizing constant such that $\\int p_\\theta(x)dx = 1$. The $f_\\theta(x)$ is the energy function (unnormalized probalistic model), and the $Z(\\theta)$ is the partition function. During training, we do following optimization problem: $$ \\max_\\theta \\sum_{i=1}^N \\log p_\\theta(\\mathbf{x}_i) $$\nwhich is nothing but the maximum log-likelihood estimation. However, it is hard to compute the partition function $Z(\\theta)$, which is the integral of the energy function over the whole space.\nTo avoid computing $Z(\\theta)$, we can model score function instead. The score function, again, is $\\nabla_x \\log p_\\theta(x)$. We learn $s_\\theta(x)\\approx \\nabla_x \\log p_\\theta(x)$ instead of $p_\\theta(x)$. We now get rid of the partition function $Z(\\theta)$!\nFisher divergence is used to measure the difference between the true score function and the estimated score function. The Fisher divergence is defined as $$ D_F(s_\\theta, \\hat{s}_\\theta) = \\mathbb{E}_{x\\sim p(x)}\\left[|s_\\theta(x) - \\hat{s}_\\theta(x)|^2\\right], \\quad \\hat{s}_\\theta(x) = \\nabla_x \\log p_\\theta(x) $$\nThe Fisher divergence still require some knowledge about the unknown data score as the ground truth. There are several ways to overcome this. One simplest way is to assume a distribution of the data, called Explicit Score-Matching.\nExplicit Score-Matching employs classical kernal density estimation (KDE), which is a non-parametric method to estimate the data distribution. Given the data $\\mathbf{x} = {x_1, x_2, …, x_N}$, the data distribution is estimated as $$ \\hat{p}(x) = \\frac{1}{N}\\sum_{i=1}^N k(x - x_i) $$\nwhere $k(\\cdot)$ is the kernel function. I made a sample plot for 1-D data sampled from 2 Gaussian distributions. The kernel density estimation is shown below.\nGiven the data is known, and the model is known, we have access to the ground truth score function. We can do score-matching explicitly: $$ J_{\\text{ESM}}(\\theta) := \\mathbb{E}_{x\\sim \\hat{p}(x)}\\left[|s_\\theta(x) - \\nabla_x \\log \\hat{p}(x)|^2\\right] $$\nBy substituting the expectation with the weighted sum, we have: $$ \\begin{aligned} J_{\\text{ESM}}(\\theta) \u0026= \\sum_{i=1}^N w_i|s_\\theta(x_i) - \\nabla_x \\log \\hat{p}(x_i)|^2 \\\\ \u0026 = \\sum_{i=1}^N w_i|s_\\theta(x_i) - \\nabla_x \\log \\left(\\frac{1}{N}\\sum_{j=1}^N k(x_i - x_j)\\right)|^2 \\\\ \u0026 = \\sum_{i=1}^N \\hat{p}(x) |s_\\theta(x_i) - \\nabla_x \\log \\left(\\frac{1}{N}\\sum_{j=1}^N k(x - x_j)\\right)|^2 \\end{aligned} $$\nThen we can optimize. After optimization, we use the Langevin dynamics to sample from the model distribution: $x_{t+1} = x_t + \\tau \\nabla_x \\log p_\\theta(x_t) + \\sqrt{2\\tau}z$. For this method, the bad news is that the KDE is so bad that it cannot capture complex data distribution.\nDenoising Score Matching(DSM) is a better way to estimate the score function. As you can tell from the name, it connects to diffusion models! Previous works suggest that the objective function for DSM is: $$ J_{\\text{DSM}}(\\theta) = \\mathbb{E}_{q(x, x’)} \\left[\\frac{1}{2}|s_\\theta(x) - \\nabla_x q(x|x’)|^2\\right] $$\nWe access the ground truth score function by conditional distribution instead of a fixed estimation like KDE. Here the trick is, we don’t know the ground truth distribution/score function at all. But if we make $x$ a noisy version of $x’$, it is easier for us to get the ground truth score function. What’s more, if the noising version is controlled by us, say $x = x’ + \\sigma z$, we can estimate $q(x|x’)$ by the Gaussian distribution! The $q(x|x’)$ is the conditional distribution of $x$ given $x’$, and it is a Gaussian distribution with mean $x’$ and variance $\\sigma^2$.\n$$ \\begin{aligned} \\nabla_x \\log q(x|x’) \u0026= \\nabla_x \\log \\mathcal{N}(x; x’, \\sigma^2) \\\\ \u0026= - \\frac{x - x’}{\\sigma^2} \\end{aligned} $$\nPlug this into the objective function, we have: $$ \\begin{aligned} J_{\\text{DSM}}(\\theta) \u0026 = \\mathbb{E}_{q(x, x’)} \\left[\\frac{1}{2}|s_\\theta(x) + \\frac{x - x’}{\\sigma^2}|^2\\right]\\\\ \u0026 = \\mathbb{E}_{q(x’)} \\left[\\frac{1}{2}|s_\\theta(x’ + \\sigma z) + \\frac{z}{\\sigma^2}|^2\\right]\\\\ \\end{aligned} $$\nProf. Stanley Chen from Purdue Univ has a great picture illustrating DSM:\nOne other way to understand DSM’s objectiv is through the equivalence between DSM and ESM, i.e. $J_{\\text{DSM}}(\\theta) = J_{\\text{ESM}}(\\theta) + C$. The proof is in the paper Vincent 2011.\nOther ways to do score-matching. There are many other ways to do score-based generation. Despite what we have discussed about, one may want to take a look at Sliced Score-Matching.\nBetter Score-Matching Models As claimed by Yang Song, estimated score functions are inaccurate in low-density regions. In the loss function of ESM we can see, $\\int p(x) |s_\\theta(x) - \\nabla_x \\log p(x)|^2 dx$ is weighted by $p(x)$. In low-density regions, the $p(x)$ is small, and the loss is not well optimized.\nWhen sampling from the langevin dynamics, we are likely to sample from low-density regions. The score function is inaccurate in low-density regions, and the resulting sampling will not be good.\nScore-based generative modeling with multiple noise perturbations One way proposed by Yang Song is to perturb the data with multiple noise levels. Data perturbed by different noise levels will cover those low-density regions.\nNow we have a problem. Strong noise perturbation will make the data far from the original data distribution. We need to balance the noise level. The noise level is controlled by the variance of the Gaussian distribution. We can use a series of increasing variance to perturb the data: $\\sigma_1, \\sigma_2, …, \\sigma_K, \\sigma_{i}\\leq \\sigma_{i+1}$.\nWe can construct a new data distribution (actually multiple distributions with different noise level) with the perturbed data: $$ p_{\\sigma_i}(x) = \\int p(y)\\mathcal{N}(x; y, \\sigma_i^2 I)dy $$\nwhere $p(y)$ is the original data distribution. To sample from such a distribution, we sample $x \\sim p(x)$ and $x + \\sigma_i z$ where $z\\sim \\mathcal{N}(0, I)$.\nUsing a Noise Conditional Score-Based Model $s_\\theta(x, i)$, we hope to approximate the score function of the perturbed data distribution such that $s_\\theta(x, i) \\approx \\nabla_x \\log p_{\\sigma_i}(x)$ for all $i$. The loss function is then a weighted fisher divergence: $$ \\sum_{i=1}^K \\lambda(i)\\mathbb{E}_{x\\sim p_{\\sigma_i}(x)} (\\text{Matching Loss at } i) $$\nOf course, the matching loss is $|s_\\theta(x, i) - \\nabla_x\\log p_{\\sigma_i(x)}|^2$. The $\\lambda(i)$ is the weight for each noise level. The $\\lambda(i)$ is a hyperparameter and often chosen to be $\\sigma_i^2$ (the larger the noise level, the more weight it has).\nIn conventional score matching, we directly sampling along the direction of score function (Langevin Dynamics). In this new model, we sample along the direction of the perturbed score function. Which is annealed Langevin dynamics.\nThere are several tricks in training \u0026 sampling with perturbed data distribution. One might refer to Improved Techniques for Training Score-Based Generative Models.\nBridging Score Matching and Stochastic Differential Equations Stochastic Calculus is hard. But we might just view it as some stochastic process in a fancy formalism.\nHere is a basic generic form of SDE: $$ dx = f(x, t)dt + g(t)dw $$\nwhere $f(x, t)$ is the drift term, $g(t)$ is the diffusion term, and $dw$ is the Wiener process. The solution to this SDE is a stochastic process $x(t)$. If we let $p_t(x)$ be a function of $x(t)$, then it is analogous to $p_{\\sigma_i}(x)$ in the previous section. $p_0(x)$ is the original data distribution.\nIf we mess the SDE for a long time and let $t\\to T$, the solution $x(t)$ will converge to a stationary distribution $p_T(x)=\\pi(x)$, called prior distribution.\nSo as you may see, SDE’s process is similar to perturb data step-by-step increasing the perturbation level.\nTo sample from the SDE above, we can use the reverse SDE. It exists for any SDE. The reverse SDE is defined as: $$ dx = \\left[-f(x, T-t) + \\frac{1}{2}g^2(T-t)\\nabla_x\\log \\pi(x)\\right]dt + g(T-t)dw $$\nOr we can have the better form with $t$ to be negative: $$ dx = \\left[f(x, t) + \\frac{1}{2}g^2(t)\\nabla_x\\log \\pi(x)\\right]dt + g(t)dw $$\nAs you may have found, the reverse SDE contains the score function $\\nabla_x\\log \\pi(x)$.\nTo solve the reverse SDE, we first need to know what is the definition of the solution. A solution to a SDE is a stochastic process $x(t)$ that satisfies the SDE. To solve, we have to know terminal condition $p_T(x)$, which in our case is the prior distribution $\\pi(x)$. We also have to know the score function $\\nabla_x\\log \\pi(x)$, and we train the model to approximate this score function.\nTraining the Score Function in SDE Framework Recall our objective function in perturbed data distribution: $$ \\sum_{i=1}^K \\lambda(i)\\mathbb{E}_{x\\sim p_{\\sigma_i}(x)} (\\text{Matching Loss at } i) $$\nWe can rewrite the matching loss as: $$ \\mathbb{E}_{t\\sim \\text{Uniform}(0, T)}\\mathbb{E}_{p_t(x)}\\left[\\lambda(t)\\cdot\\text{Matching Loss at } i\\right] $$\nQuite similar huh? The $\\lambda(t)$ is the weight for each time step. The $\\lambda(t)$ is a hyperparameter used to balance the magnitude of different score matching losses.\nOnce the score function is well-trained (say by denoising score matching), we can sample from the reverse SDE to get samples from the prior distribution $\\pi(x)$ (just plug the score function into the reverse SDE, and continuously push $t$ to $T$).\nLikelihood weighting function. Song mentioned a special case in his blog, that when the drift term $f(x, t)$ is $\\lambda(t) = g(t)^2$, there is a connection between KL divergence between $p_0$ and $p_\\theta$ and the weighted Fisher divergence.\n$$ \\begin{aligned} \\text{KL}(p_0(x)|p_\\theta(x)) \u0026\\leq \\\\ \u0026\\frac{T}{2}\\mathbb{E}_{t \\in \\mathcal{U}(0, T)}\\mathbb{E}_{p_t(x)}[\\lambda(t) | \\nabla_x \\log p_t(x) - \\mathbf{s}_\\theta(x, t) |_2^2] + \\text{KL}(p_T \\mathrel| \\pi) \\end{aligned} $$\nSolvers for Reverse SDE One way to solve Euler-Maruyama method. The Euler-Maruyama method is a numerical method to solve SDE. The method is simple: we discretize the time $t$ into $T$ steps, and at each step, we sample from the Gaussian distribution and update the $x$.\n$$ \\begin{aligned} x_{t+1} \u0026= x_t + f(x_t, t)\\Delta t - g^2(t)s_\\theta(x,t)\\Delta t + g(t)\\sqrt{|\\Delta t|}z_t \\\\ z_t \u0026\\sim \\mathcal{N}(0, I) \\\\ \\Delta t \u0026= \\frac{1}{T} \\end{aligned} $$\nThere are other SDE solvers can be applied, we skip the details here.\nConclusion In this blog, we have discussed the basics of Langevin Dynamics, Stein’s score function, and score matching. We have also discussed the connection between score matching and SDE. The core part of this blog is how we train the score function, and how we apply score-matching techniques to SDE framework. We will discuss more about the sampling and ODEs in the next blog.\n",
+  "wordCount" : "2120",
   "inLanguage": "en",
-  "image": "https://dibbla.github.io/papermod-cover.png","datePublished": "2024-07-15T22:00:37+08:00",
+  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2024-07-15T22:00:37+08:00",
   "dateModified": "2024-07-15T22:00:37+08:00",
   "author":{
     "@type": "Person",
@@ -148,14 +148,14 @@ Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a 
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/"
+    "@id": "http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Dibbla.Space",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://dibbla.github.io/favicon.ico"
+      "url": "http://localhost:1313/favicon.ico"
     }
   }
 }
@@ -177,7 +177,7 @@ Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a 
 <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://dibbla.github.io/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -201,7 +201,7 @@ Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a 
                 </button>
                 <ul class="lang-switch"><li>|</li>
                     <li>
-                        <a href="https://dibbla.github.io/zh/" title="中文"
+                        <a href="http://localhost:1313/zh/" title="中文"
                             aria-label="中文">中文</a>
                     </li>
                 </ul>
@@ -209,37 +209,37 @@ Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a 
         </div>
         <ul id="menu">
             <li>
-                <a href="https://dibbla.github.io/about/" title="About">
+                <a href="http://localhost:1313/about/" title="About">
                     <span>About</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/posts/cheating_sheet" title="CheatSheet">
+                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
                     <span>CheatSheet</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/posts" title="Post">
+                <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/series" title="Series">
+                <a href="http://localhost:1313/series" title="Series">
                     <span>Series</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/categories/" title="Categories">
+                <a href="http://localhost:1313/categories/" title="Categories">
                     <span>Categories</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
                     <span>Search</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/tags/" title="Tags">
+                <a href="http://localhost:1313/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
@@ -250,9 +250,9 @@ Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a 
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="https://dibbla.github.io/">Home</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/">Posts</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/">Generative Models and World Models</a></div>
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/">Posts</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/generative_n_world_model/">Generative Models and World Models</a></div>
     <h1 class="post-title entry-hint-parent">
-      Diffusion Family: Score Matching Langevin Dynamics
+      Diffusion Family: Score Matching Langevin Dynamics and More
     </h1>
     <div class="post-meta"><span title='2024-07-15 22:00:37 +0800 HKT'>July 15, 2024</span>&nbsp;·&nbsp;Dibbla
 
@@ -260,7 +260,8 @@ Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a 
   </header> 
   <div class="post-content"><blockquote>
 <p>References:</p>
-<p><a href="https://arxiv.org/abs/2403.18103">Tutorial on Diffusion Models for Imaging and Vision</a> by Stanley Chan</p>
+<p><a href="https://arxiv.org/abs/2403.18103">Tutorial on Diffusion Models for Imaging and Vision</a> by Stanley Chan
+Dr. Yang Song&rsquo;s blog on <a href="https://yang-song.net/blog/2021/score/#the-score-function-score-based-models-and-score-matching">Score Matching</a></p>
 </blockquote>
 <h2 id="basics-of-langevin-dynamics">Basics of Langevin Dynamics<a hidden class="anchor" aria-hidden="true" href="#basics-of-langevin-dynamics">#</a></h2>
 <p>Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).</p>
@@ -273,7 +274,7 @@ $$</p>
 $$
 x^\star = \argmax_x \log p(x)
 $$</p>
-<p><strong>Notice</strong> that the distribution is fixed, but we move around with $x$ to find the peak of the distribution.</p>
+<p><strong>Notice</strong> that the distribution is fixed, but we move around with $x$ to find t he peak of the distribution.</p>
 <p>After we have the regular gradient decent, we add a noise with fixed step size $\sqrt{2\tau}z$ to the $x$ to make the sampling go around and oscillate around the peak. In this view, Langevin dynamics is stochastic gradient decent.</p>
 <h2 id="steins-score-function">Stein&rsquo;s Score Function<a hidden class="anchor" aria-hidden="true" href="#steins-score-function">#</a></h2>
 <p>In the previous section, the distribution $p(x)$ is assumed to be fixed. Now we parametrize the distribution with a parameter $\theta$, and the distribution becomes $p_\theta(x)$.</p>
@@ -294,62 +295,157 @@ $$
 \frac{\partial}{\partial x_2}\log p_\theta(x)
 \end{bmatrix}
 $$</p>
-<h2 id="score-matching">Score Matching<a hidden class="anchor" aria-hidden="true" href="#score-matching">#</a></h2>
-<p>Recall Stein&rsquo;s score function $s_\theta(x) = \nabla_x \log p_\theta(x)$. We actually have no access to the true distribution $p_\theta(x)$, and that&rsquo;s exactly what we want when training generative models.</p>
-<p>While many ways can be used to build an approximation to the true distribution, we introduce denoising score matching.</p>
-<p>We optimize the following objective:
-$$
-J_{\text{DSM}}(\theta) \triangleq \mathbb{E}_{x, x&rsquo;\sim q(x,x&rsquo;)}\left[\frac{1}{2}|s_\theta(x) - \nabla_x \log p_\theta(x|x&rsquo;)|^2\right]
+<p><em>Edited &amp; Updated on Sep 4th 2024</em></p>
+<h2 id="score-matching-for-generative-models">Score Matching for Generative Models<a hidden class="anchor" aria-hidden="true" href="#score-matching-for-generative-models">#</a></h2>
+<p>Having some idea about the score function, we can now take a look at 2 papers by Dr. Yang Song from Standford and OpenAI. The first one is  <a href="https://arxiv.org/abs/1907.05600">Generative Modeling by Estimating Gradients of the Data Distribution</a>. We will take a score-based model perspective instead of the traditional diffusion model view in this blog series(but we will soon see that they are deeply connected).</p>
+<h3 id="generative-modeling-by-estimating-gradients-of-the-data-distribution">Generative Modeling by Estimating Gradients of the Data Distribution<a hidden class="anchor" aria-hidden="true" href="#generative-modeling-by-estimating-gradients-of-the-data-distribution">#</a></h3>
+<p>Before focusing on the score matching, the big picture is that we want to model the data distribution $p(x)$ and sample new data out of it. In likelihood-based models, we directly model the PDF with parameters. The PDF looks like</p>
+<p>$$
+p_\theta(x) = \frac{1}{Z(\theta)}\exp(f_\theta(x))
 $$</p>
-<blockquote>
-<p><strong>Question: Why such objective <em>matches</em> socres? How does it help with estimating $\theta$?</strong></p>
-<p>See the next section &#x1f60e;</p>
-</blockquote>
-<p>where we can understand $x&rsquo;$ as a constructed variable which has a joint distribution with $x$. In diffusion models&rsquo; context, it is a noisy version of the original data.</p>
-<p>For Gaussian process of $x$, that $q(x|x&rsquo;) = \mathcal{N}(x|x&rsquo;, \sigma^2 I)$, we let $x = x&rsquo; + \sigma z$, and the objective becomes:
+<p>where $Z(\theta)$ is viewed as a normalizing constant such that $\int p_\theta(x)dx = 1$. The $f_\theta(x)$ is the energy function (unnormalized probalistic model), and the $Z(\theta)$ is the partition function. During training, we do following optimization problem:
+$$
+\max_\theta \sum_{i=1}^N \log p_\theta(\mathbf{x}_i)
+$$</p>
+<p>which is nothing but the maximum log-likelihood estimation. However, it is hard to compute the partition function $Z(\theta)$, which is the integral of the energy function over the whole space.</p>
+<p>To avoid computing $Z(\theta)$, we can model score function instead. The score function, again, is $\nabla_x \log p_\theta(x)$. We learn $s_\theta(x)\approx \nabla_x \log p_\theta(x)$ instead of $p_\theta(x)$. We now get rid of the partition function $Z(\theta)$!</p>
+<p>Fisher divergence is used to measure the difference between the true score function and the estimated score function. The Fisher divergence is defined as
+$$
+D_F(s_\theta, \hat{s}_\theta) = \mathbb{E}_{x\sim p(x)}\left[|s_\theta(x) - \hat{s}_\theta(x)|^2\right], \quad \hat{s}_\theta(x) = \nabla_x \log p_\theta(x)
+$$</p>
+<p>The Fisher divergence still require some knowledge about the unknown data score as the ground truth. There are several ways to overcome this. One simplest way is to assume a distribution of the data, called Explicit Score-Matching.</p>
+<p><strong>Explicit Score-Matching</strong> employs classical kernal density estimation (KDE), which is a non-parametric method to estimate the data distribution. Given the data $\mathbf{x} = {x_1, x_2, &hellip;, x_N}$, the data distribution is estimated as
+$$
+\hat{p}(x) = \frac{1}{N}\sum_{i=1}^N k(x - x_i)
+$$</p>
+<p>where $k(\cdot)$ is the kernel function. I made a sample plot for 1-D data sampled from 2 Gaussian distributions. The kernel density estimation is shown below.</p>
+<center>
+<img src="/Generative_n_World_Models/score_matching/kde.png" width=50%>
+</center>
+<p>Given the data is known, and the model is known, we have access to the ground truth score function. We can do score-matching explicitly:
+$$
+J_{\text{ESM}}(\theta) := \mathbb{E}_{x\sim \hat{p}(x)}\left[|s_\theta(x) - \nabla_x \log \hat{p}(x)|^2\right]
+$$</p>
+<p>By substituting the expectation with the weighted sum, we have:
 $$
 \begin{aligned}
-\nabla_x \log q(x|x&rsquo;) &amp;= \nabla_x \log \frac{1}{(\sqrt{2\pi\sigma^2})^d}\exp\left(-\frac{1}{2\sigma^2}|x-x&rsquo;|^2\right) \\
-&amp;= \nabla_x \left(-\frac{d}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}|x-x&rsquo;|^2\right) \\
-&amp;= -\frac{1}{\sigma^2}(x-x&rsquo;)\\
-&amp;= -\frac{z}{\sigma^2}
+J_{\text{ESM}}(\theta) &amp;= \sum_{i=1}^N w_i|s_\theta(x_i) - \nabla_x \log \hat{p}(x_i)|^2 \\
+&amp; = \sum_{i=1}^N w_i|s_\theta(x_i) - \nabla_x \log \left(\frac{1}{N}\sum_{j=1}^N k(x_i - x_j)\right)|^2 \\
+&amp; = \sum_{i=1}^N \hat{p}(x) |s_\theta(x_i) - \nabla_x \log \left(\frac{1}{N}\sum_{j=1}^N k(x - x_j)\right)|^2
 \end{aligned}
 $$</p>
-<p>Substitute this into the objective, we have:
+<p>Then we can optimize. After optimization, we use the Langevin dynamics to sample from the model distribution: $x_{t+1} = x_t + \tau \nabla_x \log p_\theta(x_t) + \sqrt{2\tau}z$. For this method, the bad news is that the KDE is so bad that it cannot capture complex data distribution.</p>
+<p><strong>Denoising Score Matching</strong>(DSM) is a better way to estimate the score function. As you can tell from the name, it connects to diffusion models! Previous works suggest that the objective function for DSM is:
 $$
-J_{\text{DSM}}(\theta) = \mathbb{E}_{q(x&rsquo;)}\left[\frac{1}{2}|s_\theta(x&rsquo; + \sigma z) + \frac{z}{\sigma^2}|^2\right]
+J_{\text{DSM}}(\theta) = \mathbb{E}_{q(x, x&rsquo;)} \left[\frac{1}{2}|s_\theta(x) - \nabla_x q(x|x&rsquo;)|^2\right]
 $$</p>
-<h2 id="answer-to-the-question">Answer to the Question<a hidden class="anchor" aria-hidden="true" href="#answer-to-the-question">#</a></h2>
-<p>Up in the previous section, we employed the denoising score matching objective to estimate $\theta$, where the distribution $p_\theta(x)$ is implemented as a neural network. However, readers might wonder why such objective can help us estimate $\theta$.</p>
-<p>The answer is that the objective is equivalent to minimizing the other explicit score matching objective. Consider several datapoints $x_1, x_2, &hellip;, x_n$, we can write the kernel density estimation as:
+<p>We access the ground truth score function by conditional distribution instead of a fixed estimation like KDE. Here the trick is, we don&rsquo;t know the ground truth distribution/score function at all. But if we make $x$ a <strong>noisy version</strong> of $x&rsquo;$, it is easier for us to get the ground truth score function. <em>What&rsquo;s more,</em> if the noising version is controlled by us, say $x = x&rsquo; + \sigma z$, we can estimate $q(x|x&rsquo;)$ by the Gaussian distribution! The $q(x|x&rsquo;)$ is the conditional distribution of $x$ given $x&rsquo;$, and it is a Gaussian distribution with mean $x&rsquo;$ and variance $\sigma^2$.</p>
+<p>$$
+\begin{aligned}
+\nabla_x \log q(x|x&rsquo;) &amp;= \nabla_x \log \mathcal{N}(x; x&rsquo;, \sigma^2) \\
+&amp;= - \frac{x - x&rsquo;}{\sigma^2}
+\end{aligned}
+$$</p>
+<p>Plug this into the objective function, we have:
 $$
-q(x) = \frac{1}{M}\sum^M_{m=1}\frac{1}{h}K(\frac{x-x_m}{h})
+\begin{aligned}
+J_{\text{DSM}}(\theta) &amp; = \mathbb{E}_{q(x, x&rsquo;)} \left[\frac{1}{2}|s_\theta(x) + \frac{x - x&rsquo;}{\sigma^2}|^2\right]\\
+&amp; = \mathbb{E}_{q(x&rsquo;)} \left[\frac{1}{2}|s_\theta(x&rsquo; + \sigma z) + \frac{z}{\sigma^2}|^2\right]\\
+\end{aligned}
 $$</p>
-<p>where $K$ is the kernel function, and $h$ is the bandwidth. One example of kernel function is the Gaussian kernel:
+<p>Prof. Stanley Chen from Purdue Univ has a great picture illustrating DSM:</p>
+<center>
+<img src="/Generative_n_World_Models/score_matching/stanley_chen_dsm.png" width=70%>
+</center>
+<p>One other way to understand DSM&rsquo;s objectiv is through the equivalence between DSM and ESM, i.e. $J_{\text{DSM}}(\theta) = J_{\text{ESM}}(\theta) + C$. The proof is in the paper <a href="https://www.iro.umontreal.ca/~vincentp/Publications/smdae_techreport.pdf">Vincent 2011</a>.</p>
+<p><strong>Other ways to do score-matching.</strong> There are many other ways to do score-based generation. Despite what we have discussed about, one may want to take a look at <strong>Sliced Score-Matching</strong>.</p>
+<h2 id="better-score-matching-models">Better Score-Matching Models<a hidden class="anchor" aria-hidden="true" href="#better-score-matching-models">#</a></h2>
+<p>As claimed by Yang Song, estimated score functions are inaccurate in low-density regions. In the loss function of ESM we can see, $\int p(x) |s_\theta(x) - \nabla_x \log p(x)|^2 dx$ is weighted by $p(x)$. In low-density regions, the $p(x)$ is small, and the loss is not well optimized.</p>
+<p>When sampling from the langevin dynamics, we are likely to sample from low-density regions. The score function is inaccurate in low-density regions, and the resulting sampling will not be good.</p>
+<h3 id="score-based-generative-modeling-with-multiple-noise-perturbations">Score-based generative modeling with multiple noise perturbations<a hidden class="anchor" aria-hidden="true" href="#score-based-generative-modeling-with-multiple-noise-perturbations">#</a></h3>
+<p>One way proposed by Yang Song is to perturb the data with multiple noise levels. Data perturbed by different noise levels will cover those low-density regions.</p>
+<center>
+<img src="/Generative_n_World_Models/score_matching/noise_perturbation.gif" width=40% repeat>
+</center>
+<p>Now we have a problem. Strong noise perturbation will make the data far from the original data distribution. We need to balance the noise level. The noise level is controlled by the variance of the Gaussian distribution. We can use a series of <em>increasing</em> variance to perturb the data: $\sigma_1, \sigma_2, &hellip;, \sigma_K, \sigma_{i}\leq \sigma_{i+1}$.</p>
+<p>We can construct a new data distribution (actually multiple distributions with different noise level) with the perturbed data:
 $$
-K(x) = \frac{1}{\sqrt{2\pi}}\exp(-\frac{1}{2}x^2)
+p_{\sigma_i}(x) = \int p(y)\mathcal{N}(x; y, \sigma_i^2 I)dy
 $$</p>
-<p>While kernel density estimation is not what we concerned the most, $q(x)$ we construct is <strong>at best</strong> an approximation to the true distribution $p(x)$. Although $p(x)$ is never accesible, we can learn score $s_\theta(x)$ based on $q(x)$. This gives explicit score matching objective:
+<p>where $p(y)$ is the original data distribution. To sample from such a distribution, we sample $x \sim p(x)$ and $x + \sigma_i z$ where $z\sim \mathcal{N}(0, I)$.</p>
+<p>Using a Noise Conditional Score-Based Model $s_\theta(x, i)$, we hope to approximate the score function of the perturbed data distribution such that $s_\theta(x, i) \approx \nabla_x \log p_{\sigma_i}(x)$ for all $i$. The loss function is then a weighted fisher divergence:
 $$
-J_{\text{ESM}}(\theta) = \mathbb{E}_{x\sim q(x)}\left[\frac{1}{2}|s_\theta(x) - \nabla_x \log p_\theta(x)|^2\right]
+\sum_{i=1}^K \lambda(i)\mathbb{E}_{x\sim p_{\sigma_i}(x)} (\text{Matching Loss at } i)
 $$</p>
-<p>Once we well-trained the network $s_\theta$, we can replace it in the Langevin Dynamics to sample $x_{t+1} = x_t + \tau s_\theta(x_t) + \sqrt{2\tau}z$. The sample process leads to the underlying distribution $p(x)$.</p>
-<p>By P. Vincent&rsquo;s work, <em>A connection between score matching and denoising autoencoders</em>, there exists a connection between denoising score matching and explicit score matching. The denoising score matching objective is equivalent to the explicit score matching objective, up to a constant term. This means that the denoising score matching objective can help us estimate $\theta$.</p>
+<p>Of course, the matching loss is $|s_\theta(x, i) - \nabla_x\log p_{\sigma_i(x)}|^2$. The $\lambda(i)$ is the weight for each noise level. The $\lambda(i)$ is a hyperparameter and often chosen to be $\sigma_i^2$ (the larger the noise level, the more weight it has).</p>
+<p>In conventional score matching, we directly sampling along the direction of score function (Langevin Dynamics). In this new model, we sample along the direction of the perturbed score function. Which is <strong>annealed Langevin dynamics</strong>.</p>
+<center>
+<img src="/Generative_n_World_Models/score_matching/anealed_LD.png" width=50%>
+</center>
+<p>There are several tricks in training &amp; sampling with perturbed data distribution. One might refer to <em>Improved Techniques for Training Score-Based Generative Models</em>.</p>
+<h2 id="bridging-score-matching-and-stochastic-differential-equations">Bridging Score Matching and Stochastic Differential Equations<a hidden class="anchor" aria-hidden="true" href="#bridging-score-matching-and-stochastic-differential-equations">#</a></h2>
+<p><em>Stochastic Calculus is hard. But we might just view it as some stochastic process in a fancy formalism.</em></p>
+<p>Here is a basic generic form of SDE:
+$$
+dx = f(x, t)dt + g(t)dw
+$$</p>
+<p>where $f(x, t)$ is the <strong>drift</strong> term, $g(t)$ is the <strong>diffusion</strong> term, and $dw$ is the Wiener process. The solution to this SDE is a stochastic process $x(t)$. If we let $p_t(x)$ be a <strong>function</strong> of $x(t)$, then it is analogous to $p_{\sigma_i}(x)$ in the previous section. $p_0(x)$ is the original data distribution.</p>
+<p>If we mess the SDE for a long time and let $t\to T$, the solution $x(t)$ will converge to a stationary distribution $p_T(x)=\pi(x)$, called <strong>prior distribution</strong>.</p>
+<p>So as you may see, SDE&rsquo;s process is similar to perturb data step-by-step increasing the perturbation level.</p>
+<p>To sample from the SDE above, we can use the <strong>reverse SDE</strong>. It exists for any SDE. The reverse SDE is defined as:
+$$
+dx = \left[-f(x, T-t) + \frac{1}{2}g^2(T-t)\nabla_x\log \pi(x)\right]dt + g(T-t)dw
+$$</p>
+<p>Or we can have the better form with $t$ to be negative:
+$$
+dx = \left[f(x, t) + \frac{1}{2}g^2(t)\nabla_x\log \pi(x)\right]dt + g(t)dw
+$$</p>
+<p>As you may have found, the reverse SDE contains the score function $\nabla_x\log \pi(x)$.</p>
+<p>To solve the reverse SDE, we first need to know what is the definition of the <em>solution</em>. A solution to a SDE is a stochastic process $x(t)$ that satisfies the SDE. To solve, we have to know terminal condition $p_T(x)$, which in our case is the <strong>prior distribution</strong> $\pi(x)$. We also have to know the score function $\nabla_x\log \pi(x)$, and we <strong>train the model</strong> to approximate this score function.</p>
+<h3 id="training-the-score-function-in-sde-framework">Training the Score Function in SDE Framework<a hidden class="anchor" aria-hidden="true" href="#training-the-score-function-in-sde-framework">#</a></h3>
+<p>Recall our objective function in perturbed data distribution:
+$$
+\sum_{i=1}^K \lambda(i)\mathbb{E}_{x\sim p_{\sigma_i}(x)} (\text{Matching Loss at } i)
+$$</p>
+<p>We can rewrite the matching loss as:
+$$
+\mathbb{E}_{t\sim \text{Uniform}(0, T)}\mathbb{E}_{p_t(x)}\left[\lambda(t)\cdot\text{Matching Loss at } i\right]
+$$</p>
+<p>Quite similar huh? The $\lambda(t)$ is the weight for each time step. The $\lambda(t)$ is a hyperparameter used to balance the magnitude of different score matching losses.</p>
+<p>Once the score function is well-trained (say by denoising score matching), we can sample from the reverse SDE to get samples from the prior distribution $\pi(x)$ (just plug the score function into the reverse SDE, and continuously push $t$ to $T$).</p>
+<p><strong>Likelihood weighting function</strong>. Song mentioned a special case in his blog, that when the drift term $f(x, t)$ is $\lambda(t) = g(t)^2$, there is a connection between KL divergence between $p_0$ and $p_\theta$ and the weighted Fisher divergence.</p>
+<p>$$
+\begin{aligned}
+\text{KL}(p_0(x)|p_\theta(x)) &amp;\leq \\ &amp;\frac{T}{2}\mathbb{E}_{t \in \mathcal{U}(0, T)}\mathbb{E}_{p_t(x)}[\lambda(t) | \nabla_x \log p_t(x) - \mathbf{s}_\theta(x, t) |_2^2] + \text{KL}(p_T \mathrel| \pi)
+\end{aligned}
+$$</p>
+<h3 id="solvers-for-reverse-sde">Solvers for Reverse SDE<a hidden class="anchor" aria-hidden="true" href="#solvers-for-reverse-sde">#</a></h3>
+<p>One way to solve Euler-Maruyama method. The Euler-Maruyama method is a numerical method to solve SDE. The method is simple: we discretize the time $t$ into $T$ steps, and at each step, we sample from the Gaussian distribution and update the $x$.</p>
+<p>$$
+\begin{aligned}
+x_{t+1} &amp;= x_t + f(x_t, t)\Delta t - g^2(t)s_\theta(x,t)\Delta t + g(t)\sqrt{|\Delta t|}z_t \\
+z_t &amp;\sim \mathcal{N}(0, I) \\
+\Delta t &amp;= \frac{1}{T}
+\end{aligned}
+$$</p>
+<p>There are other SDE solvers can be applied, we skip the details here.</p>
+<h2 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h2>
+<p>In this blog, we have discussed the basics of Langevin Dynamics, Stein&rsquo;s score function, and score matching. We have also discussed the connection between score matching and SDE. The core part of this blog is how we train the score function, and how we apply score-matching techniques to SDE framework. We will discuss more about the sampling and ODEs in the next blog.</p>
 
 
   </div>
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="https://dibbla.github.io/tags/generative-models/">Generative Models</a></li>
-      <li><a href="https://dibbla.github.io/tags/diffusion-models/">Diffusion Models</a></li>
-      <li><a href="https://dibbla.github.io/tags/score-matching/">Score Matching</a></li>
+      <li><a href="http://localhost:1313/tags/generative-models/">Generative Models</a></li>
+      <li><a href="http://localhost:1313/tags/diffusion-models/">Diffusion Models</a></li>
+      <li><a href="http://localhost:1313/tags/score-matching/">Score Matching</a></li>
     </ul>
 <nav class="paginav">
-  <a class="next" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/">
+  <a class="next" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/">
     <span class="title">Next »</span>
     <br>
-    <span>Diffusion Family: DDPM? Implementation Matters!</span>
+    <span>Diffusion Family: Classifier Guided Diffusion Models</span>
   </a>
 </nav>
 
@@ -358,7 +454,7 @@ $$</p>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="https://dibbla.github.io/">Dibbla.Space</a></span> · 
+        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by

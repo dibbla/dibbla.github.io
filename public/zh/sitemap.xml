@@ -2,102 +2,113 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://dibbla.github.io/zh/</loc>
+    <loc>http://localhost:1313/zh/</loc>
     <lastmod>2024-07-07T15:52:43+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://dibbla.github.io/"
+                href="http://localhost:1313/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="https://dibbla.github.io/zh/"
+                href="http://localhost:1313/zh/"
                 />
   </url><url>
-    <loc>https://dibbla.github.io/zh/posts.zh/recipes.zh/</loc>
+    <loc>http://localhost:1313/zh/posts.zh/recipes.zh/</loc>
     <lastmod>2024-07-07T15:52:43+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/zh/posts.zh/learn_notes.zh/generative_n_world_model/ddpm/</loc>
+    <loc>http://localhost:1313/zh/posts.zh/learn_notes.zh/generative_n_world_model/ddpm/</loc>
     <lastmod>2024-06-13T22:47:52+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/zh/posts.zh/learn_notes.zh/generative_n_world_model/</loc>
+    <loc>http://localhost:1313/zh/posts.zh/learn_notes.zh/generative_n_world_model/</loc>
     <lastmod>2024-06-13T22:45:49+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/zh/posts.zh/learn_notes.zh/rl_n_drl/</loc>
+    <loc>http://localhost:1313/zh/posts.zh/learn_notes.zh/rl_n_drl/</loc>
     <lastmod>2024-06-13T16:24:31+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/zh/posts.zh/</loc>
+    <loc>http://localhost:1313/zh/posts.zh/</loc>
     <lastmod>2022-07-16T22:43:40+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://dibbla.github.io/posts.zh/"
+                href="http://localhost:1313/posts.zh/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="https://dibbla.github.io/zh/posts.zh/"
+                href="http://localhost:1313/zh/posts.zh/"
                 />
   </url><url>
-    <loc>https://dibbla.github.io/zh/posts.zh/papers.zh/</loc>
+    <loc>http://localhost:1313/zh/posts.zh/papers.zh/</loc>
     <lastmod>2022-07-16T22:43:40+08:00</lastmod>
   </url><url>
-    <loc>https://dibbla.github.io/zh/posts/</loc>
+    <loc>http://localhost:1313/zh/posts/learn_notes/note_for_ml/ch-test/</loc>
+    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/zh/posts/</loc>
     <lastmod>2022-06-28T14:07:49+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://dibbla.github.io/posts/"
+                href="http://localhost:1313/posts/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="https://dibbla.github.io/zh/posts/"
+                href="http://localhost:1313/zh/posts/"
                 />
   </url><url>
-    <loc>https://dibbla.github.io/zh/posts/learn_notes/note_for_ml/</loc>
+    <loc>http://localhost:1313/zh/%E6%A0%87%E7%AD%BE/</loc>
+    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/zh/%E6%A0%87%E7%AD%BE/%E6%B5%8B%E8%AF%95/</loc>
+    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/zh/%E7%B1%BB%E5%88%AB/%E6%B5%8B%E8%AF%95%E7%B1%BB%E5%88%AB/</loc>
+    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/zh/%E7%B1%BB%E5%88%AB/</loc>
+    <lastmod>2022-06-28T14:07:49+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/zh/posts/learn_notes/note_for_ml/</loc>
     <lastmod>2022-06-28T13:42:16+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://dibbla.github.io/posts/learn_notes/note_for_ml/"
+                href="http://localhost:1313/posts/learn_notes/note_for_ml/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="https://dibbla.github.io/zh/posts/learn_notes/note_for_ml/"
+                href="http://localhost:1313/zh/posts/learn_notes/note_for_ml/"
                 />
   </url><url>
-    <loc>https://dibbla.github.io/zh/about/</loc>
+    <loc>http://localhost:1313/zh/about/</loc>
     <lastmod>2022-06-28T13:36:40+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://dibbla.github.io/about/"
+                href="http://localhost:1313/about/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="https://dibbla.github.io/zh/about/"
+                href="http://localhost:1313/zh/about/"
                 />
   </url><url>
-    <loc>https://dibbla.github.io/zh/%E6%A0%87%E7%AD%BE/</loc>
-  </url><url>
-    <loc>https://dibbla.github.io/zh/%E7%B1%BB%E5%88%AB/</loc>
-  </url><url>
-    <loc>https://dibbla.github.io/zh/search/</loc>
+    <loc>http://localhost:1313/zh/search/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://dibbla.github.io/search/"
+                href="http://localhost:1313/search/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
-                href="https://dibbla.github.io/zh/search/"
+                href="http://localhost:1313/zh/search/"
                 />
   </url><url>
-    <loc>https://dibbla.github.io/zh/%E7%B3%BB%E5%88%97/</loc>
+    <loc>http://localhost:1313/zh/%E7%B3%BB%E5%88%97/</loc>
   </url>
 </urlset>
