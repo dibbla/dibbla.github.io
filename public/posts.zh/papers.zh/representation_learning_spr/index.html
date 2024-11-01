@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
@@ -11,16 +11,16 @@
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
 The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process.">
 <meta name="author" content="Dibbla">
-<link rel="canonical" href="http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/">
+<link rel="canonical" href="https://dibbla.github.io/posts.zh/papers.zh/representation_learning_spr/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://dibbla.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://dibbla.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://dibbla.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://dibbla.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://dibbla.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/">
+<link rel="alternate" hreflang="en" href="https://dibbla.github.io/posts.zh/papers.zh/representation_learning_spr/">
 <noscript>
     <style>
         #theme-toggle,
@@ -80,8 +80,8 @@ onload="renderMathInElement(document.body,
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
 The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/" />
-<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
+<meta property="og:url" content="https://dibbla.github.io/posts.zh/papers.zh/representation_learning_spr/" />
+<meta property="og:image" content="https://dibbla.github.io/papermod-cover.png" />
 <meta property="article:section" content="posts.zh" />
 <meta property="article:published_time" content="2022-09-01T10:50:43+08:00" />
 <meta property="article:modified_time" content="2022-09-01T10:50:43+08:00" />
@@ -89,7 +89,7 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
 
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
+<meta name="twitter:image" content="https://dibbla.github.io/papermod-cover.png" />
 <meta name="twitter:title" content="Representation Learning with RL: SPR"/>
 <meta name="twitter:description" content="Data-Efficient Reinforcement Learning with Self-Predictive Representations
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
@@ -105,13 +105,13 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
       "@type": "ListItem",
       "position":  1 ,
       "name": "Posts.zhs",
-      "item": "http://localhost:1313/posts.zh/"
+      "item": "https://dibbla.github.io/posts.zh/"
     }, 
     {
       "@type": "ListItem",
       "position":  2 ,
       "name": "Representation Learning with RL: SPR",
-      "item": "http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/"
+      "item": "https://dibbla.github.io/posts.zh/papers.zh/representation_learning_spr/"
     }
   ]
 }
@@ -129,7 +129,7 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
   "articleBody": " Data-Efficient Reinforcement Learning with Self-Predictive Representations\nAs we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.\nThe goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process. The very high level idea is: the representation component of the architecture will predict a piece of future trajectory, then we minimize the gap between predicted future state and the real future state. The trained representations will be later fed to q-learning head as the input of Rainbow. Intuitively, the representation is forced to understand the environment dynamic.\nLet’s have a closer look.\nAs you can see, the architecture consists of 4 major parts and a RL head. Namely: the online encoder, the target encoder, the convolutional transition model and the projections. We will see each part in detail.\nOnline Encoder: online encoder $f_o$ transforms observed state $s_t$ into representation $z_t:=f_o(s_t)$.\nTarget Encoder: target encoder $f_m$ is very similar to the online one, but it’s not a ’trained’ network and will not be updated with back-propagation. The target encoder computes the representation of future states via exponential moving average (EMA): denote parameters of $f_o$ as $\\theta_o$, parameters of $f_m$ as $\\theta_m$, the EMA rule is: $$\\theta_m \\leftarrow \\tau \\theta_m + (1-\\tau) \\theta_o$$\nConv. Transition Model: the convolutional transition model is an action-conditioned model. Its function is to generate a sequence of $K$ predictions for $\\tilde{z_{t+1:t+K}}$. We compute $\\hat{z_{t+k+1}}:=h(\\hat{z_{t+k}},a_{t+k})$ iteratively starting from $\\hat{z_t}:=z_t:=f_o(s_t)$. We then compute the ‘real’ representations $\\tilde{z_{t+1:t+K}}$ with $f_m$ and $s_{t+1:t+K}$. The actions and $s$s are sampled from ‘real’ interactions.\nProjection: 2 projection heads are used: online projection head $g_o$ and target projection $g_m$. They project the representations into a smaller latent space. Notice that, there’s a additional prediction head $q$ applied to online projections to predict the target projection. $$\\hat{y_{t+k}}:=q(g_o(\\hat{z_{t+k}}))$$\n$$\\tilde{y_{t+k}}:=g_m({\\tilde{z_{t+k}}})$$\nAfter constructing all projections required, we compute the self-predictive loss by summing up all minus-cosine-smiliarity of all time steps in (t+1) to (t+K)\nThe SPR loss is integrated into the RL loss as an aux loss. And the algorithm is like the following: Given the paper’s intense discussion about implementation detail and choices of hyperparameters, methods \u0026 design, it might be a hard-to-train algorithm. Compared with other works which simply transfer SSL/RepreL methods to RL, the paper fully consider the sequential property of RL problems, which seems to be promising.\n",
   "wordCount" : "427",
   "inLanguage": "en",
-  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2022-09-01T10:50:43+08:00",
+  "image": "https://dibbla.github.io/papermod-cover.png","datePublished": "2022-09-01T10:50:43+08:00",
   "dateModified": "2022-09-01T10:50:43+08:00",
   "author":{
     "@type": "Person",
@@ -137,18 +137,18 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/"
+    "@id": "https://dibbla.github.io/posts.zh/papers.zh/representation_learning_spr/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Dibbla.Space",
     "logo": {
       "@type": "ImageObject",
-      "url": "http://localhost:1313/favicon.ico"
+      "url": "https://dibbla.github.io/favicon.ico"
     }
   }
 }
-</script>
+</script><script defer src="https://cloud.umami.is/script.js" data-website-id="db1f6285-31ba-49b7-bbb3-7bc32f00b66a"></script>
 </head>
 
 <body class="" id="top">
@@ -166,7 +166,7 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
 <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <a href="https://dibbla.github.io/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -190,7 +190,7 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
                 </button>
                 <ul class="lang-switch"><li>|</li>
                     <li>
-                        <a href="http://localhost:1313/zh/" title="中文"
+                        <a href="https://dibbla.github.io/zh/" title="中文"
                             aria-label="中文">中文</a>
                     </li>
                 </ul>
@@ -198,37 +198,37 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/about/" title="About">
+                <a href="https://dibbla.github.io/about/" title="About">
                     <span>About</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
+                <a href="https://dibbla.github.io/posts/cheating_sheet" title="CheatSheet">
                     <span>CheatSheet</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts" title="Post">
+                <a href="https://dibbla.github.io/posts" title="Post">
                     <span>Post</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/series" title="Series">
+                <a href="https://dibbla.github.io/series" title="Series">
                     <span>Series</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/categories/" title="Categories">
+                <a href="https://dibbla.github.io/categories/" title="Categories">
                     <span>Categories</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                <a href="https://dibbla.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
                     <span>Search</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="Tags">
+                <a href="https://dibbla.github.io/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
@@ -239,7 +239,7 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts.zh/">Posts.zhs</a></div>
+    <div class="breadcrumbs"><a href="https://dibbla.github.io/">Home</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts.zh/">Posts.zhs</a></div>
     <h1 class="post-title entry-hint-parent">
       Representation Learning with RL: SPR
     </h1>
@@ -278,10 +278,10 @@ $$\hat{y_{t+k}}:=q(g_o(\hat{z_{t+k}}))$$</p>
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/reinforcement-learning/">Reinforcement Learning</a></li>
-      <li><a href="http://localhost:1313/tags/rl/">RL</a></li>
-      <li><a href="http://localhost:1313/tags/representation-learning/">Representation Learning</a></li>
-      <li><a href="http://localhost:1313/tags/generalization/">Generalization</a></li>
+      <li><a href="https://dibbla.github.io/tags/reinforcement-learning/">Reinforcement Learning</a></li>
+      <li><a href="https://dibbla.github.io/tags/rl/">RL</a></li>
+      <li><a href="https://dibbla.github.io/tags/representation-learning/">Representation Learning</a></li>
+      <li><a href="https://dibbla.github.io/tags/generalization/">Generalization</a></li>
     </ul>
 
   </footer>
@@ -289,7 +289,7 @@ $$\hat{y_{t+k}}:=q(g_o(\hat{z_{t+k}}))$$</p>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2024 <a href="https://dibbla.github.io/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by

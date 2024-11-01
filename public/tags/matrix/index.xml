@@ -2,31 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Matrix on Dibbla.Space</title>
-    <link>http://localhost:1313/tags/matrix/</link>
+    <link>https://dibbla.github.io/tags/matrix/</link>
     <description>Recent content in Matrix on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>http://localhost:1313/papermod-cover.png</url>
-      <link>http://localhost:1313/papermod-cover.png</link>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 19 Jan 2023 09:43:54 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/matrix/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Mini Review for Super-Basic Statistics</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/mini_stat_review/</link>
-      <pubDate>Thu, 19 Jan 2023 09:43:54 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/mini_stat_review/</guid>
-      <description>It&amp;rsquo;s been a while since I took my probability &amp;amp; statistic course. So why not review them and be ready for some more difficult courses?
-Most of the definitions are copy-pasted from Wiki or some other reference resources. I only add some properties and comments
-Probability space In probability theory, a probability space or a probability triple $(\Omega ,{\mathcal {F}},P)$ is a mathematical construct that provides a formal model of a random process or &amp;ldquo;experiment&amp;rdquo;.</description>
-    </item>
+    <lastBuildDate>Sat, 06 Aug 2022 23:06:51 +0800</lastBuildDate>
+    <atom:link href="https://dibbla.github.io/tags/matrix/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Compute Gradient for Matrix</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/note_for_ml/gradient_for_matrix/</link>
       <pubDate>Sat, 06 Aug 2022 23:06:51 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/note_for_ml/gradient_for_matrix/</guid>
       <description>This is an additional but useful note.
 First recap the derivatives for scalars, for example: $\frac{dy}{dx} = nx^{n-1}$ for $y = x^n$. And we all know the rules for different kinds of functions/composed functions.
 Note that the derivative does not always exist.

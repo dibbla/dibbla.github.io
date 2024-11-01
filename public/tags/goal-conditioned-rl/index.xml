@@ -2,31 +2,31 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Goal-Conditioned RL on Dibbla.Space</title>
-    <link>http://localhost:1313/tags/goal-conditioned-rl/</link>
+    <link>https://dibbla.github.io/tags/goal-conditioned-rl/</link>
     <description>Recent content in Goal-Conditioned RL on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>http://localhost:1313/papermod-cover.png</url>
-      <link>http://localhost:1313/papermod-cover.png</link>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Sat, 22 Oct 2022 16:23:09 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/goal-conditioned-rl/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://dibbla.github.io/tags/goal-conditioned-rl/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>RL generalization: Generalizable LfO via Inferring Goal Proximity</title>
-      <link>http://localhost:1313/posts.zh/papers.zh/generalizable_lfo_via_inferring_goal_proximity/</link>
+      <link>https://dibbla.github.io/posts.zh/papers.zh/generalizable_lfo_via_inferring_goal_proximity/</link>
       <pubDate>Sat, 22 Oct 2022 16:23:09 +0800</pubDate>
-      <guid>http://localhost:1313/posts.zh/papers.zh/generalizable_lfo_via_inferring_goal_proximity/</guid>
+      <guid>https://dibbla.github.io/posts.zh/papers.zh/generalizable_lfo_via_inferring_goal_proximity/</guid>
       <description>Paper Here; Official Blog Here
 Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
 Preliminaries: LfO and &amp;ldquo;Goal&amp;rdquo; idea LfO is an imitation learning setting, where we cannot access the action information of experts&amp;rsquo; demonstrations.</description>
     </item>
     <item>
       <title>RL generalization: Generalizable LfO via Inferring Goal Proximity</title>
-      <link>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</link>
+      <link>https://dibbla.github.io/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</link>
       <pubDate>Sat, 22 Oct 2022 16:23:09 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</guid>
+      <guid>https://dibbla.github.io/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</guid>
       <description>Paper Here; Official Blog Here
 Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
 Preliminaries: LfO and &amp;ldquo;Goal&amp;rdquo; idea LfO is an imitation learning setting, where we cannot access the action information of experts&amp;rsquo; demonstrations.</description>

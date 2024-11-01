@@ -2,24 +2,25 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Score Matching on Dibbla.Space</title>
-    <link>http://localhost:1313/tags/score-matching/</link>
+    <link>https://dibbla.github.io/tags/score-matching/</link>
     <description>Recent content in Score Matching on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>http://localhost:1313/papermod-cover.png</url>
-      <link>http://localhost:1313/papermod-cover.png</link>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Mon, 15 Jul 2024 22:00:37 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/score-matching/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://dibbla.github.io/tags/score-matching/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Diffusion Family: Score Matching Langevin Dynamics and More</title>
-      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</link>
+      <link>https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/</link>
       <pubDate>Mon, 15 Jul 2024 22:00:37 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</guid>
+      <guid>https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/</guid>
       <description>References:
-Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan Dr. Yang Song&amp;rsquo;s blog on Score Matching
+Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan
+Dr. Yang Song&amp;rsquo;s blog on Score Matching
 Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&amp;rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).</description>
     </item>
   </channel>

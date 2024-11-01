@@ -2,16 +2,16 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>论文与博客 on Dibbla.Space</title>
-    <link>http://localhost:1313/zh/posts.zh/papers.zh/</link>
+    <link>https://dibbla.github.io/zh/posts.zh/papers.zh/</link>
     <description>Recent content in 论文与博客 on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>http://localhost:1313/papermod-cover.png</url>
-      <link>http://localhost:1313/papermod-cover.png</link>
+      <url>https://dibbla.github.io/papermod-cover.png</url>
+      <link>https://dibbla.github.io/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>zh</language>
     <lastBuildDate></lastBuildDate>
-    <atom:link href="http://localhost:1313/zh/posts.zh/papers.zh/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://dibbla.github.io/zh/posts.zh/papers.zh/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

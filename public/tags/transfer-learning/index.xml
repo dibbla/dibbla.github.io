@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Transfer Learning on Dibbla.Space</title>
+    <link>http://localhost:1313/tags/transfer-learning/</link>
+    <description>Recent content in Transfer Learning on Dibbla.Space</description>
+    <image>
+      <title>Dibbla.Space</title>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
+    </image>
+    <generator>Hugo -- 0.127.0</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 15 Jul 2024 22:00:37 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/transfer-learning/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Transfer Learning in Diffusion Models</title>
+      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/</link>
+      <pubDate>Mon, 15 Jul 2024 22:00:37 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/</guid>
+      <description>This blog, as you might see, not part of our diffusion family series, is a note I summurize during preparation for a incoming project. I would discuss more from the perspective of image-to-image transfer/style transfer instead of general transfer learning. I guess it&amp;rsquo;s also important to share some of my insights from my Internship as a CV Engineer at Meitu Inc..</description>
+    </item>
+  </channel>
+</rss>
