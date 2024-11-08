@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto">
 
-<head><meta charset="utf-8">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
@@ -15,16 +15,16 @@ Diffusers
 Lil&rsquo;Log What are Diffusion Models?
 UNet Architecture UNet is a common architecture for image generation.">
 <meta name="author" content="Dibbla">
-<link rel="canonical" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/">
+<link rel="canonical" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
-<link rel="icon" href="https://dibbla.github.io/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="https://dibbla.github.io/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://dibbla.github.io/favicon-32x32.png">
-<link rel="apple-touch-icon" href="https://dibbla.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://dibbla.github.io/safari-pinned-tab.svg">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/">
 <noscript>
     <style>
         #theme-toggle,
@@ -88,15 +88,15 @@ Diffusers
 Lil&rsquo;Log What are Diffusion Models?
 UNet Architecture UNet is a common architecture for image generation." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/" />
-<meta property="og:image" content="https://dibbla.github.io/papermod-cover.png" />
+<meta property="og:url" content="http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/" />
+<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
 <meta property="article:section" content="posts" />
 <meta property="article:published_time" content="2024-06-28T21:24:58+08:00" />
 <meta property="article:modified_time" content="2024-06-28T21:24:58+08:00" />
 
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://dibbla.github.io/papermod-cover.png" />
+<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
 <meta name="twitter:title" content="Diffusion Family: DDPM? Implementation Matters!"/>
 <meta name="twitter:description" content="Implementation really matters when it comes to training Diffusion Models. In this post, we will discuss some tircks, some problems I encountered, coding details and model architectures that avoid awkward failure of noise in noise out.
 Our goal is to generate satisfying samples from 2 common datasets: MNIST (easier) and CIFAR-10 (harder).
@@ -116,25 +116,25 @@ UNet Architecture UNet is a common architecture for image generation."/>
       "@type": "ListItem",
       "position":  1 ,
       "name": "Posts",
-      "item": "https://dibbla.github.io/posts/"
+      "item": "http://localhost:1313/posts/"
     }, 
     {
       "@type": "ListItem",
       "position":  2 ,
       "name": "Notes",
-      "item": "https://dibbla.github.io/posts/learn_notes/"
+      "item": "http://localhost:1313/posts/learn_notes/"
     }, 
     {
       "@type": "ListItem",
       "position":  3 ,
       "name": "Generative Models and World Models",
-      "item": "https://dibbla.github.io/posts/learn_notes/generative_n_world_model/"
+      "item": "http://localhost:1313/posts/learn_notes/generative_n_world_model/"
     }, 
     {
       "@type": "ListItem",
       "position":  4 ,
       "name": "Diffusion Family: DDPM? Implementation Matters!",
-      "item": "https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/"
+      "item": "http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/"
     }
   ]
 }
@@ -152,7 +152,7 @@ UNet Architecture UNet is a common architecture for image generation."/>
   "articleBody": "Implementation really matters when it comes to training Diffusion Models. In this post, we will discuss some tircks, some problems I encountered, coding details and model architectures that avoid awkward failure of noise in noise out.\nOur goal is to generate satisfying samples from 2 common datasets: MNIST (easier) and CIFAR-10 (harder).\nReferences:\nThe Annotated Diffusion Model\nDiffusers\nLil’Log What are Diffusion Models?\nUNet Architecture UNet is a common architecture for image generation. People in computer vision community has extended it to many different variants, bringing many tricks and advanced blocks like self attention etc. Here we discuss some blocks and tricks that are employed in huggingface’s implementation of DDPM.\nHelper Functions First of all, the helper functions for UNet:\ndef exists(x): return x is not None def default(val, d): if exists(val): return val return d() if isfunction(d) else d These are simple but helps simplifying the code. The exists function is used to check if a variable is None. The default function is used to provide a default value (or default function is the object is a function) if the variable is None.\nUpsampling and Downsampling Blocks The UNet is a U-shaped network which involves upsampling and downsampling. We can use 2 functions to define the upsampling and downsampling blocks:\n# up/down sample constructor def Downsample(dim, dim_out=None): return nn.Sequential( Rearrange(\"b c (h p1) (w p2) -\u003e b (c p1 p2) h w\", p1=2, p2=2), nn.Conv2d(dim * 4, default(dim_out, dim), 1) ) def Upsample(dim, dim_out=None): return nn.Sequential( nn.Upsample(scale_factor=2, mode=\"nearest\"), nn.Conv2d(dim, default(dim_out, dim), 3, padding=1) ) The Downsample function takes the input dimension dim and output dimension dim_out as arguments. The rearange function is used to rearrange the tensor to the desired shape. For example, if the input tensor is of shape (b, c, h, w), the rearange function will reshape it to (b, c, h/2, w/2), and the channel dimension is multiplied by 4 so the ultimate shape is (b, c*p1*p2=c*4, h/2, w/2). Then a 1x1 convolution is applied to reduce the channel dimension to dim_out if it is not None.\nThe Upsample function is similar to the Downsample function, but it uses nn.Upsample to upsample the input tensor by a factor of 2.\nConvolutional Blocks Convolutional blocks are foundamental in UNet. We will define them from the most basic level, i.e. nn.Conv2d, and further wrap it into a block. The huggerface’s implementation uses a noval convolutional block called weight standardized convolutional block. The weight standardized convolutional block is defined as:\nclass WeightStandardizedConv2d(nn.Conv2d): # weight standardized version of Conv2d, claimed to be better def forward(self, x): eps = 1e-5 if x.dtype == torch.float32 else 1e-3 weight = self.weight mean = reduce(weight, \"o ... -\u003e o 1 1 1\", \"mean\") var = reduce(weight, \"o ... -\u003e o 1 1 1\", partial(torch.var, unbiased=False)) normalized_weight = (weight - mean) / (var + eps).rsqrt() return F.conv2d( x, normalized_weight, self.bias, self.stride, self.padding, self.dilation, self.groups, ) The WeightStandardizedConv2d class is a subclass of nn.Conv2d. It overrides the forward method to apply weight standardization to the convolutional layer. The weight standardization is applied to the weight tensor of the convolutional layer. The mean and variance of the weight tensor are calculated along the output channel dimension. The weight tensor is then normalized by subtracting the mean and dividing by the square root of the variance plus a small epsilon value. The normalized weight tensor is then used to perform the convolution operation.\nNow we can define the convolutional block, for each large block consists of several convolutional blocks, we use a residual connection to connect the input and output of the large block.\n# Basic Conv + Norm + Activation block class WSBlock(nn.Module): # single conv block with WeightStandardizedConv2d, group norm and activation def __init__(self, dim, dim_out, groups=8): # dim refers to channel number super().__init__() self.proj = WeightStandardizedConv2d(dim, dim_out, 3, padding=1) self.norm = nn.GroupNorm(groups, dim_out) self.act = nn.SiLU() def forward(self, x, scale_shift=None): x = self.proj(x) x = self.norm(x) if exists(scale_shift): scale, shift = scale_shift x = x * (scale + 1) + shift x = self.act(x) return x class ResnetBlock(nn.Module): # combining several blocks to a larger resnet block def __init__(self, dim, dim_out, *, time_embd_dim=None, groups=8): super().__init__() self.mlp = nn.Sequential(nn.SiLU(), nn.Linear(time_embd_dim, dim_out * 2)) \\ if exists(time_embd_dim) else None self.block1 = WSBlock(dim, dim_out, groups=groups) self.block2 = WSBlock(dim_out, dim_out, groups=groups) self.res_conv = nn.Conv2d(dim, dim_out, 1) if dim != dim_out \\ else nn.Identity() # for aligning channel between fn(x) and x in residual connection def forward(self, x, time_embd=None): scale_shift = None if exists(self.mlp) and exists(time_embd): time_embd = self.mlp(time_embd) time_embd = rearrange(time_embd, \"b c -\u003e b c 1 1\") scale_shift = time_embd.chunk(2, dim=1) h = self.block1(x, scale_shift=scale_shift) h = self.block2(h) return h + self.res_conv(x) # residual connection Attention Block Attention block is a key component in many advanced models. Yet, it is computationally expensive. In our UNet model, the attention block takes in a image (image-like) tensor, send it to multiple heads (different channels for different heads), and then calculate the attention map. The attention map is then used to calculate the output tensor. The attention block is defined as:\n# Attention Blocks class Attention(nn.Module): def __init__(self, dim, heads=4, dim_head=32): super().__init__() self.scale = dim_head ** -0.5 self.heads = heads hidden_dim = dim_head * heads self.to_qkv = nn.Conv2d(dim, hidden_dim * 3, 1, bias=False) # q, k, v self.to_out = nn.Conv2d(hidden_dim, dim, 1) # attention output to dim def forward(self, x): b, c, h, w = x.shape qkv = self.to_qkv(x).chunk(3, dim=1) # q, k, v into 3 parts q, k, v = map(lambda t: rearrange(t, \"b (h d) x y -\u003e b h (x y) d\", h=self.heads), qkv) # split heads q = q * self.scale sim = torch.einsum(\"b h i d, b h j d -\u003e b h i j\", q, k) sim = sim - sim.amax(dim=-1, keepdim=True) # for numerical stability attn = sim.softmax(dim=-1) out = torch.einsum(\"b h i j, b h j d -\u003e b h i d\", attn, v) out = rearrange(out, \"b h (x y) d -\u003e b (h d) x y\", x=h, y=w) return self.to_out(out) While the attention is expensive, we can use a linear attention block to reduce the computational cost. The linear attention block is defined as:\nclass LinearAttention(nn.Module): # This is super necessary for the UNet model when the input is large # Otherwise only the inference can drain all the GPU memory def __init__(self, dim, heads=4, dim_head=32): super().__init__() self.scale = dim_head**-0.5 self.heads = heads hidden_dim = dim_head * heads self.to_qkv = nn.Conv2d(dim, hidden_dim * 3, 1, bias=False) self.to_out = nn.Sequential(nn.Conv2d(hidden_dim, dim, 1), nn.GroupNorm(1, dim)) def forward(self, x): b, c, h, w = x.shape qkv = self.to_qkv(x).chunk(3, dim=1) q, k, v = map( lambda t: rearrange(t, \"b (h c) x y -\u003e b h c (x y)\", h=self.heads), qkv ) q = q.softmax(dim=-2) k = k.softmax(dim=-1) q = q * self.scale context = torch.einsum(\"b h d n, b h e n -\u003e b h d e\", k, v) out = torch.einsum(\"b h d e, b h d n -\u003e b h e n\", context, q) out = rearrange(out, \"b h c (x y) -\u003e b (h c) x y\", h=self.heads, x=h, y=w) return self.to_out(out) Time Embedding In DDPM, the time embedding is used to encode the time step information into the model. We use a common approach called sinusoidal positional encoding. For each time step $t$, we calculate the time embedding $emb$ as:\n$$ emb(t, 2i) = \\sin\\left(\\frac{t}{10000^{2i/d}}\\right)\\\\ emb(t, 2i+1) = \\cos\\left(\\frac{t}{10000^{2i/d}}\\right) $$\nwhere $i$ is the dimension index and $d$ is the dimension of the time embedding. The time embedding is then used to modulate the residual connection in the resnet block.\n# time embedding layer class TimeEmbedding(nn.Module): # time embedding maps (t,)-\u003e(t, time_embd_dim) # sinusoildal position embedding def __init__(self, time_embd_dim) -\u003e None: super().__init__() self.time_embd_dim = time_embd_dim def forward(self, t: torch.Tensor): # t: (batch_size, 1) # return: (batch_size, time_embd_dim) half_dim = self.time_embd_dim // 2 embedding = math.log(10000) / (half_dim - 1) embedding = torch.exp(torch.arange(half_dim, device=t.device, dtype=t.dtype) * -embedding) embedding = t[:, None] * embedding[None, :] embedding = torch.cat([embedding.sin(), embedding.cos()], dim=-1) return embedding Our final UNet model for predicting the noise level is defined as:\nimage feed to a conv, and t turns to a time embedding series downsample, each down sample has 2xResNet blocks + groupnorm + attention + residual connection + a downsample ResNet + Attention at the bottom of the U-Net series upsample, each upsample has 2xResNet blocks + groupnorm + attention + residual connection + a upsample final conv to predict noise Design Choices There are many ways to design the whole program. For example, one can use implement a DDPM class that contains the UNet model, the diffusion process, the loss function, the optimizer, and the training loop. However, this is somewhat inflexible. For example, it would be a little bit silly to re-write everthing for UNet if I want to implement DDIM in the future (yes it will be in the following blogs 😎). The situation is different from CleanRL where the whole network can be put into ~50 lines of code.\nOur design follows huggingface’s Diffusers library. Each diffusion process is decomposed into model, scheduler and training code. The scheduler is the most important and is responsible for key diffusion process like sampling, adding noise and compute all the helper variables like $\\beta_t$.\nGenerate Images from Noises To be all frank, I found this part the most difficult, both mathematically and programmatically.\nThe pseudo code for DDPM illustrate the process of sampling:\nFrom Lil'Log, originally from Ho et al. Sampling on the right. We aim to answer 2 questions: Why sampling formula? How to implement it?\nWhy Sampling Formula? As we have known from the previous blog, the reverse process is intractable, and the only thing we have is $q(x_{t-1}|x_t, x_0)$. Given the reverse process is Gaussian, it can be expressed as $q(\\mathbf{x}_{t-1} \\vert \\mathbf{x}_t, \\mathbf{x}_0) = \\mathcal{N}(\\mathbf{x}_{t-1}; \\tilde{\\boldsymbol{\\mu}}(\\mathbf{x}_t, \\mathbf{x}_0), \\tilde{\\beta}_t \\mathbf{I})$.\nThe reason why we have sampling formula $x_{t-1} = \\frac{1}{\\sqrt{\\alpha_t}} (x_t - \\frac{1-\\alpha_t}{\\sqrt{1-\\bar{\\alpha}_t}} \\epsilon_\\theta(x_t, t)) + \\sigma_t z$ is that this is exactly the form of revserse Gaussian process of $q(x_{t-1}|x_t, x_0)$!\nHow to Implement Sampling Formula? A most naive way of implementing this is do by the formula. There are 2 VERY CRITICAL points to be noted:\nAfter computing the posterior variance $\\sigma_t^2 = \\frac{1-\\alpha_{t-1}}{1-\\alpha_t} \\beta_t$, we need to use its square root $\\sigma$ instead of $\\sigma^2$. When sampling, the timesteps are reversed, i.e. mind the loop implementation. A naive version is as follows:\ndef step( self, current_image, model_output: torch.Tensor, time_step: int, ): # get intermediate variables batch_size = current_image.shape[0] time_step = torch.tensor([time_step] * batch_size).to(current_image.device) sqrt_1m_alphas_cumprod_t = extract(self.sqrt_1m_alphas_cumprod, time_step, current_image.shape) alphas_t = extract(self.alphas, time_step, current_image.shape) alphas_cumprod_t = extract(self.alphas_cumprod, time_step, current_image.shape) alphas_cumprod_prev_t = extract(self.alphas_cumprod_prev, time_step, current_image.shape) betas_t = extract(self.betas, time_step, current_image.shape) posterrior_variance = (1 - alphas_cumprod_prev_t) / (1 - alphas_cumprod_t) * betas_t posterrior_variance = torch.clamp(posterrior_variance, min=1e-20) print(posterrior_variance.item()) if time_step != 0: z = torch.randn_like(current_image) else: z = torch.zeros_like(current_image) previous_image = (1 / torch.sqrt(alphas_t)) * \\ (current_image - ((1-alphas_t) / (sqrt_1m_alphas_cumprod_t)) * model_output) + \\ (posterrior_variance * z) print(f\"previous image range:\", previous_image.min().item(), previous_image.max().item()) return previous_image ",
   "wordCount" : "1830",
   "inLanguage": "en",
-  "image": "https://dibbla.github.io/papermod-cover.png","datePublished": "2024-06-28T21:24:58+08:00",
+  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2024-06-28T21:24:58+08:00",
   "dateModified": "2024-06-28T21:24:58+08:00",
   "author":{
     "@type": "Person",
@@ -160,14 +160,14 @@ UNet Architecture UNet is a common architecture for image generation."/>
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://dibbla.github.io/posts/learn_notes/generative_n_world_model/ddpm_impl/"
+    "@id": "http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Dibbla.Space",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://dibbla.github.io/favicon.ico"
+      "url": "http://localhost:1313/favicon.ico"
     }
   }
 }
@@ -189,7 +189,7 @@ UNet Architecture UNet is a common architecture for image generation."/>
 <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://dibbla.github.io/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -213,7 +213,7 @@ UNet Architecture UNet is a common architecture for image generation."/>
                 </button>
                 <ul class="lang-switch"><li>|</li>
                     <li>
-                        <a href="https://dibbla.github.io/zh/" title="中文"
+                        <a href="http://localhost:1313/zh/" title="中文"
                             aria-label="中文">中文</a>
                     </li>
                 </ul>
@@ -221,37 +221,37 @@ UNet Architecture UNet is a common architecture for image generation."/>
         </div>
         <ul id="menu">
             <li>
-                <a href="https://dibbla.github.io/about/" title="About">
+                <a href="http://localhost:1313/about/" title="About">
                     <span>About</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/posts/cheating_sheet" title="CheatSheet">
+                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
                     <span>CheatSheet</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/posts" title="Post">
+                <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/series" title="Series">
+                <a href="http://localhost:1313/series" title="Series">
                     <span>Series</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/categories/" title="Categories">
+                <a href="http://localhost:1313/categories/" title="Categories">
                     <span>Categories</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
                     <span>Search</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/tags/" title="Tags">
+                <a href="http://localhost:1313/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
@@ -262,7 +262,7 @@ UNet Architecture UNet is a common architecture for image generation."/>
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="https://dibbla.github.io/">Home</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/">Posts</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/">Generative Models and World Models</a></div>
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/">Posts</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/">Notes</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts/learn_notes/generative_n_world_model/">Generative Models and World Models</a></div>
     <h1 class="post-title entry-hint-parent">
       Diffusion Family: DDPM? Implementation Matters!
     </h1>
@@ -520,17 +520,17 @@ $$</p>
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="https://dibbla.github.io/tags/generative-models/">Generative Models</a></li>
-      <li><a href="https://dibbla.github.io/tags/diffusion-models/">Diffusion Models</a></li>
-      <li><a href="https://dibbla.github.io/tags/ddpm/">DDPM</a></li>
+      <li><a href="http://localhost:1313/tags/generative-models/">Generative Models</a></li>
+      <li><a href="http://localhost:1313/tags/diffusion-models/">Diffusion Models</a></li>
+      <li><a href="http://localhost:1313/tags/ddpm/">DDPM</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="https://dibbla.github.io/posts/learn_notes/generative_n_world_model/smld/">
+  <a class="prev" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/">
     <span class="title">« Prev</span>
     <br>
     <span>Diffusion Family: Score Matching Langevin Dynamics and More</span>
   </a>
-  <a class="next" href="https://dibbla.github.io/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/">
+  <a class="next" href="http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/">
     <span class="title">Next »</span>
     <br>
     <span>Sutton &amp; Barto Reading Note: Chapter 3</span>
@@ -542,7 +542,7 @@ $$</p>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="https://dibbla.github.io/">Dibbla.Space</a></span> · 
+        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by

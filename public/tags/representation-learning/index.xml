@@ -2,48 +2,48 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Representation Learning on Dibbla.Space</title>
-    <link>https://dibbla.github.io/tags/representation-learning/</link>
+    <link>http://localhost:1313/tags/representation-learning/</link>
     <description>Recent content in Representation Learning on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>https://dibbla.github.io/papermod-cover.png</url>
-      <link>https://dibbla.github.io/papermod-cover.png</link>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Thu, 01 Sep 2022 10:50:43 +0800</lastBuildDate>
-    <atom:link href="https://dibbla.github.io/tags/representation-learning/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/representation-learning/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Representation Learning with RL: SPR</title>
-      <link>https://dibbla.github.io/posts.zh/papers.zh/representation_learning_spr/</link>
+      <link>http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/</link>
       <pubDate>Thu, 01 Sep 2022 10:50:43 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts.zh/papers.zh/representation_learning_spr/</guid>
+      <guid>http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/</guid>
       <description>Data-Efficient Reinforcement Learning with Self-Predictive Representations
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
 The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process.</description>
     </item>
     <item>
       <title>Representation Learning with RL: SPR</title>
-      <link>https://dibbla.github.io/posts/papers/representation_learning_spr/</link>
+      <link>http://localhost:1313/posts/papers/representation_learning_spr/</link>
       <pubDate>Thu, 01 Sep 2022 10:50:43 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/representation_learning_spr/</guid>
+      <guid>http://localhost:1313/posts/papers/representation_learning_spr/</guid>
       <description>Data-Efficient Reinforcement Learning with Self-Predictive Representations
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
 The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process.</description>
     </item>
     <item>
       <title>Representation Learning with RL: SimCLR to PSM</title>
-      <link>https://dibbla.github.io/posts.zh/papers.zh/represntation_learning_to_psm/</link>
+      <link>http://localhost:1313/posts.zh/papers.zh/represntation_learning_to_psm/</link>
       <pubDate>Tue, 30 Aug 2022 12:06:02 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts.zh/papers.zh/represntation_learning_to_psm/</guid>
+      <guid>http://localhost:1313/posts.zh/papers.zh/represntation_learning_to_psm/</guid>
       <description>Representation learning has been widely used and studied in CV&amp;amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
 SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.</description>
     </item>
     <item>
       <title>Representation Learning with RL: SimCLR to PSM</title>
-      <link>https://dibbla.github.io/posts/papers/represntation_learning_to_psm/</link>
+      <link>http://localhost:1313/posts/papers/represntation_learning_to_psm/</link>
       <pubDate>Tue, 30 Aug 2022 12:06:02 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/represntation_learning_to_psm/</guid>
+      <guid>http://localhost:1313/posts/papers/represntation_learning_to_psm/</guid>
       <description>Representation learning has been widely used and studied in CV&amp;amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
 SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.</description>
     </item>

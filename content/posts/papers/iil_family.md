@@ -171,8 +171,9 @@ $$
 Notice that, this Q-function does not satisfy the Bellman equation, and thus is not a conventional Q-function in RL context. Instead, it is more a function about good or bad. Since the $\mathcal{L}_{PVP}$ can be decomposed as:
 $$
 \begin{aligned}
-&MSE(Q(s,a_h),1) + MSE(Q(s,a_n),-1)\newline &= (Q(s,a_h)-1)^2 + (Q(s,a_n)-(-1))^2 \newline
-&= Q(s,a_h)^2 + Q(s,a_h)^2 -2 (Q(s,a_h) - Q(s,a_n)) +2
+&MSE(Q(s,a_h),1) + MSE(Q(s,a_n),-1) &\\\\
+=& (Q(s,a_h)-1)^2 + (Q(s,a_n)-(-1))^2 \\\\
+=& Q(s,a_h)^2 + Q(s,a_h)^2 -2 (Q(s,a_h) - Q(s,a_n)) +2
 \end{aligned}
 $$
 where the middle term is $Q(s,a_h) - Q(s,a_n)$ forcing Q to assign higher value to human actions than novicxe actions.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto">
 
-<head><meta charset="utf-8">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
@@ -10,16 +10,16 @@
 <meta name="description" content="Representation learning has been widely used and studied in CV&amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
 SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.">
 <meta name="author" content="Dibbla">
-<link rel="canonical" href="https://dibbla.github.io/posts.zh/papers.zh/represntation_learning_to_psm/">
+<link rel="canonical" href="http://localhost:1313/posts.zh/papers.zh/represntation_learning_to_psm/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
-<link rel="icon" href="https://dibbla.github.io/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="https://dibbla.github.io/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://dibbla.github.io/favicon-32x32.png">
-<link rel="apple-touch-icon" href="https://dibbla.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://dibbla.github.io/safari-pinned-tab.svg">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://dibbla.github.io/posts.zh/papers.zh/represntation_learning_to_psm/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts.zh/papers.zh/represntation_learning_to_psm/">
 <noscript>
     <style>
         #theme-toggle,
@@ -78,8 +78,8 @@ onload="renderMathInElement(document.body,
 <meta property="og:description" content="Representation learning has been widely used and studied in CV&amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
 SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://dibbla.github.io/posts.zh/papers.zh/represntation_learning_to_psm/" />
-<meta property="og:image" content="https://dibbla.github.io/papermod-cover.png" />
+<meta property="og:url" content="http://localhost:1313/posts.zh/papers.zh/represntation_learning_to_psm/" />
+<meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
 <meta property="article:section" content="posts.zh" />
 <meta property="article:published_time" content="2022-08-30T12:06:02+08:00" />
 <meta property="article:modified_time" content="2022-08-30T12:06:02+08:00" />
@@ -87,7 +87,7 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
 
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://dibbla.github.io/papermod-cover.png" />
+<meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
 <meta name="twitter:title" content="Representation Learning with RL: SimCLR to PSM"/>
 <meta name="twitter:description" content="Representation learning has been widely used and studied in CV&amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
 SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure."/>
@@ -102,13 +102,13 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
       "@type": "ListItem",
       "position":  1 ,
       "name": "Posts.zhs",
-      "item": "https://dibbla.github.io/posts.zh/"
+      "item": "http://localhost:1313/posts.zh/"
     }, 
     {
       "@type": "ListItem",
       "position":  2 ,
       "name": "Representation Learning with RL: SimCLR to PSM",
-      "item": "https://dibbla.github.io/posts.zh/papers.zh/represntation_learning_to_psm/"
+      "item": "http://localhost:1313/posts.zh/papers.zh/represntation_learning_to_psm/"
     }
   ]
 }
@@ -126,7 +126,7 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
   "articleBody": "Representation learning has been widely used and studied in CV\u0026NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.\nSimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.\ngraph LR id1[pic] id2[aug1] id3[aug2] id1---\u003eid2 id1---\u003eid3 id4[repre] id5[repre] id2--\u003eid4 id3--\u003eid5 id6[proj1] id7[proj2] id4--\u003eid6 id5--\u003eid7 In this graph, aug indicates augmentation, repre indicates representation and proj indicates projection.\nThe high-level idea is that for 2 augmentations generated by a single picture, the objective of the representation network is to maximize their similarity. This idea is called contrastive learning. So one picture is augmented by the same method, random crop for example, to generate 2 augmented pictures. Then the augmented pictures are processed by the representation network. Finally, we project the representations into a lower-dimension space (projection space) and update the network to maximize target similarity.\nLet’s have a closer look. We can easily define how similar two pictures are. A common way is cosine similarity. $$sim(pic_1,pic_2) = \\frac{pic_1\\cdot pic_2}{||pic_1||\\cdot ||pic_2||}$$\nSo how do we utilize this similarity definition and turn it into a loss? SimCLR uses a contrastive learning loss called NT-Xent loss (Normalized Temperature-Scaled Cross-Entropy Loss). Yes, a pretty long name😅. One thing to notice is that augmentations from the same source are naturally matched and to be ‘pulled together’. Therefore, the first thing we do is to calculate the probability that ’two augmented pictures are from the same source’. We do this with the softmax function. $$softmax=\\frac{e^{sim(pic_1,pic_2)}}{\\sum e^{sim(\\text{other augmented pic pairs, regardless of source picture})}}$$ The objective aims to make the value of softmax above as large as possible, so we take a negative log. $$l(pic_1,pic_2) = -log(softmax)$$ Then we calculate the same value for interchanged pair $l(pic_2,pic_1)$.\nThe final loss is the average of all pairs \u0026 interchanged pairs’ $l$ loss over the batch. $$L = \\frac{l(pic_1,pic_2) + l(pic_2,pic_1) + l(pic_3,pic_4) + l(pic_4,pic_3) \\dots}{1+1+\\dots}$$ where $pic_3\\ pic_4$ are from another source picture.\nNoted that there’s only one representation network and only one projection network. After well-training the representation, we can use them for down-stream tasks, for example classification.\nIt seems like the method is still promising if we transfer it to RL scenario, replacing all pictures by states/observations. Is it true? Obviously, no, otherwise PSM does not need to exist😁. The problem is that states in RL settings cannot be naturally matched. We can hardly tell that state-1 from trajectory-1 should be matched with state-2 in trajectory-2 since states’ relation is not as obvious as ’they are from the same source picture’. We need a metric to describe how close 2 states are.\nPSM is designed to solve the problem, and the high-level idea is that ‘optimal policy chooses similar actions in similar states’. In other words, the similarity between states is the behavioral similarity between optimal trajectories. The distance between states is measured by the bisimulation metric in PSM paper.\nBisimulation metrics, at the very beginning, are proposed to compress super large or continuous MDPs. It’s a definition to measure how bisimilar 2 states are. Basically, it consists of 2 parts: the difference in immediate reward for the same action and the difference in probability of transferring into the same class of states. What does PSM do? PSM first abandoned the reward term since the reward does not provide any helpful information about behavior. PSM measures the difference in immediate action with a certain distance and the difference in transition probability with Wasserstein-1 distance. $$d^*(x,y)=\\text{DIST}(\\pi^*(x),\\pi^*(y))+\\gamma W_1(d^*)(P^{\\pi^*}(\\cdot|x),P^{\\pi^*}(\\cdot|y))$$ We can see this is a recursive definition and can be computed via dynamic programming. Then we can learn a representation with the following process:\ngraph LR id3[state1,...] id4[state1',...] traj1--\u003eid3 traj2--\u003eid4 id5[Compute state similarity] id3--\u003eid5 id4--\u003eid5 id6[Match with SimCLR for most similar pair] id5--\u003eid6 This is my very first time writing a relatively long blog in English, and if there is any problem, pls let me know. Thanks for reading😁\n",
   "wordCount" : "689",
   "inLanguage": "en",
-  "image": "https://dibbla.github.io/papermod-cover.png","datePublished": "2022-08-30T12:06:02+08:00",
+  "image": "http://localhost:1313/papermod-cover.png","datePublished": "2022-08-30T12:06:02+08:00",
   "dateModified": "2022-08-30T12:06:02+08:00",
   "author":{
     "@type": "Person",
@@ -134,14 +134,14 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://dibbla.github.io/posts.zh/papers.zh/represntation_learning_to_psm/"
+    "@id": "http://localhost:1313/posts.zh/papers.zh/represntation_learning_to_psm/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Dibbla.Space",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://dibbla.github.io/favicon.ico"
+      "url": "http://localhost:1313/favicon.ico"
     }
   }
 }
@@ -163,7 +163,7 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
 <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://dibbla.github.io/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
+            <a href="http://localhost:1313/" accesskey="h" title="Dibbla.Space (Alt + H)">Dibbla.Space</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -187,7 +187,7 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
                 </button>
                 <ul class="lang-switch"><li>|</li>
                     <li>
-                        <a href="https://dibbla.github.io/zh/" title="中文"
+                        <a href="http://localhost:1313/zh/" title="中文"
                             aria-label="中文">中文</a>
                     </li>
                 </ul>
@@ -195,37 +195,37 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
         </div>
         <ul id="menu">
             <li>
-                <a href="https://dibbla.github.io/about/" title="About">
+                <a href="http://localhost:1313/about/" title="About">
                     <span>About</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/posts/cheating_sheet" title="CheatSheet">
+                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
                     <span>CheatSheet</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/posts" title="Post">
+                <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/series" title="Series">
+                <a href="http://localhost:1313/series" title="Series">
                     <span>Series</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/categories/" title="Categories">
+                <a href="http://localhost:1313/categories/" title="Categories">
                     <span>Categories</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
                     <span>Search</span>
                 </a>
             </li>
             <li>
-                <a href="https://dibbla.github.io/tags/" title="Tags">
+                <a href="http://localhost:1313/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
@@ -236,7 +236,7 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="https://dibbla.github.io/">Home</a>&nbsp;»&nbsp;<a href="https://dibbla.github.io/posts.zh/">Posts.zhs</a></div>
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/posts.zh/">Posts.zhs</a></div>
     <h1 class="post-title entry-hint-parent">
       Representation Learning with RL: SimCLR to PSM
     </h1>
@@ -305,10 +305,10 @@ id5--&gt;id6
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="https://dibbla.github.io/tags/reinforcement-learning/">Reinforcement Learning</a></li>
-      <li><a href="https://dibbla.github.io/tags/rl/">RL</a></li>
-      <li><a href="https://dibbla.github.io/tags/representation-learning/">Representation Learning</a></li>
-      <li><a href="https://dibbla.github.io/tags/generalization/">Generalization</a></li>
+      <li><a href="http://localhost:1313/tags/reinforcement-learning/">Reinforcement Learning</a></li>
+      <li><a href="http://localhost:1313/tags/rl/">RL</a></li>
+      <li><a href="http://localhost:1313/tags/representation-learning/">Representation Learning</a></li>
+      <li><a href="http://localhost:1313/tags/generalization/">Generalization</a></li>
     </ul>
 
   </footer>
@@ -316,7 +316,7 @@ id5--&gt;id6
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="https://dibbla.github.io/">Dibbla.Space</a></span> · 
+        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by

@@ -2,29 +2,29 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Cheating Sheet on Dibbla.Space</title>
-    <link>https://dibbla.github.io/posts/cheating_sheet/</link>
+    <link>http://localhost:1313/posts/cheating_sheet/</link>
     <description>Recent content in Cheating Sheet on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>https://dibbla.github.io/papermod-cover.png</url>
-      <link>https://dibbla.github.io/papermod-cover.png</link>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Fri, 15 Jul 2022 11:59:43 +0800</lastBuildDate>
-    <atom:link href="https://dibbla.github.io/posts/cheating_sheet/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/posts/cheating_sheet/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>DL Basics</title>
-      <link>https://dibbla.github.io/posts/cheating_sheet/dl_basics/</link>
+      <link>http://localhost:1313/posts/cheating_sheet/dl_basics/</link>
       <pubDate>Fri, 15 Jul 2022 11:59:43 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/cheating_sheet/dl_basics/</guid>
+      <guid>http://localhost:1313/posts/cheating_sheet/dl_basics/</guid>
       <description>Epoch An epoch means put the whole training set into network for training once. . Batch A whole dataset might be too large for us to compute. So we divide it into several batches, and put batches into the network. This also indicates that we may update the network for multiple times in a single epoch. . Iteration Interation number indicates how many times we need to put a dataset into the network.</description>
     </item>
     <item>
       <title>Linux</title>
-      <link>https://dibbla.github.io/posts/cheating_sheet/linux/</link>
+      <link>http://localhost:1313/posts/cheating_sheet/linux/</link>
       <pubDate>Fri, 01 Jul 2022 13:48:53 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/cheating_sheet/linux/</guid>
+      <guid>http://localhost:1313/posts/cheating_sheet/linux/</guid>
       <description>Environment PATH &amp;amp; .bashrc Add a dir to PATH Add this line to .bashrc if your dir is &amp;ldquo;/home/yinggan/.local/bin&amp;rdquo;:
 export PATH=&amp;#34;/home/yinggan/.local/bin:$PATH&amp;#34; Disk Check disk status df -h Check file disk usage du --max-depth=1 -h [file position] You can search further for du command.
 ls -lh This also works.

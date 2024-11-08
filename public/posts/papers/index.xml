@@ -2,30 +2,30 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Papers &amp; Blogs on Dibbla.Space</title>
-    <link>https://dibbla.github.io/posts/papers/</link>
+    <link>http://localhost:1313/posts/papers/</link>
     <description>Recent content in Papers &amp; Blogs on Dibbla.Space</description>
     <image>
       <title>Dibbla.Space</title>
-      <url>https://dibbla.github.io/papermod-cover.png</url>
-      <link>https://dibbla.github.io/papermod-cover.png</link>
+      <url>http://localhost:1313/papermod-cover.png</url>
+      <link>http://localhost:1313/papermod-cover.png</link>
     </image>
     <generator>Hugo -- 0.127.0</generator>
     <language>en</language>
     <lastBuildDate>Sat, 21 Oct 2023 11:37:48 +0800</lastBuildDate>
-    <atom:link href="https://dibbla.github.io/posts/papers/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/posts/papers/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>The Intervention-based Imitation Learning (IIL) Family</title>
-      <link>https://dibbla.github.io/posts/papers/iil_family/</link>
+      <link>http://localhost:1313/posts/papers/iil_family/</link>
       <pubDate>Sat, 21 Oct 2023 11:37:48 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/iil_family/</guid>
+      <guid>http://localhost:1313/posts/papers/iil_family/</guid>
       <description>From DAgger, to HG-DAgger and more recent advances
 DAgger Dataset Aggregation (DAgger) is a imitation learning algorithm proposed in AISTAT11 paper A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning by Stéphane Ross, Geoffrey J. Gordon and J. Andrew Bagnell. It is a simple yet effective algorithm that has been widely used in imitation learning, and as you can tell from the title, it&amp;rsquo;s not related to human-in-the-loop RL.</description>
     </item>
     <item>
       <title>Notes on Generalization/Cross-Embodiment Experiments</title>
-      <link>https://dibbla.github.io/posts/papers/notes_on_gen_xembody_exps/</link>
+      <link>http://localhost:1313/posts/papers/notes_on_gen_xembody_exps/</link>
       <pubDate>Tue, 25 Oct 2022 22:21:21 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/notes_on_gen_xembody_exps/</guid>
+      <guid>http://localhost:1313/posts/papers/notes_on_gen_xembody_exps/</guid>
       <description>In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
 This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
 As for current AIRL methods:
@@ -33,18 +33,18 @@ However, such learned reward functions often overfit to the expert demonstration
     </item>
     <item>
       <title>RL generalization: Generalizable LfO via Inferring Goal Proximity</title>
-      <link>https://dibbla.github.io/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</link>
+      <link>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</link>
       <pubDate>Sat, 22 Oct 2022 16:23:09 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</guid>
+      <guid>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</guid>
       <description>Paper Here; Official Blog Here
 Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
 Preliminaries: LfO and &amp;ldquo;Goal&amp;rdquo; idea LfO is an imitation learning setting, where we cannot access the action information of experts&amp;rsquo; demonstrations.</description>
     </item>
     <item>
       <title>A General List of Robotics Paper Resources</title>
-      <link>https://dibbla.github.io/posts/papers/robotics_source_list/</link>
+      <link>http://localhost:1313/posts/papers/robotics_source_list/</link>
       <pubDate>Fri, 21 Oct 2022 19:11:08 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/robotics_source_list/</guid>
+      <guid>http://localhost:1313/posts/papers/robotics_source_list/</guid>
       <description>Here I listed several resources for Robotics papers. Maybe the list will focus more on Robot Learning aspect.
 First of all, you may check arXiv.RO everyday with my newly developed project Everyday-arXiv.
 There are several different conferences about robotics (of course we can see many CV/ML works published on these conference today).
@@ -53,9 +53,9 @@ CoRL The Conference on Robot Learning (CoRL) is an annual international conferen
     </item>
     <item>
       <title>Generalization &amp; Imitation Learning: IRL Identifiability Part1</title>
-      <link>https://dibbla.github.io/posts/papers/gen_n_imitation_irl_identifiability_1/</link>
+      <link>http://localhost:1313/posts/papers/gen_n_imitation_irl_identifiability_1/</link>
       <pubDate>Fri, 30 Sep 2022 17:32:51 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/gen_n_imitation_irl_identifiability_1/</guid>
+      <guid>http://localhost:1313/posts/papers/gen_n_imitation_irl_identifiability_1/</guid>
       <description>Paper reference
 Paper1: Towards Resolving Unidentifiability in Inverse Reinforcement Learning HERE
 Paper2: Identifiability in inverse reinforcement learning HERE
@@ -65,42 +65,42 @@ Preliminaries: IRL &amp;amp; Identifiability IRL, as a subset of Imitation Learn
     </item>
     <item>
       <title>Pre-training with RL: APT</title>
-      <link>https://dibbla.github.io/posts/papers/paperpre-training_apt/</link>
+      <link>http://localhost:1313/posts/papers/paperpre-training_apt/</link>
       <pubDate>Sat, 24 Sep 2022 23:24:22 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/paperpre-training_apt/</guid>
+      <guid>http://localhost:1313/posts/papers/paperpre-training_apt/</guid>
       <description>Behave From the Void: Unsupervised Active Pre-training paper
 The paper, Behave From the Void: Unsupervised Active Pre-training, proposed a new method for pretraining RL agents, APT , which is claimed to beat all baselines on DMControl Suite. As the abstract pointed out: the key novel idea is to explore the environment by maximizing a non-parametric entropy computed in a abstract representation space. This blog will take a look at the motivation, method and explanation of the paper, as well as compare it with the other AAAI paper.</description>
     </item>
     <item>
       <title>RL generalization: 2 Evaluations</title>
-      <link>https://dibbla.github.io/posts/papers/rlgen_2_benchmarks/</link>
+      <link>http://localhost:1313/posts/papers/rlgen_2_benchmarks/</link>
       <pubDate>Sat, 24 Sep 2022 13:06:32 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/rlgen_2_benchmarks/</guid>
+      <guid>http://localhost:1313/posts/papers/rlgen_2_benchmarks/</guid>
       <description>It is obvious that to propose a problem better, one has to illustrate the problem well. RL generalization, as the survey indicated, is a class of problems. And here, we show two benchmark environments and their common experiment settings.
 Procgen Following Coinrun, OpenAI&amp;rsquo;s team proposed a new testing environment called procgen. Consisting of 16 games, the Procgen provides a convenient way to generate environments procedurally that share the same underlying logic and reward but are different in layout and rendering.</description>
     </item>
     <item>
       <title>Representation Learning with RL: SPR</title>
-      <link>https://dibbla.github.io/posts/papers/representation_learning_spr/</link>
+      <link>http://localhost:1313/posts/papers/representation_learning_spr/</link>
       <pubDate>Thu, 01 Sep 2022 10:50:43 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/representation_learning_spr/</guid>
+      <guid>http://localhost:1313/posts/papers/representation_learning_spr/</guid>
       <description>Data-Efficient Reinforcement Learning with Self-Predictive Representations
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
 The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process.</description>
     </item>
     <item>
       <title>Representation Learning with RL: SimCLR to PSM</title>
-      <link>https://dibbla.github.io/posts/papers/represntation_learning_to_psm/</link>
+      <link>http://localhost:1313/posts/papers/represntation_learning_to_psm/</link>
       <pubDate>Tue, 30 Aug 2022 12:06:02 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/represntation_learning_to_psm/</guid>
+      <guid>http://localhost:1313/posts/papers/represntation_learning_to_psm/</guid>
       <description>Representation learning has been widely used and studied in CV&amp;amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
 SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.</description>
     </item>
     <item>
       <title>Hanabi Paper List</title>
-      <link>https://dibbla.github.io/posts/papers/hanabi_paper_list/</link>
+      <link>http://localhost:1313/posts/papers/hanabi_paper_list/</link>
       <pubDate>Sat, 16 Jul 2022 22:46:22 +0800</pubDate>
-      <guid>https://dibbla.github.io/posts/papers/hanabi_paper_list/</guid>
+      <guid>http://localhost:1313/posts/papers/hanabi_paper_list/</guid>
       <description>Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
 Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
 Survey The Hanabi challenge: A new frontier for AI research Check here
