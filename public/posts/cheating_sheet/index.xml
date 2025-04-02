@@ -9,7 +9,7 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Fri, 15 Jul 2022 11:59:43 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/posts/cheating_sheet/index.xml" rel="self" type="application/rss+xml" />
@@ -18,18 +18,53 @@
       <link>http://localhost:1313/posts/cheating_sheet/dl_basics/</link>
       <pubDate>Fri, 15 Jul 2022 11:59:43 +0800</pubDate>
       <guid>http://localhost:1313/posts/cheating_sheet/dl_basics/</guid>
-      <description>Epoch An epoch means put the whole training set into network for training once. . Batch A whole dataset might be too large for us to compute. So we divide it into several batches, and put batches into the network. This also indicates that we may update the network for multiple times in a single epoch. . Iteration Interation number indicates how many times we need to put a dataset into the network.</description>
+      <description>&lt;p&gt;&lt;details &gt;
+  &lt;summary markdown=&#34;span&#34;&gt;Epoch&lt;/summary&gt;
+  An epoch means put the &lt;strong&gt;whole&lt;/strong&gt; training set into network for training once.
+.
+&lt;/details&gt;&lt;/p&gt;
+&lt;p&gt;&lt;details &gt;
+  &lt;summary markdown=&#34;span&#34;&gt;Batch&lt;/summary&gt;
+  A whole dataset might be too large for us to compute. So we divide it into several &lt;strong&gt;batch&lt;/strong&gt;es, and put batches into the network. This also indicates that we may update the network for multiple times in a single epoch.
+.
+&lt;/details&gt;&lt;/p&gt;
+&lt;p&gt;&lt;details &gt;
+  &lt;summary markdown=&#34;span&#34;&gt;Iteration&lt;/summary&gt;
+  Interation number indicates how many times we need to put a dataset into the network. $DatasetSize=Iter*BatchSize$
+.
+&lt;/details&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Linux</title>
       <link>http://localhost:1313/posts/cheating_sheet/linux/</link>
       <pubDate>Fri, 01 Jul 2022 13:48:53 +0800</pubDate>
       <guid>http://localhost:1313/posts/cheating_sheet/linux/</guid>
-      <description>Environment PATH &amp;amp; .bashrc Add a dir to PATH Add this line to .bashrc if your dir is &amp;ldquo;/home/yinggan/.local/bin&amp;rdquo;:
-export PATH=&amp;#34;/home/yinggan/.local/bin:$PATH&amp;#34; Disk Check disk status df -h Check file disk usage du --max-depth=1 -h [file position] You can search further for du command.
-ls -lh This also works.
-Python Environment VSC install tensorboard extension The VSC auto run this command
-/bin/python3 /home/yinggan/.vscode-server/extensions/ms-python.python-2022.10.1/pythonFiles/shell_exec.py /bin/python3 -m pip install -U tensorboard /tmp/tmp-3690113vmd9xrwV8cpD.log And we also have warnings:</description>
+      <description>&lt;h2 id=&#34;environment-path--bashrc&#34;&gt;Environment PATH &amp;amp; .bashrc&lt;/h2&gt;
+&lt;p&gt;&lt;details &gt;
+  &lt;summary markdown=&#34;span&#34;&gt;Add a dir to PATH&lt;/summary&gt;
+  &lt;p&gt;Add this line to .bashrc if your dir is &amp;ldquo;/home/yinggan/.local/bin&amp;rdquo;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;export&lt;/span&gt; &lt;span class=&#34;nv&#34;&gt;PATH&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;/home/yinggan/.local/bin:&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;$PATH&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/details&gt;&lt;/p&gt;
+&lt;h2 id=&#34;disk&#34;&gt;Disk&lt;/h2&gt;
+&lt;p&gt;&lt;details &gt;
+  &lt;summary markdown=&#34;span&#34;&gt;Check disk status&lt;/summary&gt;
+  &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;df -h
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/details&gt;&lt;/p&gt;
+&lt;p&gt;&lt;details &gt;
+  &lt;summary markdown=&#34;span&#34;&gt;Check file disk usage&lt;/summary&gt;
+  &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;du --max-depth&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;1&lt;/span&gt; -h &lt;span class=&#34;o&#34;&gt;[&lt;/span&gt;file position&lt;span class=&#34;o&#34;&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;You can search further for &lt;code&gt;du&lt;/code&gt; command.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ls -lh
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This also works.&lt;/p&gt;
+&lt;/details&gt;&lt;/p&gt;
+&lt;h2 id=&#34;python-environment&#34;&gt;Python Environment&lt;/h2&gt;
+&lt;p&gt;&lt;details &gt;
+  &lt;summary markdown=&#34;span&#34;&gt;VSC install tensorboard extension&lt;/summary&gt;
+  &lt;p&gt;The VSC auto run this command&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;/bin/python3 /home/yinggan/.vscode-server/extensions/ms-python.python-2022.10.1/pythonFiles/shell_exec.py /bin/python3 -m pip install -U tensorboard /tmp/tmp-3690113vmd9xrwV8cpD.log
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;And we also have warnings:&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

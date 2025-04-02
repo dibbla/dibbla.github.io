@@ -7,12 +7,13 @@
 <meta name="robots" content="index, follow">
 <title>Representation Learning with RL: SPR | Dibbla.Space</title>
 <meta name="keywords" content="Reinforcement Learning, RL, Representation Learning, Generalization">
-<meta name="description" content="Data-Efficient Reinforcement Learning with Self-Predictive Representations
+<meta name="description" content="
+Data-Efficient Reinforcement Learning with Self-Predictive Representations
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
-The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process.">
+The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process. The very high level idea is: the representation component of the architecture will predict a piece of future trajectory, then we minimize the gap between predicted future state and the real future state. The trained representations will be later fed to q-learning head as the input of Rainbow. Intuitively, the representation is forced to understand the environment dynamic.">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc220c15db4aef0318bbf30adc45d33d4d7c88deff3238b23eb255afdc472ca6.css" integrity="sha256-/CIMFdtK7wMYu/MK3EXTPU18iN7/MjiyPrJVr9xHLKY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -61,24 +62,25 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js" integrity="sha384-g7c+Jr9ZivxKLnZTDUhnkOnsh30B4H0rpLUpJ4jAIKs4fnJI+sEnkvrMWph2EDg4" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQFJfxn0IYznZYonOWZ644AWYC+Pt2cHqMaRhXVrursRwvLnLaebdGIlYNa" crossorigin="anonymous"
-onload="renderMathInElement(document.body, 
-{
-          delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '\\[', right: '\\]', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false}
-          ]
-      }
-);"></script>
+    onload="renderMathInElement(document.body);"></script>
 
 
-  
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script>
 
 <meta property="og:title" content="Representation Learning with RL: SPR" />
-<meta property="og:description" content="Data-Efficient Reinforcement Learning with Self-Predictive Representations
+<meta property="og:description" content="
+Data-Efficient Reinforcement Learning with Self-Predictive Representations
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
-The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process." />
+The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process. The very high level idea is: the representation component of the architecture will predict a piece of future trajectory, then we minimize the gap between predicted future state and the real future state. The trained representations will be later fed to q-learning head as the input of Rainbow. Intuitively, the representation is forced to understand the environment dynamic." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="http://localhost:1313/posts.zh/papers.zh/representation_learning_spr/" />
 <meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
@@ -91,9 +93,10 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
 <meta name="twitter:title" content="Representation Learning with RL: SPR"/>
-<meta name="twitter:description" content="Data-Efficient Reinforcement Learning with Self-Predictive Representations
+<meta name="twitter:description" content="
+Data-Efficient Reinforcement Learning with Self-Predictive Representations
 As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.
-The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process."/>
+The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process. The very high level idea is: the representation component of the architecture will predict a piece of future trajectory, then we minimize the gap between predicted future state and the real future state. The trained representations will be later fed to q-learning head as the input of Rainbow. Intuitively, the representation is forced to understand the environment dynamic."/>
 
 
 <script type="application/ld+json">
@@ -122,7 +125,7 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
   "@type": "BlogPosting",
   "headline": "Representation Learning with RL: SPR",
   "name": "Representation Learning with RL: SPR",
-  "description": "Data-Efficient Reinforcement Learning with Self-Predictive Representations\nAs we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.\nThe goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process.",
+  "description": " Data-Efficient Reinforcement Learning with Self-Predictive Representations\nAs we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.\nThe goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages limitless training signals from self-predictive process. The very high level idea is: the representation component of the architecture will predict a piece of future trajectory, then we minimize the gap between predicted future state and the real future state. The trained representations will be later fed to q-learning head as the input of Rainbow. Intuitively, the representation is forced to understand the environment dynamic.\n",
   "keywords": [
     "Reinforcement Learning", "RL", "Representation Learning", "Generalization"
   ],
@@ -148,7 +151,7 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
     }
   }
 }
-</script><script defer src="https://cloud.umami.is/script.js" data-website-id="db1f6285-31ba-49b7-bbb3-7bc32f00b66a"></script>
+</script>
 </head>
 
 <body class="" id="top">
@@ -203,11 +206,6 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
-                    <span>CheatSheet</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
                 </a>
@@ -243,13 +241,12 @@ The goal of SPR is to improve the sample-efficiency with self-supervised process
     <h1 class="post-title entry-hint-parent">
       Representation Learning with RL: SPR
     </h1>
-    <div class="post-meta"><span title='2022-09-01 10:50:43 +0800 HKT'>September 1, 2022</span>&nbsp;·&nbsp;Dibbla
+    <div class="post-meta"><span title='2022-09-01 10:50:43 +0800 +0800'>September 1, 2022</span>&nbsp;·&nbsp;Dibbla
 
 </div>
   </header> 
   <div class="post-content"><blockquote>
-<p><a href="https://arxiv.org/abs/2007.05929">Data-Efficient Reinforcement Learning with Self-Predictive Representations</a></p>
-</blockquote>
+<p><a href="https://arxiv.org/abs/2007.05929">Data-Efficient Reinforcement Learning with Self-Predictive Representations</a></p></blockquote>
 <p>As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.</p>
 <p>The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages <em>limitless training signals</em> from self-predictive process. The very high level idea is: the representation component of the architecture will predict a piece of future trajectory, then we minimize the gap between predicted future state and the <em>real</em> future state. The trained representations will be later fed to q-learning head as the input of Rainbow. Intuitively, the representation is forced to understand the environment dynamic.</p>
 <p>Let&rsquo;s have a closer look.</p>
@@ -289,7 +286,7 @@ $$\hat{y_{t+k}}:=q(g_o(\hat{z_{t+k}}))$$</p>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2025 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by
@@ -404,6 +401,7 @@ $$\hat{y_{t+k}}:=q(g_o(\hat{z_{t+k}}))$$</p>
         }
     });
 </script>
+
 </body>
 
 </html>

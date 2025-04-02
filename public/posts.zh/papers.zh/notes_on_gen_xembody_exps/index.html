@@ -8,12 +8,14 @@
 <title>Notes on Generalization/Cross-Embodiment Experiments | Dibbla.Space</title>
 <meta name="keywords" content="Reinforcement Learning, RL, Inverse RL">
 <meta name="description" content="In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
+
 This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
 As for current AIRL methods:
-However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.">
+
+However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.g. holdout goal regions or larger perturbation in goal sampling).">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="http://localhost:1313/posts.zh/papers.zh/notes_on_gen_xembody_exps/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc220c15db4aef0318bbf30adc45d33d4d7c88deff3238b23eb255afdc472ca6.css" integrity="sha256-/CIMFdtK7wMYu/MK3EXTPU18iN7/MjiyPrJVr9xHLKY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -62,25 +64,27 @@ However, such learned reward functions often overfit to the expert demonstration
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js" integrity="sha384-g7c+Jr9ZivxKLnZTDUhnkOnsh30B4H0rpLUpJ4jAIKs4fnJI+sEnkvrMWph2EDg4" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQFJfxn0IYznZYonOWZ644AWYC+Pt2cHqMaRhXVrursRwvLnLaebdGIlYNa" crossorigin="anonymous"
-onload="renderMathInElement(document.body, 
-{
-          delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '\\[', right: '\\]', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false}
-          ]
-      }
-);"></script>
+    onload="renderMathInElement(document.body);"></script>
 
 
-  
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script>
 
 <meta property="og:title" content="Notes on Generalization/Cross-Embodiment Experiments" />
 <meta property="og:description" content="In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
+
 This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
 As for current AIRL methods:
-However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e." />
+
+However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.g. holdout goal regions or larger perturbation in goal sampling)." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="http://localhost:1313/posts.zh/papers.zh/notes_on_gen_xembody_exps/" />
 <meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
@@ -94,9 +98,11 @@ However, such learned reward functions often overfit to the expert demonstration
 <meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
 <meta name="twitter:title" content="Notes on Generalization/Cross-Embodiment Experiments"/>
 <meta name="twitter:description" content="In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.
+
 This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.
 As for current AIRL methods:
-However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e."/>
+
+However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.g. holdout goal regions or larger perturbation in goal sampling)."/>
 
 
 <script type="application/ld+json">
@@ -125,7 +131,7 @@ However, such learned reward functions often overfit to the expert demonstration
   "@type": "BlogPosting",
   "headline": "Notes on Generalization/Cross-Embodiment Experiments",
   "name": "Notes on Generalization\/Cross-Embodiment Experiments",
-  "description": "In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.\nThis high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.\nAs for current AIRL methods:\nHowever, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.",
+  "description": "In paper1 Generalizable Imitation Learning from Observation via Inferring Goal Proximity, the idea of task structure/task information is proposed without further citation or reference.\nThis high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.\nAs for current AIRL methods:\nHowever, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels CoRL21, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.g. holdout goal regions or larger perturbation in goal sampling).\n",
   "keywords": [
     "Reinforcement Learning", "RL", "Inverse RL"
   ],
@@ -151,7 +157,7 @@ However, such learned reward functions often overfit to the expert demonstration
     }
   }
 }
-</script><script defer src="https://cloud.umami.is/script.js" data-website-id="db1f6285-31ba-49b7-bbb3-7bc32f00b66a"></script>
+</script>
 </head>
 
 <body class="" id="top">
@@ -206,11 +212,6 @@ However, such learned reward functions often overfit to the expert demonstration
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
-                    <span>CheatSheet</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
                 </a>
@@ -246,43 +247,36 @@ However, such learned reward functions often overfit to the expert demonstration
     <h1 class="post-title entry-hint-parent">
       Notes on Generalization/Cross-Embodiment Experiments
     </h1>
-    <div class="post-meta"><span title='2022-10-25 22:21:21 +0800 HKT'>October 25, 2022</span>&nbsp;·&nbsp;Dibbla
+    <div class="post-meta"><span title='2022-10-25 22:21:21 +0800 +0800'>October 25, 2022</span>&nbsp;·&nbsp;Dibbla
 
 </div>
   </header> 
   <div class="post-content"><p>In <strong>paper1</strong> <em>Generalizable Imitation Learning from Observation via Inferring Goal Proximity</em>, the idea of task structure/task information is proposed without further citation or reference.</p>
 <blockquote>
-<p>This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.</p>
-</blockquote>
+<p>This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.</p></blockquote>
 <p>As for current AIRL methods:</p>
 <blockquote>
-<p>However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels <a href="https://proceedings.mlr.press/v155/zolna21a.html">CoRL21</a>, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.g. holdout goal regions or larger perturbation in goal sampling).</p>
-</blockquote>
+<p>However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels <a href="https://proceedings.mlr.press/v155/zolna21a.html">CoRL21</a>, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.g. holdout goal regions or larger perturbation in goal sampling).</p></blockquote>
 <p>In the experiment part of the paper, there are 3 types of <strong>goal-directed</strong> tasks:  navigation, locomotion, and robotic manipulation.</p>
 <p>As for experiment setup:</p>
 <blockquote>
-<p>expert demonstrations are collected from (1) only a fraction of the possible initial and goal states (e.g. 25%, 50% coverage) and (2) initial states with <strong>smaller</strong> amounts of noise.</p>
-</blockquote>
+<p>expert demonstrations are collected from (1) only a fraction of the possible initial and goal states (e.g. 25%, 50% coverage) and (2) initial states with <strong>smaller</strong> amounts of noise.</p></blockquote>
 <p>(1) mimics that expert might generate demo in similar but different setting. (2) makes agent to encounter greater noise in real task.</p>
 <p>To better explain the idea of experiments, we may exam the idea of designing navigation task. Shortest-path algorithms are used to generate different trajectories as experts and the starting/ending points vary. Experts&rsquo; trajectories covers only x% of all  possible starting/ending points. And the agent is tested on full distribution.</p>
 <p>In <strong>paper2</strong> <em>XIRL: Cross-embodiment Inverse Reinforcement Learning</em>, the idea of cross embodiment is different from the &ldquo;generalization&rdquo; idea in <strong>paper1</strong>.</p>
 <blockquote>
-<p>Specifically, we present a self-supervised method for Cross embodiment Inverse Reinforcement Learning (XIRL) that leverages temporal cycle consistency constraints to learn deep visual embeddings that capture task progression from offline videos of demonstrations across multiple expert agents, each performing <strong>the same task</strong> differently due to embodiment differences</p>
-</blockquote>
+<p>Specifically, we present a self-supervised method for Cross embodiment Inverse Reinforcement Learning (XIRL) that leverages temporal cycle consistency constraints to learn deep visual embeddings that capture task progression from offline videos of demonstrations across multiple expert agents, each performing <strong>the same task</strong> differently due to embodiment differences</p></blockquote>
 <p>Just jump to the experiment part (X-MAGICAL benchmark):</p>
 <blockquote>
 <p>In this work, we consider a simplified 2D equivalent of a common household robotic sweeping task, where in an agent has to push three objects into a predefined zone in the environment (colored in pink). We choose this task specifically because its long-horizon nature highlights how different agent embodiments can generate entirely different trajectories. The reward in this environment is defined as the fraction of debris swept into the zone at the end of the episode.
-<img src="https://dibbla.space/bed/joplin/XIRL_exp_demo.png" width=700></p>
-</blockquote>
+<img src="https://dibbla.space/bed/joplin/XIRL_exp_demo.png" width=700></p></blockquote>
 <p>If need to compare, the rewarding is the same in both paper1 and paper2. Paper1 provides experts with different goals(ending point) while paper2 provides experts with different embodiment(<em>but same goal?</em>). Also, XIRL did work on learning from human(TCC is really super powerful):</p>
 <blockquote>
-<img src="https://dibbla.space/bed/joplin/XIRL_real_exp_demo.png" width=700>
-</blockquote>
+<img src="https://dibbla.space/bed/joplin/XIRL_real_exp_demo.png" width=700></blockquote>
 <p>In <strong>paper3</strong> <em>Cross-domain Imitation from Observations</em>, we see similar setting in paper2(notice that paper3 utilize something called proxy task).</p>
 <blockquote>
 <p>Dynamics-Reacher2Reacher (D-R2R): Agent domain is the 2-link Reacher and expert domain is the Friction modified 2-link Reacher, created by doubling the friction co-efficient of the former. The proxy tasks are reaching for M goals and the inference tasks are reaching for 4 new goals, placed maximally far away from the proxy goals. See the supplementary for more details on goal placement.
-<img src="https://dibbla.space/bed/joplin/XDIO_reacher_demo.png" width = 750></p>
-</blockquote>
+<img src="https://dibbla.space/bed/joplin/XDIO_reacher_demo.png" width = 750></p></blockquote>
 <p>I guess, paper2/paper3 have major contribution in utilizing &ldquo;unaligned unpaired&rdquo; trajectories.</p>
 
 
@@ -300,7 +294,7 @@ However, such learned reward functions often overfit to the expert demonstration
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2025 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by
@@ -415,6 +409,7 @@ However, such learned reward functions often overfit to the expert demonstration
         }
     });
 </script>
+
 </body>
 
 </html>

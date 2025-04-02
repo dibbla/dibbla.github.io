@@ -9,7 +9,7 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Sat, 06 Aug 2022 23:06:51 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/gradient/index.xml" rel="self" type="application/rss+xml" />
@@ -18,11 +18,35 @@
       <link>http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/</link>
       <pubDate>Sat, 06 Aug 2022 23:06:51 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/</guid>
-      <description>This is an additional but useful note.
-First recap the derivatives for scalars, for example: $\frac{dy}{dx} = nx^{n-1}$ for $y = x^n$. And we all know the rules for different kinds of functions/composed functions.
-Note that the derivative does not always exist.
-When we generalize derivatives to gradients, we are generalizing scalars vectors. In this case, the shape matters.
-scalar vector scalar $\frac{\partial y}{\partial x}$ $\frac{\partial y}{\partial \textbf{x}}$ scalar $\frac{\partial \textbf{y}}{\partial x}$ $\frac{\partial \textbf{y}}{\partial \textbf{x}}$ Case 1: y is scalar, x is vector $$x = [x_1,x_2,x_3,\cdots,x_n]^T$$ $$\frac{\partial y}{\partial \textbf{x}}=[\frac{\partial y}{\partial x_1},\frac{\partial y}{\partial x_2},\cdots,\frac{\partial y}{\partial x_n}]$$</description>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;This is an additional but useful note.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;First recap the derivatives for scalars, for example: $\frac{dy}{dx} = nx^{n-1}$ for $y = x^n$. And we all know the rules for different kinds of functions/composed functions.&lt;/p&gt;
+&lt;p&gt;Note that the derivative does not always exist.&lt;/p&gt;
+&lt;p&gt;When we generalize derivatives to gradients, we are generalizing scalars vectors. In this case, the &lt;strong&gt;shape&lt;/strong&gt; matters.&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;&lt;/th&gt;
+          &lt;th&gt;scalar&lt;/th&gt;
+          &lt;th&gt;vector&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;scalar&lt;/td&gt;
+          &lt;td&gt;$\frac{\partial y}{\partial x}$&lt;/td&gt;
+          &lt;td&gt;$\frac{\partial y}{\partial \textbf{x}}$&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;scalar&lt;/td&gt;
+          &lt;td&gt;$\frac{\partial \textbf{y}}{\partial x}$&lt;/td&gt;
+          &lt;td&gt;$\frac{\partial \textbf{y}}{\partial \textbf{x}}$&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;case-1-y-is-scalar-x-is-vector&#34;&gt;Case 1: y is scalar, x is vector&lt;/h2&gt;
+&lt;p&gt;$$x = [x_1,x_2,x_3,\cdots,x_n]^T$$
+$$\frac{\partial y}{\partial \textbf{x}}=[\frac{\partial y}{\partial x_1},\frac{\partial y}{\partial x_2},\cdots,\frac{\partial y}{\partial x_n}]$$&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -9,7 +9,7 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Mon, 15 Jul 2024 22:00:37 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/generative-models/index.xml" rel="self" type="application/rss+xml" />
@@ -18,33 +18,39 @@
       <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</link>
       <pubDate>Mon, 15 Jul 2024 22:00:37 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</guid>
-      <description>References:
-Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan
-Dr. Yang Song&amp;rsquo;s blog on Score Matching
-Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&amp;rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).</description>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;References:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://arxiv.org/abs/2403.18103&#34;&gt;Tutorial on Diffusion Models for Imaging and Vision&lt;/a&gt; by Stanley Chan&lt;/p&gt;
+&lt;p&gt;Dr. Yang Song&amp;rsquo;s blog on &lt;a href=&#34;https://yang-song.net/blog/2021/score/#the-score-function-score-based-models-and-score-matching&#34;&gt;Score Matching&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id=&#34;basics-of-langevin-dynamics&#34;&gt;Basics of Langevin Dynamics&lt;/h2&gt;
+&lt;p&gt;Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&amp;rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).&lt;/p&gt;</description>
     </item>
     <item>
       <title>Diffusion Family: DDPM? Implementation Matters!</title>
       <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/</link>
       <pubDate>Fri, 28 Jun 2024 21:24:58 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/</guid>
-      <description>Implementation really matters when it comes to training Diffusion Models. In this post, we will discuss some tircks, some problems I encountered, coding details and model architectures that avoid awkward failure of noise in noise out.
-Our goal is to generate satisfying samples from 2 common datasets: MNIST (easier) and CIFAR-10 (harder).
-References:
-The Annotated Diffusion Model
-Diffusers
-Lil&amp;rsquo;Log What are Diffusion Models?
-UNet Architecture UNet is a common architecture for image generation.</description>
+      <description>&lt;p&gt;Implementation really matters when it comes to training Diffusion Models. In this post, we will discuss some tircks, some problems I encountered, coding details and model architectures that avoid awkward failure of &lt;em&gt;noise in noise out&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;Our goal is to generate satisfying samples from 2 common datasets: MNIST (easier) and CIFAR-10 (harder).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;References:&lt;/strong&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;a href=&#34;https://huggingface.co/blog/annotated-diffusion&#34;&gt;The Annotated Diffusion Model&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://huggingface.co/docs/diffusers/tutorials/tutorial_overview&#34;&gt;Diffusers&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Lil&amp;rsquo;Log &lt;a href=&#34;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/&#34;&gt;What are Diffusion Models?&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id=&#34;unet-architecture&#34;&gt;UNet Architecture&lt;/h2&gt;
+&lt;p&gt;UNet is a common architecture for image generation. People in computer vision community has extended it to many different variants, bringing many tricks and advanced blocks like self attention etc. Here we discuss some blocks and tricks that are employed in huggingface&amp;rsquo;s implementation of DDPM.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Diffusion Family: DDPM</title>
       <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm/</link>
       <pubDate>Thu, 13 Jun 2024 22:47:52 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm/</guid>
-      <description>In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.
-References:
-VAE on Wikipedia
-Lil&amp;rsquo;Log What are Diffusion Models?</description>
+      <description>&lt;p&gt;In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;References:&lt;/strong&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;VAE on &lt;a href=&#34;https://en.wikipedia.org/wiki/Variational_autoencoder&#34;&gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Lil&amp;rsquo;Log &lt;a href=&#34;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/&#34;&gt;What are Diffusion Models?&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;STAT940 at University of Waterloo &lt;a href=&#34;https://youtu.be/7wf06Ae9f4Y?si=fyVX6Slt_O6dq2a-&#34;&gt;Lecture 17&lt;/a&gt; by Ali Ghodsi&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

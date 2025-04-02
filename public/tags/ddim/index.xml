@@ -9,7 +9,7 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Thu, 13 Jun 2024 22:47:52 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/ddim/index.xml" rel="self" type="application/rss+xml" />
@@ -18,10 +18,12 @@
       <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm/</link>
       <pubDate>Thu, 13 Jun 2024 22:47:52 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm/</guid>
-      <description>In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.
-References:
-VAE on Wikipedia
-Lil&amp;rsquo;Log What are Diffusion Models?</description>
+      <description>&lt;p&gt;In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;References:&lt;/strong&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;VAE on &lt;a href=&#34;https://en.wikipedia.org/wiki/Variational_autoencoder&#34;&gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Lil&amp;rsquo;Log &lt;a href=&#34;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/&#34;&gt;What are Diffusion Models?&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;STAT940 at University of Waterloo &lt;a href=&#34;https://youtu.be/7wf06Ae9f4Y?si=fyVX6Slt_O6dq2a-&#34;&gt;Lecture 17&lt;/a&gt; by Ali Ghodsi&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

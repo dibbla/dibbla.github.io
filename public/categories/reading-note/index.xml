@@ -9,39 +9,25 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Sun, 16 Jun 2024 16:02:37 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/categories/reading-note/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Sutton &amp; Barto Reading Note: Chapter 3</title>
-      <link>http://localhost:1313/posts.zh/learn_notes.zh/rl_n_drl/reading_note_sutton_chap3/</link>
-      <pubDate>Sun, 16 Jun 2024 16:02:37 +0800</pubDate>
-      <guid>http://localhost:1313/posts.zh/learn_notes.zh/rl_n_drl/reading_note_sutton_chap3/</guid>
-      <description>In the last note, we have covered first 2 chapters of the book, and discussed about the tabular cases of RL(Bandit problems). In this note, we will discuss the Finite Markov Decision Process(MDP) and the Bellman Equation.
-Agent-Environment Interface, Goals and Rewards As in this series we assume readers have some ideas about &amp;ldquo;RL learns from interactions with the environment&amp;rdquo;, we will only briefly introduce the agent-environment interface here. It can be illustrated in a diagram as below:</description>
-    </item>
-    <item>
-      <title>Sutton &amp; Barto Reading Note: Chapter 3</title>
       <link>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/</link>
       <pubDate>Sun, 16 Jun 2024 16:02:37 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/</guid>
-      <description>In the last note, we have covered first 2 chapters of the book, and discussed about the tabular cases of RL(Bandit problems). In this note, we will discuss the Finite Markov Decision Process(MDP) and the Bellman Equation.
-Agent-Environment Interface, Goals and Rewards As in this series we assume readers have some ideas about &amp;ldquo;RL learns from interactions with the environment&amp;rdquo;, we will only briefly introduce the agent-environment interface here. It can be illustrated in a diagram as below:</description>
-    </item>
-    <item>
-      <title>Sutton &amp; Barto Reading Note: Chapter 1-2</title>
-      <link>http://localhost:1313/posts.zh/learn_notes.zh/rl_n_drl/reading_note_sutton_chap1-2/</link>
-      <pubDate>Thu, 13 Jun 2024 16:25:43 +0800</pubDate>
-      <guid>http://localhost:1313/posts.zh/learn_notes.zh/rl_n_drl/reading_note_sutton_chap1-2/</guid>
-      <description>I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study.</description>
+      <description>&lt;p&gt;In the last note, we have covered first 2 chapters of the book, and discussed about the tabular cases of RL(Bandit problems). In this note, we will discuss the Finite Markov Decision Process(MDP) and the Bellman Equation.&lt;/p&gt;
+&lt;h2 id=&#34;agent-environment-interface-goals-and-rewards&#34;&gt;Agent-Environment Interface, Goals and Rewards&lt;/h2&gt;
+&lt;p&gt;As in this series we assume readers have some ideas about &amp;ldquo;RL learns from interactions with the environment&amp;rdquo;, we will only briefly introduce the agent-environment interface here. It can be illustrated in a diagram as below:&lt;/p&gt;</description>
     </item>
     <item>
       <title>Sutton &amp; Barto Reading Note: Chapter 1-2</title>
       <link>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</link>
       <pubDate>Thu, 13 Jun 2024 16:25:43 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</guid>
-      <description>I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study.</description>
+      <description>&lt;p&gt;I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study. It is good to review the basics.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

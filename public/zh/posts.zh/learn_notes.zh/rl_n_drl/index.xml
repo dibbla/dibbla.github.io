@@ -9,7 +9,7 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>zh</language>
     <lastBuildDate></lastBuildDate>
     <atom:link href="http://localhost:1313/zh/posts.zh/learn_notes.zh/rl_n_drl/index.xml" rel="self" type="application/rss+xml" />

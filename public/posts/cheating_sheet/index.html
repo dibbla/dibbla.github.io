@@ -10,7 +10,7 @@
 <meta name="description" content="Here we see different cheating sheets for different systems, languages or tools">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="http://localhost:1313/posts/cheating_sheet/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc220c15db4aef0318bbf30adc45d33d4d7c88deff3238b23eb255afdc472ca6.css" integrity="sha256-/CIMFdtK7wMYu/MK3EXTPU18iN7/MjiyPrJVr9xHLKY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -60,21 +60,19 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js" integrity="sha384-g7c+Jr9ZivxKLnZTDUhnkOnsh30B4H0rpLUpJ4jAIKs4fnJI+sEnkvrMWph2EDg4" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQFJfxn0IYznZYonOWZ644AWYC+Pt2cHqMaRhXVrursRwvLnLaebdGIlYNa" crossorigin="anonymous"
-onload="renderMathInElement(document.body, 
-{
-          delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '\\[', right: '\\]', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false}
-          ]
-      }
-);"></script>
+    onload="renderMathInElement(document.body);"></script>
 
 
-  
-
-<meta property="og:title" content="Cheating Sheet" />
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script><meta property="og:title" content="Cheating Sheet" />
 <meta property="og:description" content="Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="http://localhost:1313/posts/cheating_sheet/" />
@@ -107,7 +105,7 @@ onload="renderMathInElement(document.body,
     }
   ]
 }
-</script><script defer src="https://cloud.umami.is/script.js" data-website-id="db1f6285-31ba-49b7-bbb3-7bc32f00b66a"></script>
+</script>
 </head>
 
 <body class="list" id="top">
@@ -162,11 +160,6 @@ onload="renderMathInElement(document.body,
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
-                    <span class="active">CheatSheet</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
                 </a>
@@ -211,9 +204,9 @@ onload="renderMathInElement(document.body,
     </h2>
   </header>
   <div class="entry-content">
-    <p>Epoch An epoch means put the whole training set into network for training once. . Batch A whole dataset might be too large for us to compute. So we divide it into several batches, and put batches into the network. This also indicates that we may update the network for multiple times in a single epoch. . Iteration Interation number indicates how many times we need to put a dataset into the network....</p>
+    <p> Epoch An epoch means put the whole training set into network for training once. . Batch A whole dataset might be too large for us to compute. So we divide it into several batches, and put batches into the network. This also indicates that we may update the network for multiple times in a single epoch. . Iteration Interation number indicates how many times we need to put a dataset into the network. $DatasetSize=Iter*BatchSize$ . ...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-07-15 11:59:43 +0800 HKT'>July 15, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <footer class="entry-footer"><span title='2022-07-15 11:59:43 +0800 +0800'>July 15, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
   <a class="entry-link" aria-label="post link to DL Basics" href="http://localhost:1313/posts/cheating_sheet/dl_basics/"></a>
 </article>
 
@@ -227,15 +220,16 @@ onload="renderMathInElement(document.body,
 export PATH=&#34;/home/yinggan/.local/bin:$PATH&#34; Disk Check disk status df -h Check file disk usage du --max-depth=1 -h [file position] You can search further for du command.
 ls -lh This also works.
 Python Environment VSC install tensorboard extension The VSC auto run this command
-/bin/python3 /home/yinggan/.vscode-server/extensions/ms-python.python-2022.10.1/pythonFiles/shell_exec.py /bin/python3 -m pip install -U tensorboard /tmp/tmp-3690113vmd9xrwV8cpD.log And we also have warnings:...</p>
+/bin/python3 /home/yinggan/.vscode-server/extensions/ms-python.python-2022.10.1/pythonFiles/shell_exec.py /bin/python3 -m pip install -U tensorboard /tmp/tmp-3690113vmd9xrwV8cpD.log And we also have warnings:
+...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-07-01 13:48:53 +0800 HKT'>July 1, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <footer class="entry-footer"><span title='2022-07-01 13:48:53 +0800 +0800'>July 1, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
   <a class="entry-link" aria-label="post link to Linux" href="http://localhost:1313/posts/cheating_sheet/linux/"></a>
 </article>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2025 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by

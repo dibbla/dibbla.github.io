@@ -1,7 +1,7 @@
 ---
 title: "Tutorial 2: CNN"
 date: 2022-07-03T15:35:54+08:00
-draft: false
+draft: true
 categories:
 - Machine Learning Note
 series:

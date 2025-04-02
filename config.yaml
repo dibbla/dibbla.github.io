@@ -1,6 +1,5 @@
 baseURL: "https://dibbla.github.io/"
 title: "Dibbla.Space"
-paginate: 5
 theme: "PaperMod"
 enableInlineShortcodes: true
 enableRobotsTXT: true
@@ -14,9 +13,9 @@ minify:
   disableXML: true
 
 label:
-    text: "Home"
-    icon: /favicon.ico
-    iconHeight: 35
+  text: "Home"
+  icon: /favicon.ico
+  iconHeight: 35
 
 languages:
   en:
@@ -28,17 +27,11 @@ languages:
       series: "series"
     menu:
       main:
-        - name: "Series"
-          url: "series"
-          weight: 9
         - name: "About"
           url: "about/"
           weight: 8
         - name: "Post"
           url: "/posts"
-          weight: 9
-        - name: "CheatSheet"
-          url: "/posts/cheating_sheet"
           weight: 9
         - name: "Search"
           url: "search/"
@@ -71,6 +64,41 @@ languages:
         - name: "搜索"
           url: "search/"
           weight: 10
+    params:
+      env: "production"
+      description: "Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod"
+      author: "Dibbla"
+      defaultTheme: "auto"
+      math: true
+      mermaid: true
+      mathjax: true
+      ShowShareButtons: false
+      ShowReadingTime: false
+      displayFullLangName: true
+      ShowPostNavLinks: true
+      ShowBreadCrumbs: true
+      ShowCodeCopyButtons: true
+      ShowRssButtonInSectionTermList: false
+      ShowToc: false
+      images: ["papermod-cover.png"]
+
+      profileMode:
+        enabled: true
+        title: "Dibbla"
+        subtitle: >
+          a.k.a. 许应玕. Machine Learning Engineer/Researcher/Photographer
+        imageUrl: "/images/potrait_square.png"
+        imageTitle: "Hey! This is me!"
+
+      socialIcons:
+        - name: "LinkedIn"
+          url: "https://www.linkedin.com/in/yinggan-xu/"
+        - name: "email"
+          url: "yingganxu@gmail.com"
+        - name: "GitHub"
+          url: "https://github.com/dibbla"
+        - name: "Instagram"
+          url: "https://www.instagram.com/dinosaur.aesthetics/"
 
 outputs:
   home: 
@@ -85,7 +113,7 @@ params:
   defaultTheme: "auto"
   math: true
   mermaid: true
-  mathjax: false
+  mathjax: true
   ShowShareButtons: false
   ShowReadingTime: false
   displayFullLangName: true
@@ -97,42 +125,23 @@ params:
   images: ["papermod-cover.png"]
 
   profileMode:
-    enabled: false
+    enabled: true
     title: "Dibbla"
-    imageUrl: "#"
-    imageTitle: "my image"
-    buttons:
-      - name: "Archives"
-        url: "archives"
-      - name: "Tags"
-        url: "tags"
-      - name: "Tags"
-        url: "tags"
-
-  homeInfoParams:
-    Title: "Welcome!"
-    Content: |
-      <p style="font-size: 18px"><strong>Hi👋</strong>, welcome to Dibbla's space!</p>
-      <br/>
-      <p style="font-size: 18px">I'm Dibbla and this is my blog. <br />
-      I write about programming, technology, and other things that interest me. <br />
-      I hope you find something useful here. <br />
-      <br />
-      This site is under aggressive development. Maybe return later for more content. <br />
+    subtitle: >
+      a.k.a. Yinggan Xu. Machine Learning Engineer/Researcher/Photographer
+    imageUrl: "/images/potrait_square.png"
+    imageTitle: "Hey! This is me!"
 
   socialIcons:
-    - name: "github"
+    - name: "LinkedIn"
+      url: "https://www.linkedin.com/in/yinggan-xu/"
+    - name: "email"
+      url: "yingganxu@gmail.com"
+    - name: "GitHub"
       url: "https://github.com/dibbla"
-    - name: "x"
-      url: "https://x.com/DibblaX"
-    - name: "Discord"
-      url: "https://discordapp.com/users/1060700662209454131"
-
-# Uncomment below sections if needed
-# editPost:
-#   URL: "https://github.com/adityatelange/hugo-PaperMod/tree/exampleSite/content"
-#   Text: "Suggest Changes"
-#   appendFilePath: true
+    - name: "Instagram"
+      url: "https://www.instagram.com/dinosaur.aesthetics/"
+    
 
 markup:
   goldmark:
@@ -141,28 +150,3 @@ markup:
 
   highlight:
     noClasses: false
-
-privacy:
-  vimeo:
-    disabled: false
-    simple: true
-
-  twitter:
-    disabled: false
-    enableDNT: true
-    simple: true
-
-  instagram:
-    disabled: false
-    simple: true
-
-  youtube:
-    disabled: false
-    privacyEnhanced: true
-
-services:
-  instagram:
-    disableInlineCSS: true
-
-  twitter:
-    disableInlineCSS: true

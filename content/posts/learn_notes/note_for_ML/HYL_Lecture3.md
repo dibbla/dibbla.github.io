@@ -1,7 +1,7 @@
 ---
 title: "Lecture 3: Validation & Why Deep?"
 date: 2022-06-28T00:04:42+08:00
-draft: false
+draft: true
 categories:
 - Machine Learning Note
 series:

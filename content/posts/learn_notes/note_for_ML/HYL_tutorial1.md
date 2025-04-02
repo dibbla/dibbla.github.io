@@ -1,7 +1,7 @@
 ---
 title: "Tutorial 1: Optimizers"
 date: 2022-07-02T15:00:02+08:00
-draft: false
+draft: true
 categories:
 - Machine Learning Note
 series:

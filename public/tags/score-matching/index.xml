@@ -9,7 +9,7 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Mon, 15 Jul 2024 22:00:37 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/score-matching/index.xml" rel="self" type="application/rss+xml" />
@@ -18,10 +18,12 @@
       <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</link>
       <pubDate>Mon, 15 Jul 2024 22:00:37 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</guid>
-      <description>References:
-Tutorial on Diffusion Models for Imaging and Vision by Stanley Chan
-Dr. Yang Song&amp;rsquo;s blog on Score Matching
-Basics of Langevin Dynamics Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&amp;rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).</description>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;References:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://arxiv.org/abs/2403.18103&#34;&gt;Tutorial on Diffusion Models for Imaging and Vision&lt;/a&gt; by Stanley Chan&lt;/p&gt;
+&lt;p&gt;Dr. Yang Song&amp;rsquo;s blog on &lt;a href=&#34;https://yang-song.net/blog/2021/score/#the-score-function-score-based-models-and-score-matching&#34;&gt;Score Matching&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id=&#34;basics-of-langevin-dynamics&#34;&gt;Basics of Langevin Dynamics&lt;/h2&gt;
+&lt;p&gt;Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&amp;rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

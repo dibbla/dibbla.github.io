@@ -9,53 +9,45 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Fri, 21 Oct 2022 19:11:08 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/categories/paper-collection/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>A General List of Robotics Paper Resources</title>
-      <link>http://localhost:1313/posts.zh/papers.zh/robotics_source_list/</link>
-      <pubDate>Fri, 21 Oct 2022 19:11:08 +0800</pubDate>
-      <guid>http://localhost:1313/posts.zh/papers.zh/robotics_source_list/</guid>
-      <description>Here I listed several resources for Robotics papers. Maybe the list will focus more on Robot Learning aspect.
-First of all, you may check arXiv.RO everyday with my newly developed project Everyday-arXiv.
-There are several different conferences about robotics (of course we can see many CV/ML works published on these conference today).
-RSS Robotics: Science and Systems (RSS). Accepted papers can be accessed via RSS official website.
-CoRL The Conference on Robot Learning (CoRL) is an annual international conference focusing on the intersection of robotics and machine learning.</description>
-    </item>
-    <item>
-      <title>A General List of Robotics Paper Resources</title>
       <link>http://localhost:1313/posts/papers/robotics_source_list/</link>
       <pubDate>Fri, 21 Oct 2022 19:11:08 +0800</pubDate>
       <guid>http://localhost:1313/posts/papers/robotics_source_list/</guid>
-      <description>Here I listed several resources for Robotics papers. Maybe the list will focus more on Robot Learning aspect.
-First of all, you may check arXiv.RO everyday with my newly developed project Everyday-arXiv.
-There are several different conferences about robotics (of course we can see many CV/ML works published on these conference today).
-RSS Robotics: Science and Systems (RSS). Accepted papers can be accessed via RSS official website.
-CoRL The Conference on Robot Learning (CoRL) is an annual international conference focusing on the intersection of robotics and machine learning.</description>
-    </item>
-    <item>
-      <title>Hanabi Paper List</title>
-      <link>http://localhost:1313/posts.zh/papers.zh/hanabi_paper_list/</link>
-      <pubDate>Sat, 16 Jul 2022 22:46:22 +0800</pubDate>
-      <guid>http://localhost:1313/posts.zh/papers.zh/hanabi_paper_list/</guid>
-      <description>Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
-Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
-Survey The Hanabi challenge: A new frontier for AI research Check here
-The 2018 Hanabi Competition Check here
-MCTS Re-determinizing MCTS in Hanabi Check here</description>
+      <description>&lt;p&gt;Here I listed several resources for Robotics papers. Maybe the list will focus more on Robot Learning aspect.&lt;/p&gt;
+&lt;p&gt;First of all, you may check &lt;a href=&#34;https://arxiv.org/list/cs.RO/recent&#34;&gt;&lt;strong&gt;arXiv.RO&lt;/strong&gt;&lt;/a&gt; everyday with my newly developed project &lt;a href=&#34;https://github.com/dibbla/Everyday-arXiv&#34;&gt;Everyday-arXiv&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;There are several different conferences about robotics (of course we can see many CV/ML works published on these conference today).&lt;/p&gt;
+&lt;h2 id=&#34;rss&#34;&gt;RSS&lt;/h2&gt;
+&lt;p&gt;Robotics: Science and Systems (RSS). Accepted papers can be accessed via RSS official &lt;a href=&#34;https://roboticsconference.org/&#34;&gt;website&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;corl&#34;&gt;CoRL&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The Conference on Robot Learning (CoRL) is an annual international conference focusing on the intersection of robotics and machine learning.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Hanabi Paper List</title>
       <link>http://localhost:1313/posts/papers/hanabi_paper_list/</link>
       <pubDate>Sat, 16 Jul 2022 22:46:22 +0800</pubDate>
       <guid>http://localhost:1313/posts/papers/hanabi_paper_list/</guid>
-      <description>Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.
-Theoretical Method Playing Hanabi Near-Optimally This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check here.
-Survey The Hanabi challenge: A new frontier for AI research Check here
-The 2018 Hanabi Competition Check here
-MCTS Re-determinizing MCTS in Hanabi Check here</description>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id=&#34;theoretical-method&#34;&gt;Theoretical Method&lt;/h2&gt;
+&lt;h3 id=&#34;playing-hanabi-near-optimally&#34;&gt;Playing Hanabi Near-Optimally&lt;/h3&gt;
+&lt;p&gt;This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check &lt;a href=&#34;https://link.springer.com/content/pdf/10.1007/978-3-319-71649-7.pdf&#34;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;survey&#34;&gt;Survey&lt;/h2&gt;
+&lt;h3 id=&#34;the-hanabi-challenge-a-new-frontier-for-ai-research&#34;&gt;The Hanabi challenge: A new frontier for AI research&lt;/h3&gt;
+&lt;p&gt;Check &lt;a href=&#34;https://www.sciencedirect.com/science/article/pii/S0004370219300116&#34;&gt;here&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;the-2018-hanabi-competition&#34;&gt;The 2018 Hanabi Competition&lt;/h3&gt;
+&lt;p&gt;Check &lt;a href=&#34;https://ieeexplore.ieee.org/abstract/document/8848008?casa_token=xkI6NWOVPGsAAAAA:P0LkoY_81IPvcY_j5aYEI_WFMPLZx_FiCtRWPKkK-9sW2sGGLxxreF8hcp4NnW3i9GzdfvQG7hoc21g&#34;&gt;here&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;mcts&#34;&gt;MCTS&lt;/h2&gt;
+&lt;h3 id=&#34;re-determinizing-mcts-in-hanabi&#34;&gt;Re-determinizing MCTS in Hanabi&lt;/h3&gt;
+&lt;p&gt;Check &lt;a href=&#34;https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;amp;arnumber=8848097&#34;&gt;here&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;information-set-monte-carlo-tree-search&#34;&gt;Information Set Monte Carlo Tree Search&lt;/h3&gt;
+&lt;p&gt;Where the IS-MCTS was proposed.
+Check &lt;a href=&#34;https://ieeexplore.ieee.org/abstract/document/6203567?casa_token=2GnJdFD6gCQAAAAA:LI8tDx0KSKbFapxoUqe3ngvAw2IuRLoceIUatKpGc1c6z36U0IPLyUlfeaKtyt8Fcq3mnUCJvxh0ACk&#34;&gt;here&lt;/a&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

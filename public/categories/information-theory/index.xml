@@ -9,7 +9,7 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Mon, 27 Feb 2023 09:41:52 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/categories/information-theory/index.xml" rel="self" type="application/rss+xml" />
@@ -18,9 +18,14 @@
       <link>http://localhost:1313/posts/learn_notes/note_for_ml/fct_n_mec/</link>
       <pubDate>Mon, 27 Feb 2023 09:41:52 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/note_for_ml/fct_n_mec/</guid>
-      <description>This is a scribe of CS294 082 by Prof. Gerald Friedland from UC Berkeley
-The Idea of Function Counting Theorem First we start with Function Counting Theorem (Cover&amp;rsquo;s Theorem, Thomas M. Cover 1965). For example, we have a 2-dimensional space with 4 points. We have multiple ways to linearly separate these points:
-Look at $l_5$, it separates $x_1$, $x_4$ on the left side and $x_2$, $x_3$ on the right side.</description>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;This is a scribe of CS294 082 by Prof. Gerald Friedland from UC Berkeley&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id=&#34;the-idea-of-function-counting-theorem&#34;&gt;The Idea of Function Counting Theorem&lt;/h2&gt;
+&lt;p&gt;First we start with &lt;strong&gt;Function Counting Theorem&lt;/strong&gt; (Cover&amp;rsquo;s Theorem, Thomas M. Cover 1965). For example, we have a 2-dimensional space with 4 points. We have multiple ways to linearly separate these points:&lt;/p&gt;
+&lt;center&gt;
+&lt;img src=https://neuron.eng.wayne.edu/tarek/MITbook/chap1/img00077.gif width=450&gt;
+&lt;/center&gt;
+&lt;p&gt;Look at $l_5$, it separates $x_1$, $x_4$ on the left side and $x_2$, $x_3$ on the right side. We can construct 2 kinds of labelling:&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

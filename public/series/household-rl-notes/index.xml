@@ -9,25 +9,18 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Sat, 10 Dec 2022 01:20:30 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/series/household-rl-notes/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Household DRL 0: DQN</title>
-      <link>http://localhost:1313/posts.zh/learn_notes.zh/rl_n_drl/household_dqn/</link>
-      <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
-      <guid>http://localhost:1313/posts.zh/learn_notes.zh/rl_n_drl/household_dqn/</guid>
-      <description>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
-Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:</description>
-    </item>
-    <item>
-      <title>Household DRL 0: DQN</title>
       <link>http://localhost:1313/posts/learn_notes/rl_n_drl/household_dqn/</link>
       <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
       <guid>http://localhost:1313/posts/learn_notes/rl_n_drl/household_dqn/</guid>
-      <description>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
-Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:</description>
+      <description>&lt;p&gt;DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.&lt;/p&gt;
+&lt;h2 id=&#34;q-learning&#34;&gt;Q-Learning&lt;/h2&gt;
+&lt;p&gt;Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is &lt;a href=&#34;https://dibbla.space/posts/learn_notes/note_for_rl/basics/#reward-and-value&#34;&gt;&lt;strong&gt;action-value&lt;/strong&gt; function&lt;/a&gt;:&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

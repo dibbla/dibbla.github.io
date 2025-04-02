@@ -23,14 +23,15 @@ In this blog we will try to understand the member of diffusion family, DDPM. Giv
 
 ## VAE and ELBO
 In generative models, our major goal is to look at the dataset, learn the underlying distribution, and then generate new samples from the learned distribution. In the VAE scheme, we employ a structure similar to auto-encoders, which can be seen below:
-{{<mermaid>}}
+```mermaid
+
 graph LR
     A[Input] --> B[Encoder]
     B --> C[Latent Space]
     C --> D[Decoder]
     D --> E[Output]
     N((Noise)) --> C
-{{</mermaid>}}
+```
 
 During inference, the encoder is thrown away, we sample some noise to construct a latent variable, and then use the decoder to generate samples. The latent variable is sampled from a prior distribution, usually a standard Gaussian.
 
@@ -61,11 +62,11 @@ p_\theta(z|x)=\frac{p_\theta(x|z)p_\theta(z)}{p_\theta(x)}
 $$
 Clearly, we don't know about the $p_\theta(x)$. While this is a sad new, we further introduce a function $q_\phi(z|x)\approx p_\theta(z|x)$ to approximate posterior using a different set of parameters $\phi$. **Notice** that this is not a design comes from nowhere, instead it comes from the Evidence Lower Bound (ELBO) inequality for general latent variable models!
 
-{{<mermaid>}}
+```mermaid
 graph LR
     Z((z)) --likelihood-->X((x))
     X((x)) --posterior--> Z
-{{</mermaid>}}
+```
 
 So what is ELBO? ELBO gives a way to do maximize likelihood estimation (MLE) even when the $p_\theta(z|x)$ is intractable. We can derive ELBO from MLE on $p_\theta(x)=log p(x|\theta)$.
 
@@ -114,7 +115,7 @@ The 2 terms we optimize corresponds to the 2 target we want to optimize. As we m
 ## DDPM: the Overview
 What is the common style of generative models? Build a network that takes in some randomness and generate new data similar to those in training set. Diffusion models are also employing this style. During inference, it takes a noise (like a purely noisy image), and step-by-step denoise the image, and reveal the data.
 
-{{<mermaid>}}
+```mermaid
 flowchart LR
     A[x0] -->|Noise| B[x1]
     B -->|Noise| C[x2]
@@ -130,7 +131,7 @@ flowchart LR
     classDef noising fill:#f9f,stroke:#333,stroke-width:2px;
     classDef denoising fill:#9ff,stroke:#333,stroke-width:2px;
     class A,B,C,D,E,F noising,denoising;
-{{</mermaid>}}
+```
 
 We will discuss the DDPM in the following sections with image as the type of our data.
 

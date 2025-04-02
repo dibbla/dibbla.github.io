@@ -1,7 +1,7 @@
 ---
 title: "Lecture 1&2: Basics of ML and Why Fail"
 date: 2022-06-27T21:17:47+08:00
-draft: false
+draft: true
 categories:
 - Machine Learning Note
 series:

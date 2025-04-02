@@ -11,7 +11,7 @@
 SimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="http://localhost:1313/posts/papers/represntation_learning_to_psm/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc220c15db4aef0318bbf30adc45d33d4d7c88deff3238b23eb255afdc472ca6.css" integrity="sha256-/CIMFdtK7wMYu/MK3EXTPU18iN7/MjiyPrJVr9xHLKY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -60,19 +60,19 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js" integrity="sha384-g7c+Jr9ZivxKLnZTDUhnkOnsh30B4H0rpLUpJ4jAIKs4fnJI+sEnkvrMWph2EDg4" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQFJfxn0IYznZYonOWZ644AWYC+Pt2cHqMaRhXVrursRwvLnLaebdGIlYNa" crossorigin="anonymous"
-onload="renderMathInElement(document.body, 
-{
-          delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '\\[', right: '\\]', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false}
-          ]
-      }
-);"></script>
+    onload="renderMathInElement(document.body);"></script>
 
 
-  
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script>
 
 <meta property="og:title" content="Representation Learning with RL: SimCLR to PSM" />
 <meta property="og:description" content="Representation learning has been widely used and studied in CV&amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.
@@ -125,11 +125,11 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
   "@type": "BlogPosting",
   "headline": "Representation Learning with RL: SimCLR to PSM",
   "name": "Representation Learning with RL: SimCLR to PSM",
-  "description": "Representation learning has been widely used and studied in CV\u0026amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.\nSimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.",
+  "description": "Representation learning has been widely used and studied in CV\u0026amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.\nSimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.\n",
   "keywords": [
     "Reinforcement Learning", "RL", "Representation Learning", "Generalization"
   ],
-  "articleBody": "Representation learning has been widely used and studied in CV\u0026NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.\nSimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.\ngraph LR id1[pic] id2[aug1] id3[aug2] id1---\u003eid2 id1---\u003eid3 id4[repre] id5[repre] id2--\u003eid4 id3--\u003eid5 id6[proj1] id7[proj2] id4--\u003eid6 id5--\u003eid7 In this graph, aug indicates augmentation, repre indicates representation and proj indicates projection.\nThe high-level idea is that for 2 augmentations generated by a single picture, the objective of the representation network is to maximize their similarity. This idea is called contrastive learning. So one picture is augmented by the same method, random crop for example, to generate 2 augmented pictures. Then the augmented pictures are processed by the representation network. Finally, we project the representations into a lower-dimension space (projection space) and update the network to maximize target similarity.\nLet’s have a closer look. We can easily define how similar two pictures are. A common way is cosine similarity. $$sim(pic_1,pic_2) = \\frac{pic_1\\cdot pic_2}{||pic_1||\\cdot ||pic_2||}$$\nSo how do we utilize this similarity definition and turn it into a loss? SimCLR uses a contrastive learning loss called NT-Xent loss (Normalized Temperature-Scaled Cross-Entropy Loss). Yes, a pretty long name😅. One thing to notice is that augmentations from the same source are naturally matched and to be ‘pulled together’. Therefore, the first thing we do is to calculate the probability that ’two augmented pictures are from the same source’. We do this with the softmax function. $$softmax=\\frac{e^{sim(pic_1,pic_2)}}{\\sum e^{sim(\\text{other augmented pic pairs, regardless of source picture})}}$$ The objective aims to make the value of softmax above as large as possible, so we take a negative log. $$l(pic_1,pic_2) = -log(softmax)$$ Then we calculate the same value for interchanged pair $l(pic_2,pic_1)$.\nThe final loss is the average of all pairs \u0026 interchanged pairs’ $l$ loss over the batch. $$L = \\frac{l(pic_1,pic_2) + l(pic_2,pic_1) + l(pic_3,pic_4) + l(pic_4,pic_3) \\dots}{1+1+\\dots}$$ where $pic_3\\ pic_4$ are from another source picture.\nNoted that there’s only one representation network and only one projection network. After well-training the representation, we can use them for down-stream tasks, for example classification.\nIt seems like the method is still promising if we transfer it to RL scenario, replacing all pictures by states/observations. Is it true? Obviously, no, otherwise PSM does not need to exist😁. The problem is that states in RL settings cannot be naturally matched. We can hardly tell that state-1 from trajectory-1 should be matched with state-2 in trajectory-2 since states’ relation is not as obvious as ’they are from the same source picture’. We need a metric to describe how close 2 states are.\nPSM is designed to solve the problem, and the high-level idea is that ‘optimal policy chooses similar actions in similar states’. In other words, the similarity between states is the behavioral similarity between optimal trajectories. The distance between states is measured by the bisimulation metric in PSM paper.\nBisimulation metrics, at the very beginning, are proposed to compress super large or continuous MDPs. It’s a definition to measure how bisimilar 2 states are. Basically, it consists of 2 parts: the difference in immediate reward for the same action and the difference in probability of transferring into the same class of states. What does PSM do? PSM first abandoned the reward term since the reward does not provide any helpful information about behavior. PSM measures the difference in immediate action with a certain distance and the difference in transition probability with Wasserstein-1 distance. $$d^*(x,y)=\\text{DIST}(\\pi^*(x),\\pi^*(y))+\\gamma W_1(d^*)(P^{\\pi^*}(\\cdot|x),P^{\\pi^*}(\\cdot|y))$$ We can see this is a recursive definition and can be computed via dynamic programming. Then we can learn a representation with the following process:\ngraph LR id3[state1,...] id4[state1',...] traj1--\u003eid3 traj2--\u003eid4 id5[Compute state similarity] id3--\u003eid5 id4--\u003eid5 id6[Match with SimCLR for most similar pair] id5--\u003eid6 This is my very first time writing a relatively long blog in English, and if there is any problem, pls let me know. Thanks for reading😁\n",
+  "articleBody": "Representation learning has been widely used and studied in CV\u0026NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.\nSimCLR, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a representation. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.\ngraph LR\rid1[pic]\rid2[aug1]\rid3[aug2]\rid1---\u003eid2\rid1---\u003eid3\rid4[repre]\rid5[repre]\rid2--\u003eid4\rid3--\u003eid5\rid6[proj1]\rid7[proj2]\rid4--\u003eid6\rid5--\u003eid7\rIn this graph, aug indicates augmentation, repre indicates representation and proj indicates projection.\nThe high-level idea is that for 2 augmentations generated by a single picture, the objective of the representation network is to maximize their similarity. This idea is called contrastive learning. So one picture is augmented by the same method, random crop for example, to generate 2 augmented pictures. Then the augmented pictures are processed by the representation network. Finally, we project the representations into a lower-dimension space (projection space) and update the network to maximize target similarity.\nLet’s have a closer look. We can easily define how similar two pictures are. A common way is cosine similarity. $$sim(pic_1,pic_2) = \\frac{pic_1\\cdot pic_2}{||pic_1||\\cdot ||pic_2||}$$\nSo how do we utilize this similarity definition and turn it into a loss? SimCLR uses a contrastive learning loss called NT-Xent loss (Normalized Temperature-Scaled Cross-Entropy Loss). Yes, a pretty long name😅. One thing to notice is that augmentations from the same source are naturally matched and to be ‘pulled together’. Therefore, the first thing we do is to calculate the probability that ’two augmented pictures are from the same source’. We do this with the softmax function. $$softmax=\\frac{e^{sim(pic_1,pic_2)}}{\\sum e^{sim(\\text{other augmented pic pairs, regardless of source picture})}}$$ The objective aims to make the value of softmax above as large as possible, so we take a negative log. $$l(pic_1,pic_2) = -log(softmax)$$ Then we calculate the same value for interchanged pair $l(pic_2,pic_1)$.\nThe final loss is the average of all pairs \u0026 interchanged pairs’ $l$ loss over the batch. $$L = \\frac{l(pic_1,pic_2) + l(pic_2,pic_1) + l(pic_3,pic_4) + l(pic_4,pic_3) \\dots}{1+1+\\dots}$$ where $pic_3\\ pic_4$ are from another source picture.\nNoted that there’s only one representation network and only one projection network. After well-training the representation, we can use them for down-stream tasks, for example classification.\nIt seems like the method is still promising if we transfer it to RL scenario, replacing all pictures by states/observations. Is it true? Obviously, no, otherwise PSM does not need to exist😁. The problem is that states in RL settings cannot be naturally matched. We can hardly tell that state-1 from trajectory-1 should be matched with state-2 in trajectory-2 since states’ relation is not as obvious as ’they are from the same source picture’. We need a metric to describe how close 2 states are.\nPSM is designed to solve the problem, and the high-level idea is that ‘optimal policy chooses similar actions in similar states’. In other words, the similarity between states is the behavioral similarity between optimal trajectories. The distance between states is measured by the bisimulation metric in PSM paper.\nBisimulation metrics, at the very beginning, are proposed to compress super large or continuous MDPs. It’s a definition to measure how bisimilar 2 states are. Basically, it consists of 2 parts: the difference in immediate reward for the same action and the difference in probability of transferring into the same class of states. What does PSM do? PSM first abandoned the reward term since the reward does not provide any helpful information about behavior. PSM measures the difference in immediate action with a certain distance and the difference in transition probability with Wasserstein-1 distance. $$d^*(x,y)=\\text{DIST}(\\pi^*(x),\\pi^*(y))+\\gamma W_1(d^*)(P^{\\pi^*}(\\cdot|x),P^{\\pi^*}(\\cdot|y))$$ We can see this is a recursive definition and can be computed via dynamic programming. Then we can learn a representation with the following process:\ngraph LR\rid3[state1,...]\rid4[state1',...]\rtraj1--\u003eid3\rtraj2--\u003eid4\rid5[Compute state similarity]\rid3--\u003eid5\rid4--\u003eid5\rid6[Match with SimCLR for most similar pair]\rid5--\u003eid6\rThis is my very first time writing a relatively long blog in English, and if there is any problem, pls let me know. Thanks for reading😁\n",
   "wordCount" : "689",
   "inLanguage": "en",
   "image": "http://localhost:1313/papermod-cover.png","datePublished": "2022-08-30T12:06:02+08:00",
@@ -151,7 +151,7 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
     }
   }
 }
-</script><script defer src="https://cloud.umami.is/script.js" data-website-id="db1f6285-31ba-49b7-bbb3-7bc32f00b66a"></script>
+</script>
 </head>
 
 <body class="" id="top">
@@ -206,18 +206,8 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
-                    <span>CheatSheet</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/series" title="Series">
-                    <span>Series</span>
                 </a>
             </li>
             <li>
@@ -246,13 +236,14 @@ SimCLR, as a widely used self-supervised learning (SSL) method, has achieved exc
     <h1 class="post-title entry-hint-parent">
       Representation Learning with RL: SimCLR to PSM
     </h1>
-    <div class="post-meta"><span title='2022-08-30 12:06:02 +0800 HKT'>August 30, 2022</span>&nbsp;·&nbsp;Dibbla
+    <div class="post-meta"><span title='2022-08-30 12:06:02 +0800 +0800'>August 30, 2022</span>&nbsp;·&nbsp;Dibbla
 
 </div>
   </header> 
   <div class="post-content"><p>Representation learning has been widely used and studied in CV&amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.</p>
 <p><a href="http://proceedings.mlr.press/v119/chen20j.html">SimCLR</a>, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a <em>representation</em>. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">graph LR
+<pre class="mermaid">
+    graph LR
 id1[pic]
 id2[aug1]
 id3[aug2]
@@ -271,7 +262,8 @@ id7[proj2]
 
 id4--&gt;id6
 id5--&gt;id7
-</code></pre><p>In this graph, <em>aug</em> indicates augmentation, <em>repre</em> indicates representation and <em>proj</em> indicates projection.</p>
+  </pre>
+  <p>In this graph, <em>aug</em> indicates augmentation, <em>repre</em> indicates representation and <em>proj</em> indicates projection.</p>
 <p>The high-level idea is that for 2 augmentations generated by a single picture, the objective of the representation network is to maximize their similarity. This idea is called contrastive learning. So one picture is augmented by the same method, random crop for example, to generate 2 augmented pictures. Then the augmented pictures are processed by the representation network. Finally, we project the representations into a lower-dimension space (projection space) and update the network to maximize target similarity.</p>
 <p><img loading="lazy" src="https://dibbla.space/bed/joplin/contrastive_learning.png" alt="contrastive learning"  />
 </p>
@@ -292,7 +284,8 @@ where $pic_3\ pic_4$ are from another source picture.</p>
 <p><a href="https://www.aaai.org/Papers/AAAI/2004/AAAI04-124.pdf">Bisimulation metrics</a>, at the very beginning, are proposed to compress super large or continuous MDPs. It&rsquo;s a definition to measure how bisimilar 2 states are. Basically, it consists of 2 parts: the difference in immediate reward for the same action and the difference in probability of transferring into the same class of states. What does PSM do? PSM first abandoned the reward term since the reward does not provide any helpful information about behavior. PSM measures the difference in immediate action with a certain distance and the difference in transition probability with Wasserstein-1 distance.
 $$d^*(x,y)=\text{DIST}(\pi^*(x),\pi^*(y))+\gamma W_1(d^*)(P^{\pi^*}(\cdot|x),P^{\pi^*}(\cdot|y))$$
 We can see this is a recursive definition and can be computed via dynamic programming. Then we can learn a representation with the following process:</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">graph LR
+<pre class="mermaid">
+    graph LR
 id3[state1,...]
 id4[state1&#39;,...]
 traj1--&gt;id3
@@ -302,9 +295,9 @@ id3--&gt;id5
 id4--&gt;id5
 id6[Match with SimCLR for most similar pair]
 id5--&gt;id6
-</code></pre><blockquote>
-<p>This is my very first time writing a relatively long blog in English, and if there is any problem, pls let me know. Thanks for reading&#x1f601;</p>
-</blockquote>
+  </pre>
+  <blockquote>
+<p>This is my very first time writing a relatively long blog in English, and if there is any problem, pls let me know. Thanks for reading&#x1f601;</p></blockquote>
 
 
   </div>
@@ -334,7 +327,7 @@ id5--&gt;id6
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2025 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by
@@ -449,6 +442,12 @@ id5--&gt;id6
         }
     });
 </script>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+  </script>
+
 </body>
 
 </html>

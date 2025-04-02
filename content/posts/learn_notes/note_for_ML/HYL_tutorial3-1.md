@@ -1,7 +1,7 @@
 ---
 title: "Tutorial 3-1: RNN"
 date: 2022-07-15T15:46:11+08:00
-draft: false
+draft: true
 categories:
 - Machine Learning Note
 series:

@@ -9,27 +9,21 @@
       <url>http://localhost:1313/papermod-cover.png</url>
       <link>http://localhost:1313/papermod-cover.png</link>
     </image>
-    <generator>Hugo -- 0.127.0</generator>
+    <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
     <lastBuildDate>Sat, 22 Oct 2022 16:23:09 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/goal-conditioned-rl/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>RL generalization: Generalizable LfO via Inferring Goal Proximity</title>
-      <link>http://localhost:1313/posts.zh/papers.zh/generalizable_lfo_via_inferring_goal_proximity/</link>
-      <pubDate>Sat, 22 Oct 2022 16:23:09 +0800</pubDate>
-      <guid>http://localhost:1313/posts.zh/papers.zh/generalizable_lfo_via_inferring_goal_proximity/</guid>
-      <description>Paper Here; Official Blog Here
-Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
-Preliminaries: LfO and &amp;ldquo;Goal&amp;rdquo; idea LfO is an imitation learning setting, where we cannot access the action information of experts&amp;rsquo; demonstrations.</description>
-    </item>
-    <item>
-      <title>RL generalization: Generalizable LfO via Inferring Goal Proximity</title>
       <link>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</link>
       <pubDate>Sat, 22 Oct 2022 16:23:09 +0800</pubDate>
       <guid>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</guid>
-      <description>Paper Here; Official Blog Here
-Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.
-Preliminaries: LfO and &amp;ldquo;Goal&amp;rdquo; idea LfO is an imitation learning setting, where we cannot access the action information of experts&amp;rsquo; demonstrations.</description>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;Paper &lt;a href=&#34;https://papers.nips.cc/paper/2021/hash/868b7df964b1af24c8c0a9e43a330c6a-Abstract.html&#34;&gt;Here&lt;/a&gt;;
+Official Blog &lt;a href=&#34;https://clvrai.github.io/goal_prox_il/&#34;&gt;Here&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.&lt;/p&gt;
+&lt;h2 id=&#34;preliminaries-lfo-and-goal-idea&#34;&gt;Preliminaries: LfO and &amp;ldquo;Goal&amp;rdquo; idea&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;LfO&lt;/strong&gt; is an imitation learning setting, where we cannot access the action information of experts&amp;rsquo; demonstrations. In traditional imitation learning, like BC or GAIL, we have sequences of expert&amp;rsquo;s observations and actions $(s_0,a_0,s_1,a_1,\dots,s_T)$. In LfO setting, we only have $(s_0,s_1,s_2,\dots,s_T)$. This makes imitating harder because we have to infer, by ourselves, what the action is. Of course LfO setting may be applied to a broader real-life scenario. &lt;strong&gt;Goal-conditioned RL&lt;/strong&gt; is anaother heated field today where RL agents aims to reach certain goal by reducing the distance from current state to &amp;ldquo;goal&amp;rdquo;.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

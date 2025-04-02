@@ -17,11 +17,11 @@ In the last note, we have covered first 2 chapters of the book, and discussed ab
 ## Agent-Environment Interface, Goals and Rewards
 As in this series we assume readers have some ideas about "RL learns from interactions with the environment", we will only briefly introduce the agent-environment interface here. It can be illustrated in a diagram as below:
 
-{{<mermaid>}}
+```mermaid
 graph LR;
     A[Agent] ==action==> E[Environment];
     E ==state, reward==> A;
-{{</mermaid>}}
+```
 
 The notation used here should be carefully specified. Agent interact with the environment at each step of a **discrete time step** sequence, $t=0,1,2,3,...$. At each time step $t$, the agent receives a representation of the environment's state, $S_t \in \mathcal{S}$, and on that basis selects an action, $A_t \in \mathcal{A}(S_t)$. One time step later, in part as a consequence of its action, the agent receives a numerical reward, $R_{t+1} \in \mathcal{R} \subset \mathbb{R}$. The environment then goes into a new state, $S_{t+1}$, and the agent receives a new state and selects a new action, and so on.
 
@@ -55,11 +55,11 @@ where $\gamma$ is the discount factor, which determines the present value of fut
 Since episodic tasks often need extra specification of the episode, we need some notation like $S_{t,i}$ to indicate episode $i$ at time step $t$. But it is often non-neccessary to distinguish between episodes, so we just use $S_t$ to represent the state at time step $t$ for any $i$.
 
 We have above defined the return for finite and infinite horizon (length) tasks. They can be unified as entering absorbing states in the episodic tasks. 
-{{<mermaid>}}
+```mermaid
 graph LR;
     S0(S0) --R1--> S1(S1) --R2--> S2(S2) --R3--> S3(S3) --R4--> absorb[absorbing state];
     absorb --R5, R6 ...--> absorb;
-{{</mermaid>}}
+```
 
 So the return can be defined as:
 $$

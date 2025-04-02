@@ -10,7 +10,7 @@
 <meta name="description" content="Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="http://localhost:1313/tags/note/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.4599eadb9eb2ad3d0a8d6827b41a8fda8f2f4af226b63466c09c5fddbc8706b7.css" integrity="sha256-RZnq256yrT0KjWgntBqP2o8vSvImtjRmwJxf3byHBrc=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -70,9 +70,6 @@ onload="renderMathInElement(document.body,
           ]
       }
 );"></script>
-
-
-  
 
 <meta property="og:title" content="Note" />
 <meta property="og:description" content="Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod" />
@@ -190,9 +187,10 @@ onload="renderMathInElement(document.body,
 The tutorial video can be found here This notebook will only cover the basic optimizers and their ideas. However, the optimizers for DL remains a very interesting question.
 Background Knowledge $\mu$-strong Convexity We can refer to this note. A function $f$ is $\mu$-strong convex if:
 $$f(y)\ge f(x)&#43;\nabla f(x)^T(y-x) &#43; \frac{\mu}{2}||y-x||^2\newline \text{for some $\mu\ge0$ and for all $x,y$}$$
-Note that Strong convexity doesn’t necessarily require the function to be differentiable, and the gradient is replaced by the sub-gradient when the function is non-smooth....</p>
+Note that Strong convexity doesn’t necessarily require the function to be differentiable, and the gradient is replaced by the sub-gradient when the function is non-smooth.
+...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-07-02 15:00:02 +0800 HKT'>July 2, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <footer class="entry-footer"><span title='2022-07-02 15:00:02 +0800 +0800'>July 2, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
   <a class="entry-link" aria-label="post link to Tutorial 1: Optimizers" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial1/"></a>
 </article>
 
@@ -205,10 +203,11 @@ Note that Strong convexity doesn’t necessarily require the function to be diff
     <p>By Yinggan XU Dibbla
 In this Lecture, Lee introduces the idea of select best model through validation set performance. Lee also explains how deep NN outperforms fat (wide) NN.
 Validation set The CORE question we want to figure out is Why I used validation set but still overfit?
-graph LR id1[model 1 with para space H1] id2[model 2 with para space H2] id3[model 3 with para space H3] id4[Validation Set] id1--&gt;id4 id2--&gt;id4 id3--&gt;id4 id5[Validation-Loss-1=0....</p>
+graph LRid1[model 1 with para space H1]id2[model 2 with para space H2]id3[model 3 with para space H3]id4[Validation Set]id1--&gt;id4id2--&gt;id4id3--&gt;id4id5[Validation-Loss-1=0.4]id6[Validation-Loss-2=0.3]id7[Validation-Loss-3=0.2]id4--&gt;id5id4--&gt;id6id4--&gt;id7 Then we are going to choose model 3 with $h_3\in\mathcal{H_3}$.
+...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-06-28 00:04:42 +0800 HKT'>June 28, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Lecture 3: Validation &amp; Why Deep?" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture3/"></a>
+  <footer class="entry-footer"><span title='2022-06-28 00:04:42 +0800 +0800'>June 28, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Lecture 3: Validation & Why Deep?" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture3/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
@@ -219,10 +218,11 @@ graph LR id1[model 1 with para space H1] id2[model 2 with para space H2] id3[mod
   <div class="entry-content">
     <p>By Yinggan XU Dibbla
 The notebook basically is a summary for what is mentioned in Hung-Yi Lee’s ML course 2022. Sometimes people have contradictive ideas like whether PPO is an off-policy algorithm (or my grammar mistakes in the notebook) , but in this notebook, I’m going to make things aligned with Hung-Yi Lee’s idea.
-Lecture 1 - Intro &amp; Basic Idea of ML The basic idea of ML, according to Lee, is to find a function....</p>
+Lecture 1 - Intro &amp; Basic Idea of ML The basic idea of ML, according to Lee, is to find a function. The function can take various types of inputs and output different results as well.
+...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-06-27 21:17:47 +0800 HKT'>June 27, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Lecture 1&amp;2: Basics of ML and Why Fail" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture12/"></a>
+  <footer class="entry-footer"><span title='2022-06-27 21:17:47 +0800 +0800'>June 27, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Lecture 1&2: Basics of ML and Why Fail" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture12/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
@@ -234,7 +234,7 @@ Lecture 1 - Intro &amp; Basic Idea of ML The basic idea of ML, according to Lee,
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2025 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by

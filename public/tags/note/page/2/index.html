@@ -10,7 +10,7 @@
 <meta name="description" content="Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="http://localhost:1313/tags/note/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc220c15db4aef0318bbf30adc45d33d4d7c88deff3238b23eb255afdc472ca6.css" integrity="sha256-/CIMFdtK7wMYu/MK3EXTPU18iN7/MjiyPrJVr9xHLKY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -60,19 +60,19 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js" integrity="sha384-g7c+Jr9ZivxKLnZTDUhnkOnsh30B4H0rpLUpJ4jAIKs4fnJI+sEnkvrMWph2EDg4" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQFJfxn0IYznZYonOWZ644AWYC+Pt2cHqMaRhXVrursRwvLnLaebdGIlYNa" crossorigin="anonymous"
-onload="renderMathInElement(document.body, 
-{
-          delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '\\[', right: '\\]', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false}
-          ]
-      }
-);"></script>
+    onload="renderMathInElement(document.body);"></script>
 
 
-  
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script>
 
 <meta property="og:title" content="Note" />
 <meta property="og:description" content="Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod" />
@@ -86,7 +86,7 @@ onload="renderMathInElement(document.body,
 <meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
 <meta name="twitter:title" content="Note"/>
 <meta name="twitter:description" content="Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod"/>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="db1f6285-31ba-49b7-bbb3-7bc32f00b66a"></script>
+
 </head>
 
 <body class="list" id="top">
@@ -141,11 +141,6 @@ onload="renderMathInElement(document.body,
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
-                    <span>CheatSheet</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
                 </a>
@@ -182,89 +177,62 @@ onload="renderMathInElement(document.body,
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Household DRL 0: DQN
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.
-Q-Learning Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is action-value function:...</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-12-10 01:20:30 +0800 HKT'>December 10, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Household DRL 0: DQN" href="http://localhost:1313/posts/learn_notes/rl_n_drl/household_dqn/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Entropy and Mutual Info
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Reference: Here, which is a well-written introduction to both concepts.
-Entropy “The entropy of a random variable is a function which attempts to characterize the “unpredictability” of a random variable.” The unpredictability is both related to the frequency and the number of outcomes. A fair 666-sided die is more unpredictable than 6-sided die. But if we cheat on 666-sided one by making the side with number 1 super heavy, we may then find the 666-sided die more predictable....</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-09-19 19:21:17 +0800 HKT'>September 19, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Entropy and Mutual Info" href="http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Compute Gradient for Matrix
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>This is an additional but useful note.
-First recap the derivatives for scalars, for example: $\frac{dy}{dx} = nx^{n-1}$ for $y = x^n$. And we all know the rules for different kinds of functions/composed functions.
-Note that the derivative does not always exist.
-When we generalize derivatives to gradients, we are generalizing scalars vectors. In this case, the shape matters.
-scalar vector scalar $\frac{\partial y}{\partial x}$ $\frac{\partial y}{\partial \textbf{x}}$ scalar $\frac{\partial \textbf{y}}{\partial x}$ $\frac{\partial \textbf{y}}{\partial \textbf{x}}$ Case 1: y is scalar, x is vector $$x = [x_1,x_2,x_3,\cdots,x_n]^T$$ $$\frac{\partial y}{\partial \textbf{x}}=[\frac{\partial y}{\partial x_1},\frac{\partial y}{\partial x_2},\cdots,\frac{\partial y}{\partial x_n}]$$...</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-08-06 23:06:51 +0800 HKT'>August 6, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Compute Gradient for Matrix" href="http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Tutorial 3-1: RNN
+    <h2 class="entry-hint-parent">Tutorial 1: Optimizers
     </h2>
   </header>
   <div class="entry-content">
     <p>By Yinggan XU Dibbla
-This is generated by a previous courses (not included in Lee’s 2022 series), video can be found: RNN
-The RNN aims to deal with sequential inputs. We can first focus on the problem of slot filling:
-Time:______ Destination:_____
-Here, the Time and Destination are the slots. We could like to automatically fill in the slots with given sentence: I would like to fly to Taipei on Nov 2nd....</p>
+The tutorial video can be found here This notebook will only cover the basic optimizers and their ideas. However, the optimizers for DL remains a very interesting question.
+Background Knowledge $\mu$-strong Convexity We can refer to this note. A function $f$ is $\mu$-strong convex if:
+$$f(y)\ge f(x)&#43;\nabla f(x)^T(y-x) &#43; \frac{\mu}{2}||y-x||^2\newline \text{for some $\mu\ge0$ and for all $x,y$}$$
+Note that Strong convexity doesn’t necessarily require the function to be differentiable, and the gradient is replaced by the sub-gradient when the function is non-smooth.
+...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-07-15 15:46:11 +0800 HKT'>July 15, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Tutorial 3-1: RNN" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial3-1/"></a>
+  <footer class="entry-footer"><span title='2022-07-02 15:00:02 +0800 +0800'>July 2, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Tutorial 1: Optimizers" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial1/"></a>
 </article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Tutorial 2: CNN
+    <h2 class="entry-hint-parent">Lecture 3: Validation &amp; Why Deep?
     </h2>
   </header>
   <div class="entry-content">
     <p>By Yinggan XU Dibbla
-This is generated by a previous courses (not included in Lee’s 2022 series), video can be found: CNN
-The motivation is that we can of course use MLP to find a function such that we do image classification etc. However, it’s not necessary and not efficient due to the tremendous number of parameters. We are going to use the properties of images themselves.
-Before that, we need to know the structure of a picture....</p>
+In this Lecture, Lee introduces the idea of select best model through validation set performance. Lee also explains how deep NN outperforms fat (wide) NN.
+Validation set The CORE question we want to figure out is Why I used validation set but still overfit?
+graph LRid1[model 1 with para space H1]id2[model 2 with para space H2]id3[model 3 with para space H3]id4[Validation Set]id1--&gt;id4id2--&gt;id4id3--&gt;id4id5[Validation-Loss-1=0.4]id6[Validation-Loss-2=0.3]id7[Validation-Loss-3=0.2]id4--&gt;id5id4--&gt;id6id4--&gt;id7Then we are going to choose model 3 with $h_3\in\mathcal{H_3}$.
+...</p>
   </div>
-  <footer class="entry-footer"><span title='2022-07-03 15:35:54 +0800 HKT'>July 3, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Tutorial 2: CNN" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial2/"></a>
+  <footer class="entry-footer"><span title='2022-06-28 00:04:42 +0800 +0800'>June 28, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Lecture 3: Validation & Why Deep?" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture3/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lecture 1&amp;2: Basics of ML and Why Fail
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>By Yinggan XU Dibbla
+The notebook basically is a summary for what is mentioned in Hung-Yi Lee’s ML course 2022. Sometimes people have contradictive ideas like whether PPO is an off-policy algorithm (or my grammar mistakes in the notebook) , but in this notebook, I’m going to make things aligned with Hung-Yi Lee’s idea.
+Lecture 1 - Intro &amp; Basic Idea of ML The basic idea of ML, according to Lee, is to find a function. The function can take various types of inputs and output different results as well.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2022-06-27 21:17:47 +0800 +0800'>June 27, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
+  <a class="entry-link" aria-label="post link to Lecture 1&2: Basics of ML and Why Fail" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture12/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
     <a class="prev" href="http://localhost:1313/tags/note/">
       «&nbsp;Prev&nbsp;
     </a>
-    <a class="next" href="http://localhost:1313/tags/note/page/3/">Next&nbsp;&nbsp;»
-    </a>
   </nav>
 </footer>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2025 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by
@@ -332,6 +300,7 @@ Before that, we need to know the structure of a picture....</p>
     })
 
 </script>
+
 </body>
 
 </html>
