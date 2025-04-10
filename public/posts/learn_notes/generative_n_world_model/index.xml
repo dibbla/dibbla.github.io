@@ -67,6 +67,7 @@
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#a-summary-on-both-models-from-differential-equations-view&#34;&gt;A Summary on Both Models from Differential Equations View&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#references&#34;&gt;References&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;a-glimpse-of-differential-equations&#34;&gt;A Glimpse of Differential Equations&lt;/h2&gt;
 &lt;p&gt;We can view the target objects as vectors $z\in \mathbb{R}^d$, which is reasonable this notation is enought for many cases like images, videos or robots&amp;rsquo; actions.&lt;/p&gt;</description>

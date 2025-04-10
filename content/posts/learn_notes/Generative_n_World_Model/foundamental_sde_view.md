@@ -29,6 +29,7 @@ tags:
   - [Score Matching!](#score-matching)
     - [More on Score Matching: What to learn and what not to learn](#more-on-score-matching-what-to-learn-and-what-not-to-learn)
 - [A Summary on Both Models from Differential Equations View](#a-summary-on-both-models-from-differential-equations-view)
+- [References](#references)
 
 
 ## A Glimpse of Differential Equations
@@ -282,3 +283,10 @@ Here is my understanding: Flow matching essentially assumes that we know the con
 
 ## A Summary on Both Models from Differential Equations View
 In generative modeling from a differential equations perspective, flow matching and diffusion models approach the transformation from a simple initial distribution to the complex data distribution differently. Flow matching learns an unknown vector field in a deterministic ODE that pushes $p_{\text{init}}$ to $p_{\text{data}}$, while diffusion models use a predefined SDE with a known drift and diffusion to corrupt data and then learn the score function to reverse that process. Notably, even though an SDE reduces to an ODE when the diffusion coefficient is set to zero, the stochasticity in SDEs typically enhances stability and robustness, and the exact transformation remains unknown in practical scenarios, necessitating learned approximations through conditional flow or score matching.
+
+## References
+[1] On the Mathematics of Diffusion Models by David McAllester [arXiv](https://arxiv.org/pdf/2301.11108)
+
+[2] MIT Computer Science Class 6.S184: Generative AI with Stochastic Differential Equations [Lecture 1-3](https://diffusion.csail.mit.edu/)
+
+[3] What are diffusion models? [Lil'Log](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/)
