@@ -11,19 +11,26 @@
     </image>
     <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 15 Jul 2024 22:00:37 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 09 Apr 2025 16:10:07 -0700</lastBuildDate>
     <atom:link href="http://localhost:1313/categories/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Diffusion Models</title>
       <link>http://localhost:1313/categories/diffusion-models/</link>
-      <pubDate>Mon, 15 Jul 2024 22:00:37 +0800</pubDate>
+      <pubDate>Wed, 09 Apr 2025 16:10:07 -0700</pubDate>
       <guid>http://localhost:1313/categories/diffusion-models/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Flow-Based Models</title>
+      <link>http://localhost:1313/categories/flow-based-models/</link>
+      <pubDate>Wed, 09 Apr 2025 16:10:07 -0700</pubDate>
+      <guid>http://localhost:1313/categories/flow-based-models/</guid>
       <description></description>
     </item>
     <item>
       <title>Notes</title>
       <link>http://localhost:1313/categories/notes/</link>
-      <pubDate>Mon, 15 Jul 2024 22:00:37 +0800</pubDate>
+      <pubDate>Wed, 09 Apr 2025 16:10:07 -0700</pubDate>
       <guid>http://localhost:1313/categories/notes/</guid>
       <description></description>
     </item>
@@ -56,6 +63,13 @@
       <description></description>
     </item>
     <item>
+      <title>Machine Learning Note</title>
+      <link>http://localhost:1313/categories/machine-learning-note/</link>
+      <pubDate>Thu, 19 Jan 2023 09:43:54 +0800</pubDate>
+      <guid>http://localhost:1313/categories/machine-learning-note/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Reinforcement Learning Note</title>
       <link>http://localhost:1313/categories/reinforcement-learning-note/</link>
       <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
@@ -67,13 +81,6 @@
       <link>http://localhost:1313/categories/paper-collection/</link>
       <pubDate>Fri, 21 Oct 2022 19:11:08 +0800</pubDate>
       <guid>http://localhost:1313/categories/paper-collection/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Machine Learning Note</title>
-      <link>http://localhost:1313/categories/machine-learning-note/</link>
-      <pubDate>Mon, 19 Sep 2022 19:21:17 +0800</pubDate>
-      <guid>http://localhost:1313/categories/machine-learning-note/</guid>
       <description></description>
     </item>
   </channel>

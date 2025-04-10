@@ -11,8 +11,75 @@
     </image>
     <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 15 Jul 2024 22:00:37 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 09 Apr 2025 16:10:07 -0700</lastBuildDate>
     <atom:link href="http://localhost:1313/posts/learn_notes/generative_n_world_model/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Diffusion Family: Steering Flow Models and Diffusion Models</title>
+      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/steering_fm_dm/</link>
+      <pubDate>Wed, 09 Apr 2025 16:10:07 -0700</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/steering_fm_dm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Diffusion Family: A Unified View from Flow Models and SDEs</title>
+      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/</link>
+      <pubDate>Sat, 05 Apr 2025 19:19:25 -0700</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/</guid>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#a-glimpse-of-differential-equations&#34;&gt;A Glimpse of Differential Equations&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#flow-models&#34;&gt;Flow Models&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#example-linear-ode&#34;&gt;Example: Linear ODE&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#if-adding-stochasticity-to-the-differential-equations&#34;&gt;If Adding Stochasticity to the Differential Equations&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#a-dx_t-notation&#34;&gt;A $dX_t$ Notation&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#constructing-training-targets-for-flow--diffusion-models-from-de-view&#34;&gt;Constructing Training Targets for Flow &amp;amp; Diffusion Models from DE View&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#conditional-and-marginal-distribution-path&#34;&gt;Conditional and Marginal Distribution Path&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#conditional-and-marginal-vector-field&#34;&gt;Conditional and Marginal Vector Field&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#side-note-continuity-equation&#34;&gt;Side Note: Continuity Equation&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#extending-to-stochastic-differential-equations&#34;&gt;Extending to Stochastic Differential Equations&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#theorem-sde-extension-trick&#34;&gt;Theorem: SDE Extension Trick&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#actually-optimizing-for-the-target-constructed&#34;&gt;Actually Optimizing for the Target Constructed&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#flow-matching&#34;&gt;Flow Matching!&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#example-gaussian-path&#34;&gt;Example: Gaussian Path&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#score-matching&#34;&gt;Score Matching!&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#more-on-score-matching-what-to-learn-and-what-not-to-learn&#34;&gt;More on Score Matching: What to learn and what not to learn&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#a-summary-on-both-models-from-differential-equations-view&#34;&gt;A Summary on Both Models from Differential Equations View&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;a-glimpse-of-differential-equations&#34;&gt;A Glimpse of Differential Equations&lt;/h2&gt;
+&lt;p&gt;We can view the target objects as vectors $z\in \mathbb{R}^d$, which is reasonable this notation is enought for many cases like images, videos or robots&amp;rsquo; actions.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Diffusion Relative: Transfer Learning in Diffusion Models</title>
+      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/</link>
+      <pubDate>Sun, 15 Sep 2024 16:17:37 -0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/</guid>
+      <description>&lt;p&gt;This blog, as you might see, not part of our &lt;em&gt;diffusion family&lt;/em&gt; series, is a note I summurize during preparation for an incoming project. I will just call it diffusion relative😂. I would discuss more from the perspective of image-to-image transfer/style transfer instead of general transfer learning. I guess it&amp;rsquo;s also important to share some of my insights from my Internship as a CV Engineer at &lt;a href=&#34;https://www.meitu.com/en/&#34;&gt;Meitu Inc.&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;common-style-transferimage-to-image-transfer-methods-in-practice&#34;&gt;Common Style Transfer/Image-to-Image Transfer Methods in Practice&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;LoRA&lt;/strong&gt;, low-rank adaptation is one of the most fundamental method for transfer. It makes lots of sense. LoRA trys to mimic the behavior of model fine-tuned on target domain, and it works well as that is what we want. If we have that budget to do whole paramter fine-tuning/training, we would not bother to do transfer learning. However, it&amp;rsquo;s not always the case. We might have limited data, limited budget, or limited time.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Diffusion Family: Score Matching Langevin Dynamics and More</title>
       <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</link>
@@ -24,6 +91,15 @@
 &lt;p&gt;Dr. Yang Song&amp;rsquo;s blog on &lt;a href=&#34;https://yang-song.net/blog/2021/score/#the-score-function-score-based-models-and-score-matching&#34;&gt;Score Matching&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id=&#34;basics-of-langevin-dynamics&#34;&gt;Basics of Langevin Dynamics&lt;/h2&gt;
 &lt;p&gt;Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&amp;rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Diffusion Family: Classifier Guided Diffusion Models</title>
+      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/</link>
+      <pubDate>Thu, 11 Jul 2024 21:54:18 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/</guid>
+      <description>&lt;p&gt;We have talked about DDPM, which generates samples from Gaussian noises. But here is the problem, the samples are not conditioned on any information, thus cannot be controlled. In this post, we will talk about how to condition the diffusion models on some information, which is called classifier guided diffusion models.&lt;/p&gt;
+&lt;p&gt;We will start with the basic one, the classifier guided diffusion model.&lt;/p&gt;
+&lt;h3 id=&#34;classifier-guided-diffusion-model&#34;&gt;Classifier Guided Diffusion Model&lt;/h3&gt;</description>
     </item>
     <item>
       <title>Diffusion Family: DDPM? Implementation Matters!</title>

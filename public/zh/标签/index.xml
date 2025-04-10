@@ -11,6 +11,14 @@
     </image>
     <generator>Hugo -- 0.145.0</generator>
     <language>zh</language>
+    <lastBuildDate>Tue, 28 Jun 2022 14:07:49 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/zh/%E6%A0%87%E7%AD%BE/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>测试</title>
+      <link>http://localhost:1313/zh/%E6%A0%87%E7%AD%BE/%E6%B5%8B%E8%AF%95/</link>
+      <pubDate>Tue, 28 Jun 2022 14:07:49 +0800</pubDate>
+      <guid>http://localhost:1313/zh/%E6%A0%87%E7%AD%BE/%E6%B5%8B%E8%AF%95/</guid>
+      <description></description>
+    </item>
   </channel>
 </rss>

@@ -21,6 +21,13 @@
       <description></description>
     </item>
     <item>
+      <title>ML Baiscs</title>
+      <link>http://localhost:1313/series/ml-baiscs/</link>
+      <pubDate>Thu, 19 Jan 2023 09:43:54 +0800</pubDate>
+      <guid>http://localhost:1313/series/ml-baiscs/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Household RL Notes</title>
       <link>http://localhost:1313/series/household-rl-notes/</link>
       <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
@@ -35,10 +42,10 @@
       <description></description>
     </item>
     <item>
-      <title>ML Baiscs</title>
-      <link>http://localhost:1313/series/ml-baiscs/</link>
-      <pubDate>Mon, 19 Sep 2022 19:21:17 +0800</pubDate>
-      <guid>http://localhost:1313/series/ml-baiscs/</guid>
+      <title>ML Note With HYL</title>
+      <link>http://localhost:1313/series/ml-note-with-hyl/</link>
+      <pubDate>Fri, 15 Jul 2022 15:46:11 +0800</pubDate>
+      <guid>http://localhost:1313/series/ml-note-with-hyl/</guid>
       <description></description>
     </item>
   </channel>

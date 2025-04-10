@@ -2,8 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:1313/categories/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
@@ -15,8 +18,29 @@
                 href="http://localhost:1313/"
                 />
   </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/generative_n_world_model/steering_fm_dm/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/diffusion-models/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/diffusion-models/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/flow-based-models/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/flow-based-models/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/generative-models/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/notes/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/posts/</loc>
-    <lastmod>2024-09-15T16:17:37-08:00</lastmod>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="zh"
@@ -28,29 +52,38 @@
                 href="http://localhost:1313/posts/"
                 />
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
-    <lastmod>2024-07-15T22:00:37+08:00</lastmod>
+    <loc>http://localhost:1313/tags/stochatic-differential-equations/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2025-04-09T16:10:07-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/papers/mordern_robot_foundation_vla/</loc>
+    <lastmod>2025-04-08T19:25:23-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/</loc>
+    <lastmod>2025-04-05T19:19:25-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/</loc>
+    <lastmod>2024-09-15T16:17:37-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/domain-adaptation/</loc>
+    <lastmod>2024-09-15T16:17:37-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/score-matching/</loc>
+    <lastmod>2024-09-15T16:17:37-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/transfer-learning/</loc>
+    <lastmod>2024-09-15T16:17:37-08:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</loc>
     <lastmod>2024-07-15T22:00:37+08:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/diffusion-models/</loc>
-    <lastmod>2024-07-15T22:00:37+08:00</lastmod>
+    <loc>http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/</loc>
+    <lastmod>2024-07-11T21:54:18+08:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/diffusion-models/</loc>
-    <lastmod>2024-07-15T22:00:37+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/generative-models/</loc>
-    <lastmod>2024-07-15T22:00:37+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/categories/notes/</loc>
-    <lastmod>2024-07-15T22:00:37+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/score-matching/</loc>
-    <lastmod>2024-07-15T22:00:37+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
-    <lastmod>2024-07-15T22:00:37+08:00</lastmod>
+    <loc>http://localhost:1313/tags/guided-diffusion/</loc>
+    <lastmod>2024-07-11T21:54:18+08:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/ddpm/</loc>
     <lastmod>2024-06-28T21:24:58+08:00</lastmod>
@@ -124,6 +157,24 @@
     <loc>http://localhost:1313/tags/ml-theory/</loc>
     <lastmod>2023-02-27T09:41:52+08:00</lastmod>
   </url><url>
+    <loc>http://localhost:1313/tags/gradient/</loc>
+    <lastmod>2023-01-19T09:43:54+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/liner-algebra/</loc>
+    <lastmod>2023-01-19T09:43:54+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/machine-learning-note/</loc>
+    <lastmod>2023-01-19T09:43:54+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/matrix/</loc>
+    <lastmod>2023-01-19T09:43:54+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/note_for_ml/mini_stat_review/</loc>
+    <lastmod>2023-01-19T09:43:54+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/series/ml-baiscs/</loc>
+    <lastmod>2023-01-19T09:43:54+08:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/posts/learn_notes/rl_n_drl/household_dqn/</loc>
     <lastmod>2022-12-10T01:20:30+08:00</lastmod>
   </url><url>
@@ -178,12 +229,6 @@
     <loc>http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</loc>
     <lastmod>2022-09-19T19:21:17+08:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/machine-learning-note/</loc>
-    <lastmod>2022-09-19T19:21:17+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/series/ml-baiscs/</loc>
-    <lastmod>2022-09-19T19:21:17+08:00</lastmod>
-  </url><url>
     <loc>http://localhost:1313/tags/statistic/</loc>
     <lastmod>2022-09-19T19:21:17+08:00</lastmod>
   </url><url>
@@ -202,15 +247,6 @@
     <loc>http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/</loc>
     <lastmod>2022-08-06T23:06:51+08:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/gradient/</loc>
-    <lastmod>2022-08-06T23:06:51+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/liner-algebra/</loc>
-    <lastmod>2022-08-06T23:06:51+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/matrix/</loc>
-    <lastmod>2022-08-06T23:06:51+08:00</lastmod>
-  </url><url>
     <loc>http://localhost:1313/tags/hanabi/</loc>
     <lastmod>2022-07-16T22:46:22+08:00</lastmod>
   </url><url>
@@ -219,6 +255,30 @@
   </url><url>
     <loc>http://localhost:1313/posts/papers/</loc>
     <lastmod>2022-07-16T22:43:40+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/hung-yi-lee/</loc>
+    <lastmod>2022-07-15T15:46:11+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/hyl/</loc>
+    <lastmod>2022-07-15T15:46:11+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/series/ml-note-with-hyl/</loc>
+    <lastmod>2022-07-15T15:46:11+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/rnn/</loc>
+    <lastmod>2022-07-15T15:46:11+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial3-1/</loc>
+    <lastmod>2022-07-15T15:46:11+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/optimization/</loc>
+    <lastmod>2022-07-03T15:35:54+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial2/</loc>
+    <lastmod>2022-07-03T15:35:54+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial1/</loc>
+    <lastmod>2022-07-02T15:00:02+08:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/posts/learn_notes/note_for_ml/</loc>
     <lastmod>2022-06-28T00:13:25+08:00</lastmod>
@@ -232,6 +292,12 @@
                 hreflang="en"
                 href="http://localhost:1313/posts/learn_notes/note_for_ml/"
                 />
+  </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture3/</loc>
+    <lastmod>2022-06-28T00:04:42+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture12/</loc>
+    <lastmod>2022-06-27T21:17:47+08:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/about/</loc>
     <lastmod>2025-04-01T00:00:00+00:00</lastmod>

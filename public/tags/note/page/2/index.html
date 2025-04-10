@@ -146,11 +146,6 @@
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/series" title="Series">
-                    <span>Series</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/categories/" title="Categories">
                     <span>Categories</span>
                 </a>
@@ -177,40 +172,13 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Tutorial 1: Optimizers
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>By Yinggan XU Dibbla
-The tutorial video can be found here This notebook will only cover the basic optimizers and their ideas. However, the optimizers for DL remains a very interesting question.
-Background Knowledge $\mu$-strong Convexity We can refer to this note. A function $f$ is $\mu$-strong convex if:
-$$f(y)\ge f(x)&#43;\nabla f(x)^T(y-x) &#43; \frac{\mu}{2}||y-x||^2\newline \text{for some $\mu\ge0$ and for all $x,y$}$$
-Note that Strong convexity doesn’t necessarily require the function to be differentiable, and the gradient is replaced by the sub-gradient when the function is non-smooth.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-07-02 15:00:02 +0800 +0800'>July 2, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Tutorial 1: Optimizers" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial1/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Lecture 3: Validation &amp; Why Deep?
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>By Yinggan XU Dibbla
-In this Lecture, Lee introduces the idea of select best model through validation set performance. Lee also explains how deep NN outperforms fat (wide) NN.
-Validation set The CORE question we want to figure out is Why I used validation set but still overfit?
-graph LRid1[model 1 with para space H1]id2[model 2 with para space H2]id3[model 3 with para space H3]id4[Validation Set]id1--&gt;id4id2--&gt;id4id3--&gt;id4id5[Validation-Loss-1=0.4]id6[Validation-Loss-2=0.3]id7[Validation-Loss-3=0.2]id4--&gt;id5id4--&gt;id6id4--&gt;id7Then we are going to choose model 3 with $h_3\in\mathcal{H_3}$.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2022-06-28 00:04:42 +0800 +0800'>June 28, 2022</span>&nbsp;·&nbsp;Dibbla</footer>
-  <a class="entry-link" aria-label="post link to Lecture 3: Validation & Why Deep?" href="http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture3/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">Lecture 1&amp;2: Basics of ML and Why Fail
+      <span class="entry-hint" title="Draft">
+        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
+          <path
+            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
+        </svg>
+      </span>
     </h2>
   </header>
   <div class="entry-content">

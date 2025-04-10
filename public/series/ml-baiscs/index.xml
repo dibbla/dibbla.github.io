@@ -11,8 +11,18 @@
     </image>
     <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 19 Sep 2022 19:21:17 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 19 Jan 2023 09:43:54 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/series/ml-baiscs/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Mini Review for Super-Basic Statistics</title>
+      <link>http://localhost:1313/posts/learn_notes/note_for_ml/mini_stat_review/</link>
+      <pubDate>Thu, 19 Jan 2023 09:43:54 +0800</pubDate>
+      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/mini_stat_review/</guid>
+      <description>&lt;p&gt;It&amp;rsquo;s been a while since I took my probability &amp;amp; statistic course. So why not review them and be ready for some more difficult courses?&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Most of the definitions are copy-pasted from Wiki or some other reference resources. I only add some properties and comments&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id=&#34;probability-space&#34;&gt;Probability space&lt;/h2&gt;
+&lt;p&gt;In probability theory, a probability space or a probability triple $(\Omega ,{\mathcal {F}},P)$ is a mathematical construct that provides a formal model of a random process or &amp;ldquo;experiment&amp;rdquo;.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Entropy and Mutual Info</title>
       <link>http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</link>

@@ -9,10 +9,10 @@
 <meta name="keywords" content="Generative Models, Diffusion Models, Guided Diffusion">
 <meta name="description" content="We have talked about DDPM, which generates samples from Gaussian noises. But here is the problem, the samples are not conditioned on any information, thus cannot be controlled. In this post, we will talk about how to condition the diffusion models on some information, which is called classifier guided diffusion models.
 We will start with the basic one, the classifier guided diffusion model.
-Classifier Guided Diffusion Model ">
+Classifier Guided Diffusion Model">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc220c15db4aef0318bbf30adc45d33d4d7c88deff3238b23eb255afdc472ca6.css" integrity="sha256-/CIMFdtK7wMYu/MK3EXTPU18iN7/MjiyPrJVr9xHLKY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -61,24 +61,24 @@ Classifier Guided Diffusion Model ">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js" integrity="sha384-g7c+Jr9ZivxKLnZTDUhnkOnsh30B4H0rpLUpJ4jAIKs4fnJI+sEnkvrMWph2EDg4" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQFJfxn0IYznZYonOWZ644AWYC+Pt2cHqMaRhXVrursRwvLnLaebdGIlYNa" crossorigin="anonymous"
-onload="renderMathInElement(document.body, 
-{
-          delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '\\[', right: '\\]', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false}
-          ]
-      }
-);"></script>
+    onload="renderMathInElement(document.body);"></script>
 
 
-  
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script>
 
 <meta property="og:title" content="Diffusion Family: Classifier Guided Diffusion Models" />
 <meta property="og:description" content="We have talked about DDPM, which generates samples from Gaussian noises. But here is the problem, the samples are not conditioned on any information, thus cannot be controlled. In this post, we will talk about how to condition the diffusion models on some information, which is called classifier guided diffusion models.
 We will start with the basic one, the classifier guided diffusion model.
-Classifier Guided Diffusion Model " />
+Classifier Guided Diffusion Model" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/" />
 <meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
@@ -92,7 +92,7 @@ Classifier Guided Diffusion Model " />
 <meta name="twitter:title" content="Diffusion Family: Classifier Guided Diffusion Models"/>
 <meta name="twitter:description" content="We have talked about DDPM, which generates samples from Gaussian noises. But here is the problem, the samples are not conditioned on any information, thus cannot be controlled. In this post, we will talk about how to condition the diffusion models on some information, which is called classifier guided diffusion models.
 We will start with the basic one, the classifier guided diffusion model.
-Classifier Guided Diffusion Model "/>
+Classifier Guided Diffusion Model"/>
 
 
 <script type="application/ld+json">
@@ -133,7 +133,7 @@ Classifier Guided Diffusion Model "/>
   "@type": "BlogPosting",
   "headline": "Diffusion Family: Classifier Guided Diffusion Models",
   "name": "Diffusion Family: Classifier Guided Diffusion Models",
-  "description": "We have talked about DDPM, which generates samples from Gaussian noises. But here is the problem, the samples are not conditioned on any information, thus cannot be controlled. In this post, we will talk about how to condition the diffusion models on some information, which is called classifier guided diffusion models.\nWe will start with the basic one, the classifier guided diffusion model.\nClassifier Guided Diffusion Model ",
+  "description": "We have talked about DDPM, which generates samples from Gaussian noises. But here is the problem, the samples are not conditioned on any information, thus cannot be controlled. In this post, we will talk about how to condition the diffusion models on some information, which is called classifier guided diffusion models.\nWe will start with the basic one, the classifier guided diffusion model.\nClassifier Guided Diffusion Model",
   "keywords": [
     "Generative Models", "Diffusion Models", "Guided Diffusion"
   ],
@@ -214,18 +214,8 @@ Classifier Guided Diffusion Model "/>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
-                    <span>CheatSheet</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/series" title="Series">
-                    <span>Series</span>
                 </a>
             </li>
             <li>
@@ -260,7 +250,7 @@ Classifier Guided Diffusion Model "/>
         </svg>
       </span>
     </h1>
-    <div class="post-meta"><span title='2024-07-11 21:54:18 +0800 HKT'>July 11, 2024</span>&nbsp;·&nbsp;Dibbla
+    <div class="post-meta"><span title='2024-07-11 21:54:18 +0800 +0800'>July 11, 2024</span>&nbsp;·&nbsp;Dibbla
 
 </div>
   </header> 
@@ -278,10 +268,10 @@ Classifier Guided Diffusion Model "/>
       <li><a href="http://localhost:1313/tags/guided-diffusion/">Guided Diffusion</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/">
+  <a class="prev" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/">
     <span class="title">« Prev</span>
     <br>
-    <span>Transfer Learning in Diffusion Models</span>
+    <span>Diffusion Family: Score Matching Langevin Dynamics and More</span>
   </a>
   <a class="next" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/">
     <span class="title">Next »</span>
@@ -295,7 +285,7 @@ Classifier Guided Diffusion Model "/>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2025 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by
@@ -410,6 +400,7 @@ Classifier Guided Diffusion Model "/>
         }
     });
 </script>
+
 </body>
 
 </html>

@@ -11,8 +11,15 @@
     </image>
     <generator>Hugo -- 0.145.0</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 21 Oct 2023 11:37:48 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Apr 2025 19:25:23 -0700</lastBuildDate>
     <atom:link href="http://localhost:1313/posts/papers/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Modern Foundation Models for Robotics through the Visual-Language-Action Model Approach</title>
+      <link>http://localhost:1313/posts/papers/mordern_robot_foundation_vla/</link>
+      <pubDate>Tue, 08 Apr 2025 19:25:23 -0700</pubDate>
+      <guid>http://localhost:1313/posts/papers/mordern_robot_foundation_vla/</guid>
+      <description></description>
+    </item>
     <item>
       <title>The Intervention-based Imitation Learning (IIL) Family</title>
       <link>http://localhost:1313/posts/papers/iil_family/</link>

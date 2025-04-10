@@ -8,10 +8,11 @@
 <title>Diffusion Relative: Transfer Learning in Diffusion Models | Dibbla.Space</title>
 <meta name="keywords" content="Generative Models, Diffusion Models, Score Matching, Transfer Learning, Domain Adaptation">
 <meta name="description" content="This blog, as you might see, not part of our diffusion family series, is a note I summurize during preparation for an incoming project. I will just call it diffusion relative😂. I would discuss more from the perspective of image-to-image transfer/style transfer instead of general transfer learning. I guess it&rsquo;s also important to share some of my insights from my Internship as a CV Engineer at Meitu Inc..
-Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank adaptation is one of the most fundamental method for transfer.">
+Common Style Transfer/Image-to-Image Transfer Methods in Practice
+LoRA, low-rank adaptation is one of the most fundamental method for transfer. It makes lots of sense. LoRA trys to mimic the behavior of model fine-tuned on target domain, and it works well as that is what we want. If we have that budget to do whole paramter fine-tuning/training, we would not bother to do transfer learning. However, it&rsquo;s not always the case. We might have limited data, limited budget, or limited time.">
 <meta name="author" content="Dibbla">
 <link rel="canonical" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc220c15db4aef0318bbf30adc45d33d4d7c88deff3238b23eb255afdc472ca6.css" integrity="sha256-/CIMFdtK7wMYu/MK3EXTPU18iN7/MjiyPrJVr9xHLKY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -60,23 +61,24 @@ Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" integrity="sha384-AfEj0r4/OFrOo5t7NnNe46zW/tFgW6x/bCJG8FqQCEo3+Aro6EYUG4+cU+KJWu/X" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js" integrity="sha384-g7c+Jr9ZivxKLnZTDUhnkOnsh30B4H0rpLUpJ4jAIKs4fnJI+sEnkvrMWph2EDg4" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQFJfxn0IYznZYonOWZ644AWYC+Pt2cHqMaRhXVrursRwvLnLaebdGIlYNa" crossorigin="anonymous"
-onload="renderMathInElement(document.body, 
-{
-          delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '\\[', right: '\\]', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false}
-          ]
-      }
-);"></script>
+    onload="renderMathInElement(document.body);"></script>
 
 
-  
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script>
 
 <meta property="og:title" content="Diffusion Relative: Transfer Learning in Diffusion Models" />
 <meta property="og:description" content="This blog, as you might see, not part of our diffusion family series, is a note I summurize during preparation for an incoming project. I will just call it diffusion relative😂. I would discuss more from the perspective of image-to-image transfer/style transfer instead of general transfer learning. I guess it&rsquo;s also important to share some of my insights from my Internship as a CV Engineer at Meitu Inc..
-Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank adaptation is one of the most fundamental method for transfer." />
+Common Style Transfer/Image-to-Image Transfer Methods in Practice
+LoRA, low-rank adaptation is one of the most fundamental method for transfer. It makes lots of sense. LoRA trys to mimic the behavior of model fine-tuned on target domain, and it works well as that is what we want. If we have that budget to do whole paramter fine-tuning/training, we would not bother to do transfer learning. However, it&rsquo;s not always the case. We might have limited data, limited budget, or limited time." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/" />
 <meta property="og:image" content="http://localhost:1313/papermod-cover.png" />
@@ -89,7 +91,8 @@ Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank
 <meta name="twitter:image" content="http://localhost:1313/papermod-cover.png" />
 <meta name="twitter:title" content="Diffusion Relative: Transfer Learning in Diffusion Models"/>
 <meta name="twitter:description" content="This blog, as you might see, not part of our diffusion family series, is a note I summurize during preparation for an incoming project. I will just call it diffusion relative😂. I would discuss more from the perspective of image-to-image transfer/style transfer instead of general transfer learning. I guess it&rsquo;s also important to share some of my insights from my Internship as a CV Engineer at Meitu Inc..
-Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank adaptation is one of the most fundamental method for transfer."/>
+Common Style Transfer/Image-to-Image Transfer Methods in Practice
+LoRA, low-rank adaptation is one of the most fundamental method for transfer. It makes lots of sense. LoRA trys to mimic the behavior of model fine-tuned on target domain, and it works well as that is what we want. If we have that budget to do whole paramter fine-tuning/training, we would not bother to do transfer learning. However, it&rsquo;s not always the case. We might have limited data, limited budget, or limited time."/>
 
 
 <script type="application/ld+json">
@@ -130,7 +133,7 @@ Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank
   "@type": "BlogPosting",
   "headline": "Diffusion Relative: Transfer Learning in Diffusion Models",
   "name": "Diffusion Relative: Transfer Learning in Diffusion Models",
-  "description": "This blog, as you might see, not part of our diffusion family series, is a note I summurize during preparation for an incoming project. I will just call it diffusion relative😂. I would discuss more from the perspective of image-to-image transfer/style transfer instead of general transfer learning. I guess it\u0026rsquo;s also important to share some of my insights from my Internship as a CV Engineer at Meitu Inc..\nCommon Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank adaptation is one of the most fundamental method for transfer.",
+  "description": "This blog, as you might see, not part of our diffusion family series, is a note I summurize during preparation for an incoming project. I will just call it diffusion relative😂. I would discuss more from the perspective of image-to-image transfer/style transfer instead of general transfer learning. I guess it\u0026rsquo;s also important to share some of my insights from my Internship as a CV Engineer at Meitu Inc..\nCommon Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank adaptation is one of the most fundamental method for transfer. It makes lots of sense. LoRA trys to mimic the behavior of model fine-tuned on target domain, and it works well as that is what we want. If we have that budget to do whole paramter fine-tuning/training, we would not bother to do transfer learning. However, it\u0026rsquo;s not always the case. We might have limited data, limited budget, or limited time.\n",
   "keywords": [
     "Generative Models", "Diffusion Models", "Score Matching", "Transfer Learning", "Domain Adaptation"
   ],
@@ -211,18 +214,8 @@ Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/cheating_sheet" title="CheatSheet">
-                    <span>CheatSheet</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/posts" title="Post">
                     <span>Post</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/series" title="Series">
-                    <span>Series</span>
                 </a>
             </li>
             <li>
@@ -280,6 +273,11 @@ Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank
       <li><a href="http://localhost:1313/tags/domain-adaptation/">Domain Adaptation</a></li>
     </ul>
 <nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/">
+    <span class="title">« Prev</span>
+    <br>
+    <span>Diffusion Family: A Unified View from Flow Models and SDEs</span>
+  </a>
   <a class="next" href="http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/">
     <span class="title">Next »</span>
     <br>
@@ -292,7 +290,7 @@ Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank
     </main>
     
 <footer class="footer">
-        <span>&copy; 2024 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
+        <span>&copy; 2025 <a href="http://localhost:1313/">Dibbla.Space</a></span> · 
 
     <span>
         Powered by
@@ -407,6 +405,7 @@ Common Style Transfer/Image-to-Image Transfer Methods in Practice LoRA, low-rank
         }
     });
 </script>
+
 </body>
 
 </html>
