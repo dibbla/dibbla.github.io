@@ -86,7 +86,7 @@ languages:
         enabled: true
         title: "Dibbla"
         subtitle: >
-          a.k.a. 许应玕. Machine Learning Engineer/Researcher/Photographer
+          a.k.a. 许应玕. Machine Learning Engineer/Researcher/Developer
         imageUrl: "/images/potrait_square.png"
         imageTitle: "Hey! This is me!"
 
