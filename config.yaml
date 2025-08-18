@@ -128,7 +128,10 @@ params:
     enabled: true
     title: "Dibbla"
     subtitle: >
-      a.k.a. Yinggan Xu. Machine Learning Engineer/Researcher/Photographer
+      a.k.a. Yinggan Xu. Machine Learning Engineer/Researcher/Developer
+      <br>
+      To know more about me, please visit my
+      <a href="https://dibbla.space/about/">About Page</a>.
     imageUrl: "/images/potrait_square.png"
     imageTitle: "Hey! This is me!"
 
@@ -139,6 +142,8 @@ params:
       url: "yingganxu@gmail.com"
     - name: "GitHub"
       url: "https://github.com/dibbla"
+    - name: "Google Scholar"
+      url: "https://scholar.google.com/citations?user=RzC3Q3kAAAAJ"
     - name: "Instagram"
       url: "https://www.instagram.com/dinosaur.aesthetics/"
     
