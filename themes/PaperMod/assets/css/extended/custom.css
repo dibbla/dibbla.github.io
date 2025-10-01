@@ -1,0 +1,21 @@
+/* Reduce the font size of KaTeX elements */
+.main {
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+}
+
+/* assets/css/extended/custom.css */
+.post-content {
+    font-size: 0.9em; /* Adjust paragraph font size in post content */
+}
+
+.post-title {
+    font-size: 2em; /* Adjust post title font size */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-size: 1.8em; /* Reduce title font size, adjust as needed */
+}
+
+.katex {
+    font-size: 1.02em !important; /* Adjust the value 0.9em to your preference */
+}
