@@ -1,0 +1,80 @@
+baseURL = "https://dibbla.space/"
+languageCode = "en-us"
+title = "dibbla.space"
+theme="poinciana"
+copyright = "by Dibbla with ❤"
+# Code Highlight
+pygmentsstyle = "monokai"
+pygmentscodefences = true
+pygmentscodefencesguesssyntax = true
+
+[taxonomies]
+	tag = "tags"
+	category = "categories"
+
+disqusShortname = "yourDisqusShortname"
+
+[pagination]
+  pagerSize = 3 # articles per page
+
+[params]
+	favicon = "/favicon-32x32.png"
+	mode="auto" # color-mode → light,dark,toggle or auto
+	useCDN=false # don't use CDNs for fonts and icons, instead serve them locally.
+	subtitle = "Minimal and Clean [blog theme for Hugo](https://github.com/athul/archie)"
+	mathjax = false # enable MathJax support
+	katex = true # enable KaTeX support
+	customCSS = ["css/custom.css"]
+	# Umami analytics (raw <script> tags are passed through as-is by the theme)
+	customJS = [
+		'<script defer src="https://cloud.umami.is/script.js" data-website-id="db1f6285-31ba-49b7-bbb3-7bc32f00b66a"></script>',
+	]
+
+	[markup]
+		[markup.tableOfContents]
+			startLevel = 1
+			endLevel = 2
+			ordered = false
+
+[markup.goldmark.renderer]
+	unsafe = true
+
+# Social Tags
+
+[[params.social]]
+name = "GitHub"
+icon = "github"
+url = "https://github.com/athul/archie"
+
+[[params.social]]
+name = "Twitter"
+icon = "twitter"
+url = "https://twitter.com/athulcajay/"
+
+[[params.social]]
+name = "GitLab"
+icon = "gitlab"
+url = "https://gitlab.com/athul/"
+
+# Main menu Items
+
+[[menu.main]]
+name = "Home"
+url = "/"
+weight = 1
+
+[[menu.main]]
+name = "All posts"
+url = "/posts"
+weight = 2
+
+[[menu.main]]
+name = "About"
+url = "/about"
+weight = 3
+
+
+[[menu.main]]
+name = "Archive"
+url = "/archive"
+weight = 5

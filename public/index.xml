@@ -1,453 +1,48 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Dibbla.Space</title>
+    <title>dibbla.space</title>
     <link>http://localhost:1313/</link>
-    <description>Recent content on Dibbla.Space</description>
-    <image>
-      <title>Dibbla.Space</title>
-      <url>http://localhost:1313/papermod-cover.png</url>
-      <link>http://localhost:1313/papermod-cover.png</link>
-    </image>
-    <generator>Hugo -- 0.145.0</generator>
-    <language>en</language>
-    <lastBuildDate>Wed, 09 Apr 2025 16:10:07 -0700</lastBuildDate>
+    <description>Recent content on dibbla.space</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>by Dibbla with ❤</copyright>
+    <lastBuildDate>Thu, 21 May 2026 00:19:20 -0700</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Diffusion Family: Steering Flow Models and Diffusion Models</title>
-      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/steering_fm_dm/</link>
-      <pubDate>Wed, 09 Apr 2025 16:10:07 -0700</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/steering_fm_dm/</guid>
-      <description></description>
+      <title>Several thoughts on automated science</title>
+      <link>http://localhost:1313/posts/matrices/automated_science/</link>
+      <pubDate>Thu, 21 May 2026 00:19:20 -0700</pubDate>
+      <guid>http://localhost:1313/posts/matrices/automated_science/</guid>
+      <description>&lt;p&gt;When I first write down the hook of this blog last month, I was thinking about something narrow: AI models have become very good at coding, and this is changing how machine learning research gets done. My thought was that the field might be shifting from a &lt;em&gt;workflow&lt;/em&gt; problem to an &lt;em&gt;evaluation&lt;/em&gt; problem — where the hard part is no longer doing the work, but judging which results are advancing human understanding.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Modern Foundation Models for Robotics through the Visual-Language-Action Model Approach</title>
-      <link>http://localhost:1313/posts/papers/mordern_robot_foundation_vla/</link>
-      <pubDate>Tue, 08 Apr 2025 19:25:23 -0700</pubDate>
-      <guid>http://localhost:1313/posts/papers/mordern_robot_foundation_vla/</guid>
-      <description></description>
+      <title>The unified view on flow-matching models</title>
+      <link>http://localhost:1313/posts/matrices/flow_matching_views/</link>
+      <pubDate>Fri, 23 Jan 2026 23:07:10 -0700</pubDate>
+      <guid>http://localhost:1313/posts/matrices/flow_matching_views/</guid>
+      <description>&lt;p&gt;This post is serving as a short introduction to flow-matching models, theory foundamentals and variants. The post is heavily built on several tutorials:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;An Introduction to Stochastic Differential Equations Version 1.2 by Lawrence C. Evans, &lt;a href=&#34;https://e-l.unifi.it/pluginfile.php/976794/mod_resource/content/1/Evans.pdf&#34;&gt;@Link&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;Flow Matching Guide and Code by Yaron Lipman et al, &lt;a href=&#34;https://arxiv.org/abs/2412.06264&#34;&gt;@ArXiv&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;An Introduction to Flow Matching and Diffusion Models by Peter Holderrieth &amp;amp; Ezra Erives, &lt;a href=&#34;https://arxiv.org/abs/2506.02070&#34;&gt;@ArXiv&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;A Unified View of Score-Based and Drifting Models by Chieh-Hsin Lai et al, &lt;a href=&#34;https://arxiv.org/abs/2603.07514&#34;&gt;@ArXiv&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;I re-learned flow-matching to focus more on the math-grounded intuitions by writing this blog/scribe. Some intuitions might be different from other scribes of flow matching.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Diffusion Family: A Unified View from Flow Models and SDEs</title>
-      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/</link>
-      <pubDate>Sat, 05 Apr 2025 19:19:25 -0700</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/</guid>
-      <description>&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#a-glimpse-of-differential-equations&#34;&gt;A Glimpse of Differential Equations&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#flow-models&#34;&gt;Flow Models&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#example-linear-ode&#34;&gt;Example: Linear ODE&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#if-adding-stochasticity-to-the-differential-equations&#34;&gt;If Adding Stochasticity to the Differential Equations&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#a-dx_t-notation&#34;&gt;A $dX_t$ Notation&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#constructing-training-targets-for-flow--diffusion-models-from-de-view&#34;&gt;Constructing Training Targets for Flow &amp;amp; Diffusion Models from DE View&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#conditional-and-marginal-distribution-path&#34;&gt;Conditional and Marginal Distribution Path&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#conditional-and-marginal-vector-field&#34;&gt;Conditional and Marginal Vector Field&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#side-note-continuity-equation&#34;&gt;Side Note: Continuity Equation&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#extending-to-stochastic-differential-equations&#34;&gt;Extending to Stochastic Differential Equations&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#theorem-sde-extension-trick&#34;&gt;Theorem: SDE Extension Trick&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#actually-optimizing-for-the-target-constructed&#34;&gt;Actually Optimizing for the Target Constructed&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#flow-matching&#34;&gt;Flow Matching!&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#example-gaussian-path&#34;&gt;Example: Gaussian Path&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#score-matching&#34;&gt;Score Matching!&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#more-on-score-matching-what-to-learn-and-what-not-to-learn&#34;&gt;More on Score Matching: What to learn and what not to learn&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#a-summary-on-both-models-from-differential-equations-view&#34;&gt;A Summary on Both Models from Differential Equations View&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://localhost:1313/posts/learn_notes/generative_n_world_model/foundamental_sde_view/#references&#34;&gt;References&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;a-glimpse-of-differential-equations&#34;&gt;A Glimpse of Differential Equations&lt;/h2&gt;
-&lt;p&gt;We can view the target objects as vectors $z\in \mathbb{R}^d$, which is reasonable this notation is enought for many cases like images, videos or robots&amp;rsquo; actions.&lt;/p&gt;</description>
+      <title>On LLM reinforcement fine-tuning</title>
+      <link>http://localhost:1313/posts/matrices/llm_rft/</link>
+      <pubDate>Fri, 26 Dec 2025 19:37:13 -0800</pubDate>
+      <guid>http://localhost:1313/posts/matrices/llm_rft/</guid>
+      <description>&lt;p&gt;It has only been three years, yet the field of LLMs has shifted dramatically, reshaping the entire landscape of AI and machine learning. The release of ChatGPT in late 2022 (&lt;a href=&#34;https://openai.com/blog/chatgpt&#34;&gt;OpenAI, 2022&lt;/a&gt;) brought attention back to Proximal Policy Optimization (&lt;a href=&#34;https://arxiv.org/abs/1707.06347&#34;&gt;Schulman et al., 2017&lt;/a&gt;), which was considered the core component for optimizing conversational ability. However, people soon found PPO computationally expensive, leading to the derivation of more convenient methods like DPO (&lt;a href=&#34;https://arxiv.org/abs/2305.18290&#34;&gt;Rafailov et al., 2023&lt;/a&gt;) and SimPO (&lt;a href=&#34;https://arxiv.org/abs/2405.14734&#34;&gt;Meng et al., 2024&lt;/a&gt;) throughout 2023 and 2024.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Diffusion Relative: Transfer Learning in Diffusion Models</title>
-      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/</link>
-      <pubDate>Sun, 15 Sep 2024 16:17:37 -0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/transfer_learning_diffusion/</guid>
-      <description>&lt;p&gt;This blog, as you might see, not part of our &lt;em&gt;diffusion family&lt;/em&gt; series, is a note I summurize during preparation for an incoming project. I will just call it diffusion relative😂. I would discuss more from the perspective of image-to-image transfer/style transfer instead of general transfer learning. I guess it&amp;rsquo;s also important to share some of my insights from my Internship as a CV Engineer at &lt;a href=&#34;https://www.meitu.com/en/&#34;&gt;Meitu Inc.&lt;/a&gt;.&lt;/p&gt;
-&lt;h2 id=&#34;common-style-transferimage-to-image-transfer-methods-in-practice&#34;&gt;Common Style Transfer/Image-to-Image Transfer Methods in Practice&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;LoRA&lt;/strong&gt;, low-rank adaptation is one of the most fundamental method for transfer. It makes lots of sense. LoRA trys to mimic the behavior of model fine-tuned on target domain, and it works well as that is what we want. If we have that budget to do whole paramter fine-tuning/training, we would not bother to do transfer learning. However, it&amp;rsquo;s not always the case. We might have limited data, limited budget, or limited time.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Diffusion Family: Score Matching Langevin Dynamics and More</title>
-      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</link>
-      <pubDate>Mon, 15 Jul 2024 22:00:37 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/smld/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;References:&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://arxiv.org/abs/2403.18103&#34;&gt;Tutorial on Diffusion Models for Imaging and Vision&lt;/a&gt; by Stanley Chan&lt;/p&gt;
-&lt;p&gt;Dr. Yang Song&amp;rsquo;s blog on &lt;a href=&#34;https://yang-song.net/blog/2021/score/#the-score-function-score-based-models-and-score-matching&#34;&gt;Score Matching&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;basics-of-langevin-dynamics&#34;&gt;Basics of Langevin Dynamics&lt;/h2&gt;
-&lt;p&gt;Unlike DDPM, which models the generative model as a hidden variable model with $x_{1:T}$ as the hidden variables, score-matching models, while deeply linked to DDPM, starts from a sampling view and later concerns about the distribution we sampled from. Let&amp;rsquo;s start with an assumption that we have a distribution $p(x)$ that we can sample from, and this distribution is exactly the distribution we want (say, the image distribution of a cat).&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Diffusion Family: Classifier Guided Diffusion Models</title>
-      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/</link>
-      <pubDate>Thu, 11 Jul 2024 21:54:18 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/conditioned_diffusion/</guid>
-      <description>&lt;p&gt;We have talked about DDPM, which generates samples from Gaussian noises. But here is the problem, the samples are not conditioned on any information, thus cannot be controlled. In this post, we will talk about how to condition the diffusion models on some information, which is called classifier guided diffusion models.&lt;/p&gt;
-&lt;p&gt;We will start with the basic one, the classifier guided diffusion model.&lt;/p&gt;
-&lt;h3 id=&#34;classifier-guided-diffusion-model&#34;&gt;Classifier Guided Diffusion Model&lt;/h3&gt;</description>
-    </item>
-    <item>
-      <title>Diffusion Family: DDPM? Implementation Matters!</title>
-      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/</link>
-      <pubDate>Fri, 28 Jun 2024 21:24:58 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm_impl/</guid>
-      <description>&lt;p&gt;Implementation really matters when it comes to training Diffusion Models. In this post, we will discuss some tircks, some problems I encountered, coding details and model architectures that avoid awkward failure of &lt;em&gt;noise in noise out&lt;/em&gt;.&lt;/p&gt;
-&lt;p&gt;Our goal is to generate satisfying samples from 2 common datasets: MNIST (easier) and CIFAR-10 (harder).&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;References:&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;a href=&#34;https://huggingface.co/blog/annotated-diffusion&#34;&gt;The Annotated Diffusion Model&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://huggingface.co/docs/diffusers/tutorials/tutorial_overview&#34;&gt;Diffusers&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Lil&amp;rsquo;Log &lt;a href=&#34;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/&#34;&gt;What are Diffusion Models?&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;unet-architecture&#34;&gt;UNet Architecture&lt;/h2&gt;
-&lt;p&gt;UNet is a common architecture for image generation. People in computer vision community has extended it to many different variants, bringing many tricks and advanced blocks like self attention etc. Here we discuss some blocks and tricks that are employed in huggingface&amp;rsquo;s implementation of DDPM.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Sutton &amp; Barto Reading Note: Chapter 3</title>
-      <link>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/</link>
-      <pubDate>Sun, 16 Jun 2024 16:02:37 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap3/</guid>
-      <description>&lt;p&gt;In the last note, we have covered first 2 chapters of the book, and discussed about the tabular cases of RL(Bandit problems). In this note, we will discuss the Finite Markov Decision Process(MDP) and the Bellman Equation.&lt;/p&gt;
-&lt;h2 id=&#34;agent-environment-interface-goals-and-rewards&#34;&gt;Agent-Environment Interface, Goals and Rewards&lt;/h2&gt;
-&lt;p&gt;As in this series we assume readers have some ideas about &amp;ldquo;RL learns from interactions with the environment&amp;rdquo;, we will only briefly introduce the agent-environment interface here. It can be illustrated in a diagram as below:&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Diffusion Family: DDPM</title>
-      <link>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm/</link>
-      <pubDate>Thu, 13 Jun 2024 22:47:52 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/generative_n_world_model/ddpm/</guid>
-      <description>&lt;p&gt;In this blog we will try to understand the member of diffusion family, DDPM. Given the common structure shared by variational autoencoders (VAEs) and diffusion models, we will first discuss some important content in VAE, and then introduce the DDPM. The blog will try to be self-contained and mathematically clear, but some prior knowledge of VAEs and generative models is assumed.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;References:&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;VAE on &lt;a href=&#34;https://en.wikipedia.org/wiki/Variational_autoencoder&#34;&gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Lil&amp;rsquo;Log &lt;a href=&#34;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/&#34;&gt;What are Diffusion Models?&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;STAT940 at University of Waterloo &lt;a href=&#34;https://youtu.be/7wf06Ae9f4Y?si=fyVX6Slt_O6dq2a-&#34;&gt;Lecture 17&lt;/a&gt; by Ali Ghodsi&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Sutton &amp; Barto Reading Note: Chapter 1-2</title>
-      <link>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</link>
-      <pubDate>Thu, 13 Jun 2024 16:25:43 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/rl_n_drl/reading_note_sutton_chap1-2/</guid>
-      <description>&lt;p&gt;I am reviewing the book, Reinforcement Learning: An Introduction by Sutton and Barto. This post covers the first two chapters of the book. As the very first note in this series, it is good to explain why I write these notes. First of all, it is good to review RL even in this era where LLM/AIGC is the new hype. Secondly, I am preparing for my job search and grad study. It is good to review the basics.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>The Intervention-based Imitation Learning (IIL) Family</title>
-      <link>http://localhost:1313/posts/papers/iil_family/</link>
-      <pubDate>Sat, 21 Oct 2023 11:37:48 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/iil_family/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;From DAgger, to HG-DAgger and more recent advances&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;dagger&#34;&gt;DAgger&lt;/h2&gt;
-&lt;p&gt;Dataset Aggregation (DAgger) is a imitation learning algorithm proposed in AISTAT11 paper &lt;em&gt;A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning&lt;/em&gt; by Stéphane Ross, Geoffrey J. Gordon and J. Andrew Bagnell. It is a simple yet effective algorithm that has been widely used in imitation learning, and as you can tell from the title, it&amp;rsquo;s not related to human-in-the-loop RL.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>A Mini Scribe for FCT &amp; MEC</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/fct_n_mec/</link>
-      <pubDate>Mon, 27 Feb 2023 09:41:52 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/fct_n_mec/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;This is a scribe of CS294 082 by Prof. Gerald Friedland from UC Berkeley&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;the-idea-of-function-counting-theorem&#34;&gt;The Idea of Function Counting Theorem&lt;/h2&gt;
-&lt;p&gt;First we start with &lt;strong&gt;Function Counting Theorem&lt;/strong&gt; (Cover&amp;rsquo;s Theorem, Thomas M. Cover 1965). For example, we have a 2-dimensional space with 4 points. We have multiple ways to linearly separate these points:&lt;/p&gt;
-&lt;center&gt;
-&lt;img src=https://neuron.eng.wayne.edu/tarek/MITbook/chap1/img00077.gif width=450&gt;
-&lt;/center&gt;
-&lt;p&gt;Look at $l_5$, it separates $x_1$, $x_4$ on the left side and $x_2$, $x_3$ on the right side. We can construct 2 kinds of labelling:&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Mini Review for Super-Basic Statistics</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/mini_stat_review/</link>
-      <pubDate>Thu, 19 Jan 2023 09:43:54 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/mini_stat_review/</guid>
-      <description>&lt;p&gt;It&amp;rsquo;s been a while since I took my probability &amp;amp; statistic course. So why not review them and be ready for some more difficult courses?&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Most of the definitions are copy-pasted from Wiki or some other reference resources. I only add some properties and comments&lt;/em&gt;&lt;/p&gt;
-&lt;h2 id=&#34;probability-space&#34;&gt;Probability space&lt;/h2&gt;
-&lt;p&gt;In probability theory, a probability space or a probability triple $(\Omega ,{\mathcal {F}},P)$ is a mathematical construct that provides a formal model of a random process or &amp;ldquo;experiment&amp;rdquo;.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Household DRL 0: DQN</title>
-      <link>http://localhost:1313/posts/learn_notes/rl_n_drl/household_dqn/</link>
-      <pubDate>Sat, 10 Dec 2022 01:20:30 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/rl_n_drl/household_dqn/</guid>
-      <description>&lt;p&gt;DQN, Deep Q Network, is one of the most famous deep reinforcement learning algorithms that combined deep learning with reinforcement learning and really impressed people at that time. In this note, the basic idea of DQN is covered along with implemented code.&lt;/p&gt;
-&lt;h2 id=&#34;q-learning&#34;&gt;Q-Learning&lt;/h2&gt;
-&lt;p&gt;Before talking about DQN, we shall discuss Q-learning first. What is Q-learning learning? Q-learning is a value-based method whose purpose is to learn a value function. In order to achieve this goal, we can adopt the $q$ value, which is &lt;a href=&#34;https://dibbla.space/posts/learn_notes/note_for_rl/basics/#reward-and-value&#34;&gt;&lt;strong&gt;action-value&lt;/strong&gt; function&lt;/a&gt;:&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Notes on Generalization/Cross-Embodiment Experiments</title>
-      <link>http://localhost:1313/posts/papers/notes_on_gen_xembody_exps/</link>
-      <pubDate>Tue, 25 Oct 2022 22:21:21 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/notes_on_gen_xembody_exps/</guid>
-      <description>&lt;p&gt;In &lt;strong&gt;paper1&lt;/strong&gt; &lt;em&gt;Generalizable Imitation Learning from Observation via Inferring Goal Proximity&lt;/em&gt;, the idea of task structure/task information is proposed without further citation or reference.&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;This high-level task structure generalizes to new situations and thus helps us to quickly learn the task in new situations.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;As for current AIRL methods:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;However, such learned reward functions often overfit to the expert demonstrations by learning spurious correlations between task-irrelevant features and expert/agent labels &lt;a href=&#34;https://proceedings.mlr.press/v155/zolna21a.html&#34;&gt;CoRL21&lt;/a&gt;, and thus suffer from generalization to slightly different initial and goal configurations from the ones seen in the demonstrations (e.g. holdout goal regions or larger perturbation in goal sampling).&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>RL generalization: Generalizable LfO via Inferring Goal Proximity</title>
-      <link>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</link>
-      <pubDate>Sat, 22 Oct 2022 16:23:09 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/generalizable_lfo_via_inferring_goal_proximity/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;Paper &lt;a href=&#34;https://papers.nips.cc/paper/2021/hash/868b7df964b1af24c8c0a9e43a330c6a-Abstract.html&#34;&gt;Here&lt;/a&gt;;
-Official Blog &lt;a href=&#34;https://clvrai.github.io/goal_prox_il/&#34;&gt;Here&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;Generalizable Imitation Learning from Observation via Inferring Goal Proximity is a NIPS2021 paper which focuses on the generalization problem of Learning from Demonstration(LfO). The idea of the paper is quite straightforward without much mathematical explanations. In this blog I will show the high-level idea and experiment setting of the paper.&lt;/p&gt;
-&lt;h2 id=&#34;preliminaries-lfo-and-goal-idea&#34;&gt;Preliminaries: LfO and &amp;ldquo;Goal&amp;rdquo; idea&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;LfO&lt;/strong&gt; is an imitation learning setting, where we cannot access the action information of experts&amp;rsquo; demonstrations. In traditional imitation learning, like BC or GAIL, we have sequences of expert&amp;rsquo;s observations and actions $(s_0,a_0,s_1,a_1,\dots,s_T)$. In LfO setting, we only have $(s_0,s_1,s_2,\dots,s_T)$. This makes imitating harder because we have to infer, by ourselves, what the action is. Of course LfO setting may be applied to a broader real-life scenario. &lt;strong&gt;Goal-conditioned RL&lt;/strong&gt; is anaother heated field today where RL agents aims to reach certain goal by reducing the distance from current state to &amp;ldquo;goal&amp;rdquo;.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>A General List of Robotics Paper Resources</title>
-      <link>http://localhost:1313/posts/papers/robotics_source_list/</link>
-      <pubDate>Fri, 21 Oct 2022 19:11:08 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/robotics_source_list/</guid>
-      <description>&lt;p&gt;Here I listed several resources for Robotics papers. Maybe the list will focus more on Robot Learning aspect.&lt;/p&gt;
-&lt;p&gt;First of all, you may check &lt;a href=&#34;https://arxiv.org/list/cs.RO/recent&#34;&gt;&lt;strong&gt;arXiv.RO&lt;/strong&gt;&lt;/a&gt; everyday with my newly developed project &lt;a href=&#34;https://github.com/dibbla/Everyday-arXiv&#34;&gt;Everyday-arXiv&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;There are several different conferences about robotics (of course we can see many CV/ML works published on these conference today).&lt;/p&gt;
-&lt;h2 id=&#34;rss&#34;&gt;RSS&lt;/h2&gt;
-&lt;p&gt;Robotics: Science and Systems (RSS). Accepted papers can be accessed via RSS official &lt;a href=&#34;https://roboticsconference.org/&#34;&gt;website&lt;/a&gt;.&lt;/p&gt;
-&lt;h2 id=&#34;corl&#34;&gt;CoRL&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The Conference on Robot Learning (CoRL) is an annual international conference focusing on the intersection of robotics and machine learning.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Generalization &amp; Imitation Learning: IRL Identifiability Part1</title>
-      <link>http://localhost:1313/posts/papers/gen_n_imitation_irl_identifiability_1/</link>
-      <pubDate>Fri, 30 Sep 2022 17:32:51 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/gen_n_imitation_irl_identifiability_1/</guid>
-      <description>&lt;p&gt;&lt;strong&gt;Paper reference&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Paper1:&lt;/strong&gt; Towards Resolving Unidentifiability in Inverse Reinforcement Learning &lt;a href=&#34;https://arxiv.org/pdf/1601.06569.pdf&#34;&gt;HERE&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Paper2:&lt;/strong&gt; Identifiability in inverse reinforcement learning &lt;a href=&#34;https://arxiv.org/abs/2106.03498&#34;&gt;HERE&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Paper3:&lt;/strong&gt; Identifiability and generalizability from multiple experts in Inverse Reinforcement Learning &lt;a href=&#34;https://arxiv.org/abs/2209.10974&#34;&gt;HERE&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;This papers are quite theoretical and not so easy to read. But they, at least for me, reveals something to do with generalization.&lt;/p&gt;
-&lt;h2 id=&#34;preliminaries-irl--identifiability&#34;&gt;Preliminaries: IRL &amp;amp; Identifiability&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;IRL&lt;/strong&gt;, as a subset of Imitation Learning, aims to recover the reward function of certain MDP, given the reward-free environment $E$ and an optimal agent policy $\pi$. The goal is to deduce a reward function $R$ such that policy $\pi$ is optimal in $MDP\ (E,R)$.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Pre-training with RL: APT</title>
-      <link>http://localhost:1313/posts/papers/paperpre-training_apt/</link>
-      <pubDate>Sat, 24 Sep 2022 23:24:22 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/paperpre-training_apt/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;Behave From the Void: Unsupervised Active Pre-training &lt;a href=&#34;https://arxiv.org/abs/2103.04551&#34;&gt;&lt;strong&gt;paper&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;The paper, Behave From the Void: Unsupervised Active Pre-training, proposed a new method for pretraining RL agents, APT , which is claimed to beat all baselines on DMControl Suite. As the abstract pointed out: the key novel idea is to explore the environment by maximizing a non-parametric entropy computed in a abstract representation space. This blog will take a look at the motivation, method and explanation of the paper, as well as compare it with the other AAAI paper.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>RL generalization: 2 Evaluations</title>
-      <link>http://localhost:1313/posts/papers/rlgen_2_benchmarks/</link>
-      <pubDate>Sat, 24 Sep 2022 13:06:32 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/rlgen_2_benchmarks/</guid>
-      <description>&lt;p&gt;It is obvious that to propose a problem better, one has to illustrate the problem well. RL generalization, as the survey indicated, is a class of problems. And here, we show two benchmark environments and their common experiment settings.&lt;/p&gt;
-&lt;h2 id=&#34;procgen&#34;&gt;Procgen&lt;/h2&gt;
-&lt;p&gt;Following Coinrun, OpenAI&amp;rsquo;s team proposed a new testing environment called &lt;a href=&#34;https://openai.com/blog/procgen-benchmark/&#34;&gt;procgen&lt;/a&gt;. Consisting of 16 games, the Procgen provides a convenient way to generate environments &lt;strong&gt;procedurally&lt;/strong&gt; that share the same underlying logic and reward but are different in layout and rendering. All 16 games share the discrete action space of size 15 and 64x64x3 RGB observation.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Entropy and Mutual Info</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</link>
-      <pubDate>Mon, 19 Sep 2022 19:21:17 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/entropy_and_mutual_info/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;Reference: &lt;a href=&#34;https://people.cs.umass.edu/~elm/Teaching/Docs/mutInf.pdf&#34;&gt;Here&lt;/a&gt;, which is a well-written introduction to both concepts.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;entropy&#34;&gt;Entropy&lt;/h2&gt;
-&lt;p&gt;&lt;em&gt;&amp;ldquo;The entropy of a random variable is a function which attempts to characterize the “unpredictability” of a random variable.&amp;rdquo;&lt;/em&gt; The unpredictability is both related to the frequency and the number of outcomes. A fair 666-sided die is more unpredictable than 6-sided die. But if we cheat on 666-sided one by making the side with number 1 super heavy, we may then find the 666-sided die more predictable.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Representation Learning with RL: SPR</title>
-      <link>http://localhost:1313/posts/papers/representation_learning_spr/</link>
-      <pubDate>Thu, 01 Sep 2022 10:50:43 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/representation_learning_spr/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;&lt;a href=&#34;https://arxiv.org/abs/2007.05929&#34;&gt;Data-Efficient Reinforcement Learning with Self-Predictive Representations&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;As we see in the blog, policy similarity metric (PSM) uses a specially designed bisimulation relation to force representation network to learn the transition dynamics. This blog will give a brief overview of another method, self-predictive dynamics, which learns about transition dynamics in a more explicit way.&lt;/p&gt;
-&lt;p&gt;The goal of SPR is to improve the sample-efficiency with self-supervised process. This leverages &lt;em&gt;limitless training signals&lt;/em&gt; from self-predictive process. The very high level idea is: the representation component of the architecture will predict a piece of future trajectory, then we minimize the gap between predicted future state and the &lt;em&gt;real&lt;/em&gt; future state. The trained representations will be later fed to q-learning head as the input of Rainbow. Intuitively, the representation is forced to understand the environment dynamic.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Representation Learning with RL: SimCLR to PSM</title>
-      <link>http://localhost:1313/posts/papers/represntation_learning_to_psm/</link>
-      <pubDate>Tue, 30 Aug 2022 12:06:02 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/represntation_learning_to_psm/</guid>
-      <description>&lt;p&gt;Representation learning has been widely used and studied in CV&amp;amp;NLP. It is not surprising that people transfer the methods and ideas to reinforcement learning, especially for generalization and data-efficiency.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;http://proceedings.mlr.press/v119/chen20j.html&#34;&gt;SimCLR&lt;/a&gt;, as a widely used self-supervised learning (SSL) method, has achieved excellent performance in CV tasks. The very basic idea is to learn a &lt;em&gt;representation&lt;/em&gt;. Under ideal circumstances, representations of pictures are high-level information abstract. SimCLR forces the representation network to learn invariants among pictures with a carefully designed structure.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Compute Gradient for Matrix</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/</link>
-      <pubDate>Sat, 06 Aug 2022 23:06:51 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/gradient_for_matrix/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;This is an additional but useful note.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;First recap the derivatives for scalars, for example: $\frac{dy}{dx} = nx^{n-1}$ for $y = x^n$. And we all know the rules for different kinds of functions/composed functions.&lt;/p&gt;
-&lt;p&gt;Note that the derivative does not always exist.&lt;/p&gt;
-&lt;p&gt;When we generalize derivatives to gradients, we are generalizing scalars vectors. In this case, the &lt;strong&gt;shape&lt;/strong&gt; matters.&lt;/p&gt;
-&lt;table&gt;
-  &lt;thead&gt;
-      &lt;tr&gt;
-          &lt;th&gt;&lt;/th&gt;
-          &lt;th&gt;scalar&lt;/th&gt;
-          &lt;th&gt;vector&lt;/th&gt;
-      &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-      &lt;tr&gt;
-          &lt;td&gt;scalar&lt;/td&gt;
-          &lt;td&gt;$\frac{\partial y}{\partial x}$&lt;/td&gt;
-          &lt;td&gt;$\frac{\partial y}{\partial \textbf{x}}$&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;scalar&lt;/td&gt;
-          &lt;td&gt;$\frac{\partial \textbf{y}}{\partial x}$&lt;/td&gt;
-          &lt;td&gt;$\frac{\partial \textbf{y}}{\partial \textbf{x}}$&lt;/td&gt;
-      &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-&lt;h2 id=&#34;case-1-y-is-scalar-x-is-vector&#34;&gt;Case 1: y is scalar, x is vector&lt;/h2&gt;
-&lt;p&gt;$$x = [x_1,x_2,x_3,\cdots,x_n]^T$$
-$$\frac{\partial y}{\partial \textbf{x}}=[\frac{\partial y}{\partial x_1},\frac{\partial y}{\partial x_2},\cdots,\frac{\partial y}{\partial x_n}]$$&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Hanabi Paper List</title>
-      <link>http://localhost:1313/posts/papers/hanabi_paper_list/</link>
-      <pubDate>Sat, 16 Jul 2022 22:46:22 +0800</pubDate>
-      <guid>http://localhost:1313/posts/papers/hanabi_paper_list/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;Dibbla: This file/list contains several papers about Hanabi, but mostly focus on 2 ideas: MCTS method and learning a protocol.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;theoretical-method&#34;&gt;Theoretical Method&lt;/h2&gt;
-&lt;h3 id=&#34;playing-hanabi-near-optimally&#34;&gt;Playing Hanabi Near-Optimally&lt;/h3&gt;
-&lt;p&gt;This paper, from a theory view, provides a hat-guessing strategy that reaches nearly full score in some settings. Check &lt;a href=&#34;https://link.springer.com/content/pdf/10.1007/978-3-319-71649-7.pdf&#34;&gt;here&lt;/a&gt;.&lt;/p&gt;
-&lt;h2 id=&#34;survey&#34;&gt;Survey&lt;/h2&gt;
-&lt;h3 id=&#34;the-hanabi-challenge-a-new-frontier-for-ai-research&#34;&gt;The Hanabi challenge: A new frontier for AI research&lt;/h3&gt;
-&lt;p&gt;Check &lt;a href=&#34;https://www.sciencedirect.com/science/article/pii/S0004370219300116&#34;&gt;here&lt;/a&gt;&lt;/p&gt;
-&lt;h3 id=&#34;the-2018-hanabi-competition&#34;&gt;The 2018 Hanabi Competition&lt;/h3&gt;
-&lt;p&gt;Check &lt;a href=&#34;https://ieeexplore.ieee.org/abstract/document/8848008?casa_token=xkI6NWOVPGsAAAAA:P0LkoY_81IPvcY_j5aYEI_WFMPLZx_FiCtRWPKkK-9sW2sGGLxxreF8hcp4NnW3i9GzdfvQG7hoc21g&#34;&gt;here&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id=&#34;mcts&#34;&gt;MCTS&lt;/h2&gt;
-&lt;h3 id=&#34;re-determinizing-mcts-in-hanabi&#34;&gt;Re-determinizing MCTS in Hanabi&lt;/h3&gt;
-&lt;p&gt;Check &lt;a href=&#34;https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;amp;arnumber=8848097&#34;&gt;here&lt;/a&gt;&lt;/p&gt;
-&lt;h3 id=&#34;information-set-monte-carlo-tree-search&#34;&gt;Information Set Monte Carlo Tree Search&lt;/h3&gt;
-&lt;p&gt;Where the IS-MCTS was proposed.
-Check &lt;a href=&#34;https://ieeexplore.ieee.org/abstract/document/6203567?casa_token=2GnJdFD6gCQAAAAA:LI8tDx0KSKbFapxoUqe3ngvAw2IuRLoceIUatKpGc1c6z36U0IPLyUlfeaKtyt8Fcq3mnUCJvxh0ACk&#34;&gt;here&lt;/a&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Tutorial 3-1: RNN</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial3-1/</link>
-      <pubDate>Fri, 15 Jul 2022 15:46:11 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial3-1/</guid>
-      <description>&lt;p&gt;By Yinggan XU Dibbla&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;This is generated by a previous courses (not included in Lee&amp;rsquo;s 2022 series), video can be found: &lt;a href=&#34;https://youtu.be/xCGidAeyS4M&#34;&gt;RNN&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;The RNN aims to deal with sequential inputs. We can first focus on the problem of slot filling:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Time:&lt;/strong&gt;______  &lt;strong&gt;Destination:&lt;/strong&gt;_____&lt;/p&gt;
-&lt;p&gt;Here, the Time and Destination are the slots. We could like to automatically fill in the slots with given sentence: &lt;strong&gt;I would like to fly to Taipei on Nov 2nd.&lt;/strong&gt;  We have to know &amp;ldquo;Taipei&amp;rdquo; is the destination and &amp;ldquo;Nov 2nd&amp;rdquo; is the time.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Tutorial 2: CNN</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial2/</link>
-      <pubDate>Sun, 03 Jul 2022 15:35:54 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial2/</guid>
-      <description>&lt;p&gt;By Yinggan XU Dibbla&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;This is generated by a previous courses (not included in Lee&amp;rsquo;s 2022 series), video can be found: &lt;a href=&#34;https://youtu.be/OP5HcXJg2Aw&#34;&gt;CNN&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;The motivation is that we can of course use MLP to find a function such that we do image classification etc. However, it&amp;rsquo;s not necessary and not efficient due to the tremendous number of parameters. We are going to use the properties of images themselves.&lt;/p&gt;
-&lt;p&gt;Before that, we need to know the structure of a picture. For a RGB picture, each pixel in the whole picture is determined by 3 values: Red, Green, Blue (RGB), and R,G,B are called channels. So actually, we are given a 3 layer matrix when we are given a RGB picture.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Tutorial 1: Optimizers</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial1/</link>
-      <pubDate>Sat, 02 Jul 2022 15:00:02 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_tutorial1/</guid>
-      <description>&lt;p&gt;By Yinggan XU Dibbla&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The tutorial video can be found &lt;a href=&#34;https://www.youtube.com/watch?v=xQXh3fSvD1A&#34;&gt;here&lt;/a&gt;
-This notebook will only cover the basic optimizers and their ideas. However, the optimizers for DL remains a very interesting question.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;background-knowledge&#34;&gt;Background Knowledge&lt;/h2&gt;
-&lt;h3 id=&#34;mu-strong-convexity&#34;&gt;$\mu$-strong Convexity&lt;/h3&gt;
-&lt;p&gt;We can refer to &lt;a href=&#34;https://web.stanford.edu/~sidford/courses/17sp_opt_theory/sidford_mse213_2017sp_chap_3_convex.pdf&#34;&gt;this note&lt;/a&gt;. A function $f$ is $\mu$-strong convex if:&lt;/p&gt;
-&lt;p&gt;$$f(y)\ge f(x)+\nabla f(x)^T(y-x) + \frac{\mu}{2}||y-x||^2\newline \text{for some $\mu\ge0$ and for all $x,y$}$$&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Note that Strong convexity doesn’t necessarily require the function to be differentiable, and the gradient is replaced by the sub-gradient when the function is non-smooth.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Lecture 3: Validation &amp; Why Deep?</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture3/</link>
-      <pubDate>Tue, 28 Jun 2022 00:04:42 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture3/</guid>
-      <description>&lt;p&gt;By Yinggan XU Dibbla&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;In this Lecture, Lee introduces the idea of select best model through validation set performance. Lee also explains how deep NN outperforms fat (wide) NN.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;validation-set&#34;&gt;Validation set&lt;/h2&gt;
-&lt;p&gt;The CORE question we want to figure out is &lt;strong&gt;Why I used validation set but still overfit?&lt;/strong&gt;&lt;/p&gt;
-&lt;pre class=&#34;mermaid&#34;&gt;
-    graph LR
-id1[model 1 with para space H1]
-id2[model 2 with para space H2]
-id3[model 3 with para space H3]
-
-id4[Validation Set]
-id1--&amp;gt;id4
-id2--&amp;gt;id4
-id3--&amp;gt;id4
-
-id5[Validation-Loss-1=0.4]
-id6[Validation-Loss-2=0.3]
-id7[Validation-Loss-3=0.2]
-
-id4--&amp;gt;id5
-id4--&amp;gt;id6
-id4--&amp;gt;id7
-  &lt;/pre&gt;
-  &lt;p&gt;Then we are going to choose model 3 with $h_3\in\mathcal{H_3}$.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Lecture 1&amp;2: Basics of ML and Why Fail</title>
-      <link>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture12/</link>
-      <pubDate>Mon, 27 Jun 2022 21:17:47 +0800</pubDate>
-      <guid>http://localhost:1313/posts/learn_notes/note_for_ml/hyl_lecture12/</guid>
-      <description>&lt;p&gt;By Yinggan XU Dibbla&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The notebook basically is a summary for what is mentioned in Hung-Yi Lee&amp;rsquo;s ML course 2022.
-Sometimes people have contradictive ideas like whether PPO is an off-policy algorithm (or my grammar mistakes in the notebook) , but in this notebook, I&amp;rsquo;m going to make things aligned with Hung-Yi Lee&amp;rsquo;s idea.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;lecture-1---intro--basic-idea-of-ml&#34;&gt;Lecture 1 - Intro &amp;amp; Basic Idea of ML&lt;/h2&gt;
-&lt;p&gt;The basic idea of ML, according to Lee, is to find a function. The function can take various types of inputs and output different results as well.&lt;/p&gt;</description>
+      <title>派克市场旁的一家好酒吧</title>
+      <link>http://localhost:1313/posts/ramble/%E6%B4%BE%E5%85%8B%E5%B8%82%E5%9C%BA%E6%97%81%E7%9A%84%E4%B8%80%E5%AE%B6%E5%A5%BD%E9%85%92%E5%90%A7.zh/</link>
+      <pubDate>Tue, 01 Apr 2025 16:54:43 -0700</pubDate>
+      <guid>http://localhost:1313/posts/ramble/%E6%B4%BE%E5%85%8B%E5%B8%82%E5%9C%BA%E6%97%81%E7%9A%84%E4%B8%80%E5%AE%B6%E5%A5%BD%E9%85%92%E5%90%A7.zh/</guid>
+      <description>&lt;p&gt;Half Shell是在派克市场附近的一家好酒吧，每天的下午直到六点都有半价的生蚝。临街坐的话，能一边望着艾略特湾里那些慢吞吞的货轮，一边就着生蚝小憩。西雅图市中心的人流有如潮汐，下午分外热闹，晚上则静悄悄的，只有风和雨不声不响的拍打着。&lt;/p&gt;</description>
     </item>
     <item>
       <title>About</title>
       <link>http://localhost:1313/about/</link>
       <pubDate>Mon, 27 Jun 2022 19:59:08 +0800</pubDate>
       <guid>http://localhost:1313/about/</guid>
-      <description>&lt;h3 id=&#34;hi-im-dibbla&#34;&gt;Hi, I&amp;rsquo;m Dibbla&lt;/h3&gt;
-&lt;p&gt;also known as Yinggan Xu/Ingram/Ing-gan&lt;/p&gt;
-&lt;center&gt;
-&lt;img src=&#34;http://localhost:1313/images/potrait.png&#34; width=200&gt;
-&lt;/center&gt;
-&lt;p&gt;Welcome to my personal website!&lt;/p&gt;
-&lt;p&gt;I am a Master&amp;rsquo;s student in Computer Science at UCLA. Professionally, I am a machine learning engineer and a software engineer. I am super interested in things I can play with - like robots, generative models, games and broadly human-centered computing.&lt;/p&gt;
-&lt;p&gt;I enjoy making things work.&lt;/p&gt;
-&lt;p&gt;Besides my work, I am also a photographer and a writer. Most photos published can be found on my Instagram and most of my non-technical writing can be found in the Chinese section of this website.&lt;/p&gt;</description>
+      <description>&lt;h2 id=&#34;hi-i-am-yinggan&#34;&gt;Hi I am Yinggan!&lt;/h2&gt;&#xA;&lt;p&gt;I am a researcher, engineer and self-proclaimed artist. I am working on foundation models for robots at &lt;a href=&#34;https://www.xpeng.com/&#34;&gt;XPENG&lt;/a&gt; Robotics.&lt;/p&gt;&#xA;&lt;center&gt;&#xD;&#xA;&lt;img src=&#34;http://localhost:1313/site/new-portrait.png&#34; width=170 style=&#34;border-radius: 20px;&#34;&gt;&#xD;&#xA;&lt;/center&gt;&#xD;&#xA;&lt;p&gt;Research-wise, I am currently working on Large Language Models, especially on its reasoning ability and different properties. I am also broadly interested in the domain of automatic scientific discovery, robotics, reinforcement learning and human-AI interaction.&lt;/p&gt;&#xA;&lt;p&gt;I work closely with &lt;a href=&#34;https://vsonicv.github.io/&#34;&gt;Xin Qiu&lt;/a&gt;, &lt;a href=&#34;https://www.cs.utexas.edu/~risto/&#34;&gt;Prof. Risto Miikkulainen&lt;/a&gt; and other amazing folks from &lt;a href=&#34;https://www.cognizant.com/us/en/services/ai/ai-lab&#34;&gt;Cognizant AI Lab&lt;/a&gt; on various research topcis related to LLM, evolution algorithms and the sciences behind. I also worked with &lt;a href=&#34;https://diluo28.github.io/diluo.github.io/&#34;&gt;Prof. Di Luo&lt;/a&gt; on &lt;em&gt;LLM for Science&lt;/em&gt;.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

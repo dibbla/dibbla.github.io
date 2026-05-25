@@ -1,0 +1,9 @@
+{{- /* Render hook for code fences. Converts mermaid blocks into <div class="mermaid"> */ -}}
+{{- $class := (index .Attributes "class") | default "" -}}
+{{- $isMermaid := in $class "language-mermaid" -}}
+{{- if $isMermaid -}}
+<div class="mermaid">{{ .Inner | safeHTML }}</div>
+{{- else -}}
+{{- /* Defer to default if not mermaid by just emitting original markup wrapped */ -}}
+<pre><code class="{{ $class }}">{{ .Inner | htmlEscape }}</code></pre>
+{{- end -}}

@@ -1,18 +1,40 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-  <sitemap>
-    <loc>http://localhost:1313/en/sitemap.xml</loc>
-    
-      <lastmod>2025-04-09T16:10:07-07:00</lastmod>
-    
-  </sitemap>
-  
-  <sitemap>
-    <loc>http://localhost:1313/zh/sitemap.xml</loc>
-    
-      <lastmod>2025-04-01T16:54:43-07:00</lastmod>
-    
-  </sitemap>
-  
-</sitemapindex>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://localhost:1313/posts/matrices/</loc>
+    <lastmod>2025-11-21T19:38:33-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/</loc>
+    <lastmod>2024-02-02T04:14:54-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+    <lastmod>2026-05-21T00:19:20-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/matrices/automated_science/</loc>
+    <lastmod>2026-05-21T00:19:20-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/matrices/flow_matching_views/</loc>
+    <lastmod>2026-01-23T10:35:56-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/matrices/llm_rft/</loc>
+    <lastmod>2025-12-26T19:37:13-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/ramble/</loc>
+    <lastmod>2025-11-21T19:54:52-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/ramble/%E6%B4%BE%E5%85%8B%E5%B8%82%E5%9C%BA%E6%97%81%E7%9A%84%E4%B8%80%E5%AE%B6%E5%A5%BD%E9%85%92%E5%90%A7.zh/</loc>
+    <lastmod>2025-04-01T16:54:43-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/about/</loc>
+    <lastmod>2026-04-24T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/archive/</loc>
+  </url><url>
+    <loc>http://localhost:1313/categories/</loc>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+  </url><url>
+    <loc>http://localhost:1313/yourdisqusshortname/</loc>
+  </url>
+</urlset>

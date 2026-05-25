@@ -1,0 +1,126 @@
+{{- define "feathericon" -}}
+  {{- if eq .Icon "sun" -}}
+    <svg class="feather" viewBox="0 0 24 24" fill="none" stroke="#232333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  {{- else if eq .Icon "moon" -}}
+    <svg class="feather" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  {{- else -}}
+    <!-- Fallback for other icons - use sprite method -->
+    {{- $featherURL := "https://unpkg.com/feather-icons@4.29.2/dist/feather-sprite.svg" -}}
+    {{- if not (.UseCDN | default false) -}}
+      {{- $svgResource := resources.Get "svg/feather-sprite.svg" -}}
+      {{- if $svgResource -}}
+        {{- $featherURL = ($svgResource | fingerprint).RelPermalink -}}
+      {{- else -}}
+        {{- $featherURL = (absURL "svg/feather-sprite.svg") -}}
+      {{- end -}}
+    {{- end -}}
+    <svg class="feather">
+       <use href="{{ printf "%s#%s" $featherURL .Icon }}" />
+    </svg>
+  {{- end -}}
+{{- end -}}
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="main">
+      <a href="{{ absLangURL "/" }}">{{ .Site.Title }}</a>
+    </div>
+    <nav class="site-nav">
+      {{ range .Site.Menus.main }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+      {{ end }}
+      {{ if eq .Site.Params.mode "toggle" -}}
+      <button id="dark-mode-toggle" class="nav-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" type="button">{{template "feathericon" (dict "UseCDN" .Site.Params.useCDN "Icon" "sun") }}</button>
+      <script src="{{ absURL "js/themetoggle.js" }}"></script>
+      {{ end }}
+    </nav>
+  </div>
+</header>
+
+{{/* Mermaid support: load early in head for faster init */}}
+{{ $useCDN := .Site.Params.useCDN | default false }}
+{{ if $useCDN }}
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+{{ else }}
+  {{ $mermaid := resources.Get "js/mermaid.min.js" }}
+  {{ if $mermaid }}
+    {{ $mermaid = $mermaid | fingerprint }}
+    <script defer src="{{ $mermaid.RelPermalink }}"></script>
+  {{ else }}
+    <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  {{ end }}
+{{ end }}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (!window.mermaid) return;
+    var selectors = [
+      'pre > code.language-mermaid',
+      'pre > code[class*="language-mermaid"]',
+      'div.highlight pre > code[class*="language-mermaid"]',
+      'div.highlight > pre > code[data-lang="mermaid"]',
+      'div.highlight.language-mermaid'
+    ];
+    var nodes = [];
+    selectors.forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(n){ nodes.push(n); });
+    });
+    // Heuristic: also consider code blocks with no class that look like mermaid syntax
+    document.querySelectorAll('pre > code:not([class])').forEach(function(n){
+      var t = (n.textContent || '').trim().toLowerCase();
+      if (t.startsWith('graph ') || t.startsWith('sequence') || t.startsWith('classdiagram') || t.startsWith('state') || t.startsWith('gantt') || t.startsWith('journey') || t.startsWith('pie')) {
+        nodes.push(n);
+      }
+    });
+    nodes = Array.from(new Set(nodes));
+    function decodeHTMLEntities(s){
+      var e = document.createElement('textarea');
+      e.innerHTML = s;
+      return e.value;
+    }
+    nodes.forEach(function(code) {
+      var isWrapper = code.classList && code.classList.contains('highlight');
+      var raw = code.textContent || '';
+      var text = decodeHTMLEntities(raw);
+      var container = isWrapper ? code : (code.closest('pre') || code);
+      var div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = text.trim();
+      container.replaceWith(div);
+    });
+    try {
+      window.mermaid.initialize({ 
+        startOnLoad: true, 
+        securityLevel: 'loose',
+        themeCSS: '.mermaid svg{width:100%!important;height:auto!important;max-width:100%!important} .mermaid text,.mermaid .label{font-size:20px!important}',
+        themeVariables: { fontSize: '20px' },
+        flowchart: { useMaxWidth: true },
+        sequence: { useMaxWidth: true }
+      });
+    } catch (e) {
+      console.error('Mermaid init failed:', e);
+    }
+  });
+</script>
+<style>
+/* Force Mermaid diagrams to scale to container */
+.content .mermaid svg,
+.mermaid svg[width][height],
+svg[id^="m"][width][height][viewBox]{
+  width:100% !important;
+  height:auto !important;
+  max-width:100% !important;
+}
+.content .mermaid{font-size:18px}
+</style>
