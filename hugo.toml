@@ -3,10 +3,6 @@ languageCode = "en-us"
 title = "dibbla.space"
 theme="poinciana"
 copyright = "by Dibbla with ❤"
-# Code Highlight
-pygmentsstyle = "monokai"
-pygmentscodefences = true
-pygmentscodefencesguesssyntax = true
 
 [taxonomies]
 	tag = "tags"

@@ -49,6 +49,13 @@
   </div>
 </header>
 
+{{/* Copy-to-clipboard button for code blocks */}}
+{{ $copycode := resources.Get "js/copycode.js" }}
+{{ if $copycode }}
+  {{ $copycode = $copycode | fingerprint }}
+  <script defer src="{{ $copycode.RelPermalink }}"></script>
+{{ end }}
+
 {{/* Mermaid support: load early in head for faster init */}}
 {{ $useCDN := .Site.Params.useCDN | default false }}
 {{ if $useCDN }}

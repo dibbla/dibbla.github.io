@@ -144,6 +144,73 @@ table tr:nth-child(even) {
 }
 /* Language badges inherit from main.css - no duplicates needed */
 
+/* Code block card in dark mode */
+.code-block {
+  border-color: var(--color-code-border-dark, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.code-block__header {
+  background-color: var(--color-background-toc-dark, #272822);
+  border-bottom-color: var(--color-code-border-dark, rgba(255, 255, 255, 0.1));
+}
+
+.code-block__lang,
+.code-block__copy {
+  color: var(--color-text-muted-dark, #dddddd);
+}
+
+.code-block__copy:hover,
+.code-block__copy:focus-visible {
+  color: var(--color-primary-dark, #50fa7b);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.code-block__copy.is-copied {
+  color: var(--color-primary-dark, #50fa7b);
+}
+
+/* Chroma token colors (dark) - the site's dark accents (#50fa7b green,
+   #0066ff border) were already drawn from Dracula, so reuse its palette. */
+.chroma .k, .chroma .kc, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .o, .chroma .ow,
+.chroma .nt, .chroma .cp, .chroma .cpf {
+  color: #ff79c6;
+}
+
+.chroma .kd, .chroma .kt, .chroma .nb, .chroma .bp, .chroma .nl, .chroma .nv,
+.chroma .vc, .chroma .vg, .chroma .vi {
+  color: #8be9fd;
+  font-style: italic;
+}
+
+.chroma .na, .chroma .nc, .chroma .nf {
+  color: var(--color-primary-dark, #50fa7b);
+}
+
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2,
+.chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss {
+  color: #f1fa8c;
+}
+
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo {
+  color: #bd93f9;
+}
+
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs {
+  color: #6272a4;
+}
+
+.chroma .p {
+  color: var(--color-text-dark, #ffffff);
+  opacity: 0.75;
+}
+
+.chroma .gd { color: #ff5555; }
+.chroma .gi { color: var(--color-primary-dark, #50fa7b); font-weight: bold; }
+.chroma .ge { text-decoration: underline; }
+.chroma .gh, .chroma .gu { font-weight: bold; }
+.chroma .go { color: #44475a; }
+
 /* Callouts in dark mode */
 .callout {
   background-color: var(--color-background-pre-dark, #272822);

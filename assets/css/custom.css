@@ -570,6 +570,32 @@ h2, h3, h4, h5, h6 {
 	border-radius: 4px;
 }
 
+/* The theme's global `svg { max-width: 1rem; max-height: 1rem }` rule (for
+   nav/UI icons) also clamps any SVG inlined via the inlinesvg shortcode
+   down to a 16px dot. Reset sizing inside its .content-svg wrapper only —
+   NOT all of .post-content, which would also clobber inline KaTeX SVGs
+   (e.g. \sqrt) that must stay small and inline. Mirrors the .katex svg
+   override just above, scoped instead to content diagrams. */
+.content-svg {
+	/* Cap and center — otherwise it stretches edge-to-edge across the full
+	   text column, much larger/more dominant than the .diagram kit's
+	   content-sized boxes elsewhere on the site. overflow-x is a safety net
+	   in case some browser doesn't scale the SVG down on very narrow
+	   viewports; it should never actually need to scroll. */
+	max-width: 680px;
+	margin: 1.5em auto;
+	overflow-x: auto;
+}
+.content-svg svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: 100%;
+	max-height: none;
+	max-inline-size: 100%;
+	max-block-size: none;
+}
+
 /* Pagination — Prev/Next row under paginated section lists.
    The theme partial emits an empty <span> on whichever side has no
    target, so flexbox with space-between keeps "Next →" anchored right
