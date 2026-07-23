@@ -140,7 +140,7 @@ parts.append('</svg>\n')
 
 out_path = os.path.join(
     os.path.dirname(__file__),
-    'content', 'posts', 'matrices', 'fast_subconcious', 'cover.svg',
+    'content', 'posts', 'matrices', 'fast_subconscious', 'cover.svg',
 )
 with open(out_path, 'w', encoding='utf-8') as f:
     f.write('\n'.join(parts))
