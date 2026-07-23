@@ -1,7 +1,7 @@
 +++
 date = '2026-07-21T23:40:58-07:00'
 lastmod = '2026-07-23T01:02:17-07:00'
-draft = true
+draft = false
 title = 'Faster fuzzy minds'
 author = 'Yinggan'
 +++
