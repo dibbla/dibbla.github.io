@@ -634,3 +634,34 @@ h2, h3, h4, h5, h6 {
 	border-color: var(--color-primary, #dc143c);
 	color: var(--color-primary, #dc143c);
 }
+
+/* Print stylesheet — strips site chrome so "print to PDF" produces a
+   clean, article-like document. Used to generate the citation_pdf_url
+   companion PDF for posts (see header.html), but applies to any print. */
+@media print {
+	@page { margin: 0.75in; }
+
+	.site-header,
+	.toc-wrapper,
+	.toc,
+	footer,
+	.code-block__copy,
+	.draft-label,
+	.post-tags { display: none !important; }
+
+	body { background: #fff !important; color: #000 !important; }
+	/* Keep the normal content-column cap — do NOT stretch to 100%, or wide
+	   images/figures render at the full (wider-than-page) print viewport
+	   and get clipped instead of scaled down. Only drop the TOC-related
+	   centering offset. */
+	.content { max-width: var(--content-max-width, 800px) !important; margin: 0 auto !important; padding: 0 !important; }
+	.page .post-content { transform: none !important; max-width: var(--content-max-width, 800px) !important; }
+	.page .post-header { padding-left: 0 !important; }
+	.page .post-header .title, .page .post-header .meta { padding-left: 0 !important; }
+
+	img, svg, figure { max-width: 100% !important; height: auto !important; }
+
+	a { color: inherit !important; text-decoration: underline; }
+	pre, .code-block { break-inside: avoid; }
+	* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

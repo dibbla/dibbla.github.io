@@ -4,6 +4,8 @@ lastmod = '2026-07-23T01:02:17-07:00'
 draft = false
 title = 'Faster fuzzy minds'
 author = 'Yinggan'
+cite = true
+citeAuthor = 'Xu, Yinggan'
 +++
 
 I have been thinking about looped transformers and latent reasoning ever since working the [PhySense](https://arxiv.org/abs/2505.24823) paper, where the model might exhibit fuzzy behaviors all expressed in certain float point numbers instead of readable text. It is hard to say if such reasoning mechanism / test time scaling is more human or less human.
@@ -187,3 +189,30 @@ There's plenty left undone, and I'd genuinely like help with it:
 - Adaptive recurrent depth. Per-request variable iteration count fights the fixed KV pool (see above); if you have ideas for a KV layout that tolerates it, I want to hear them.
 - Exact early exit for non-converging models. Ouro's readout-selector approach is correct but saves nothing — a real speedup here needs someone who knows the ACT/PonderNet literature better than I do.
 - Benchmarks against a real engine. I only have mini-sglang numbers; if someone ports this to vLLM or full SGLang, I'd love to see how the story changes at production scale.
+
+## Citation
+
+If you found this useful, please cite it as:
+
+```bibtex
+@article{xu2026fastsubconscious,
+  title   = "Faster fuzzy minds",
+  author  = "Xu, Yinggan",
+  journal = "dibbla.space",
+  year    = "2026",
+  url     = "https://dibbla.space/posts/matrices/fast_subconscious/"
+}
+```
+
+## References
+
+- PhySense — [arXiv:2505.24823](https://arxiv.org/abs/2505.24823)
+- LOTUS — [arXiv:2606.31779](https://arxiv.org/abs/2606.31779)
+- Loopie — [arXiv:2607.16051](https://arxiv.org/abs/2607.16051)
+- COCONUT — [arXiv:2412.06769](https://arxiv.org/abs/2412.06769)
+- CODI — [arXiv:2502.21074](https://arxiv.org/abs/2502.21074)
+- Ouro — [arXiv:2510.25741](https://arxiv.org/abs/2510.25741)
+- Huginn — [arXiv:2502.05171](https://arxiv.org/abs/2502.05171)
+- PCCoT — [arXiv:2506.18582](https://arxiv.org/abs/2506.18582)
+- KaVa — [arXiv:2510.02312v2](https://arxiv.org/abs/2510.02312v2)
+- SIM-CoT — [arXiv:2509.20317](https://arxiv.org/abs/2509.20317)

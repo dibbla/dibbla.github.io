@@ -22,6 +22,25 @@
 
 	{{- template "_internal/opengraph.html" . -}}
 	{{- template "_internal/twitter_cards.html" . -}}
+	{{- /* Highwire Press (Google Scholar) citation meta tags — opt-in per
+	       page via `cite = true` in front matter, since these only make
+	       sense on citable content, not every page on the site.
+	       `citeAuthor` overrides `author` when a "Last, First" form is
+	       needed (Scholar's documented format); falls back to `author`. */ -}}
+	{{- if .Params.cite -}}
+	{{- $citeAuthor := cond (isset .Params "citeauthor") .Params.citeauthor .Params.author -}}
+	<meta name="citation_title" content="{{ .Title }}">
+	<meta name="citation_author" content="{{ $citeAuthor }}">
+	<meta name="citation_publication_date" content="{{ .Date.Format "2006/01/02" }}">
+	<meta name="citation_online_date" content="{{ .Date.Format "2006/01/02" }}">
+	<meta name="citation_abstract_html_url" content="{{ .Permalink }}">
+	<meta name="citation_fulltext_html_url" content="{{ .Permalink }}">
+	{{- /* Google Scholar's own guidance says it works best with a PDF —
+	       if the post bundle includes one, point citation_pdf_url at it. */ -}}
+	{{- with $.Resources.GetMatch "*.pdf" -}}
+	<meta name="citation_pdf_url" content="{{ .Permalink }}">
+	{{- end -}}
+	{{- end -}}
 	{{- if isset .Site.Params "social" -}}
 	  {{- range $index, $key := .Site.Params.Social -}}
 	    {{- if hasPrefix $key.icon "simple:" -}}
