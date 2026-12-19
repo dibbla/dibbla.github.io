@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="100%" style="max-width:640px" role="img" aria-label="A 2 by 2 taxonomy of latent-step mechanisms. Columns: input is a token id, or a continuous vector. Rows: append-only and fixed-shape stays intact, or a structural invariant is broken. Discrete CoT (token id, intact) is the plain baseline. Feedback latent CoT, kind=feedback (vector, intact): COCONUT, CODI, Soft Thinking. Recurrent-depth (token id, broken), no current kind: Huginn, Loopie, Ouro. Looped-latent, kind=looped (vector, broken): LOTUS, PCCoT, KaVa.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" width="100%" style="max-width:640px" role="img" aria-label="A 2 by 2 taxonomy of latent-step mechanisms. Columns: input is a token id, or a continuous vector. Rows: append-only and fixed-shape stays intact, or a structural invariant is broken. Discrete CoT (token id, intact) is the plain baseline. Feedback latent CoT, kind=feedback (vector, intact): COCONUT, CODI, Soft Thinking. Recurrent-depth (token id, broken), no current kind: Huginn, Loopie, Ouro. Looped-latent, kind=looped (vector, broken): LOTUS, PCCoT, KaVa.">
 
 <style>
   .tg-card-plain   { fill: var(--diag-node-bg); stroke: var(--diag-node-border); }
   .tg-card-primary { fill: var(--diag-node-primary-bg); stroke: var(--diag-node-primary-border); }
   .tg-card-muted   { fill: var(--diag-node-muted-bg); stroke: var(--diag-node-border); stroke-dasharray: 5 4; }
-  .tg-title    { font: 600 15px var(--font-sans, sans-serif); fill: var(--diag-node-text); }
-  .tg-sub      { font: italic 12px var(--font-sans, sans-serif); fill: var(--diag-node-sub); }
+  .tg-title    { font: 600 17.5px var(--font-serif, serif); fill: var(--diag-node-text); }
+  .tg-sub      { font: italic 14.5px var(--font-serif, serif); fill: var(--diag-node-sub); }
   .tg-sub-mono { font: 12px var(--font-mono, monospace); fill: var(--diag-node-primary-border); }
-  .tg-body     { font: 12.5px var(--font-sans, sans-serif); fill: var(--diag-node-sub); }
-  .tg-axis     { font: 600 11.5px var(--font-sans, sans-serif); fill: var(--diag-caption); letter-spacing: 0.02em; }
+  .tg-body     { font: 15px var(--font-serif, serif); fill: var(--diag-node-sub); }
+  .tg-axis     { font: italic 14.5px var(--font-serif, serif); fill: var(--diag-caption); }
 </style>
 
 <text x="249.5" y="20.0" class="tg-axis" text-anchor="middle">input: a token id</text>
 <text x="512.5" y="20.0" class="tg-axis" text-anchor="middle">input: a continuous vector</text>
-<text class="tg-axis" text-anchor="end"><tspan x="110.0" y="97.5">append-only +</tspan><tspan x="110.0" y="112.5">fixed-shape</tspan></text>
-<text class="tg-axis" text-anchor="end"><tspan x="110.0" y="227.5">breaks a structural</tspan><tspan x="110.0" y="242.5">invariant</tspan></text>
-<rect x="124.0" y="42.0" width="251.0" height="118.0" rx="10" stroke-width="1.5" class="tg-card-plain"/>
-<text x="140.0" y="69.0" class="tg-title">Discrete CoT</text>
-<text x="140.0" y="88.0" class="tg-sub">baseline</text>
-<text x="140.0" y="111.0" class="tg-body">normal LLMs – token in, token out</text>
-<text x="140.0" y="128.0" class="tg-body">→ the fast path; breaks nothing</text>
-<rect x="387.0" y="42.0" width="251.0" height="118.0" rx="10" stroke-width="1.5" class="tg-card-primary"/>
-<text x="403.0" y="69.0" class="tg-title">Feedback latent CoT</text>
-<text x="403.0" y="88.0" class="tg-sub-mono">kind="feedback"</text>
-<text x="403.0" y="111.0" class="tg-body">COCONUT, CODI, Soft Thinking</text>
-<text x="403.0" y="128.0" class="tg-body">hidden state fed back as input</text>
-<text x="403.0" y="145.0" class="tg-body">still 1 slot/step, 1-query shape</text>
-<rect x="124.0" y="172.0" width="251.0" height="118.0" rx="10" stroke-width="1.5" class="tg-card-muted"/>
-<text x="140.0" y="199.0" class="tg-title">Recurrent-depth</text>
-<text x="140.0" y="218.0" class="tg-sub">no current kind</text>
-<text x="140.0" y="241.0" class="tg-body">Huginn, Loopie, Ouro</text>
-<text x="140.0" y="258.0" class="tg-body">loops the layer stack R× per token</text>
-<text x="140.0" y="275.0" class="tg-body">input stays a normal token id</text>
-<rect x="387.0" y="172.0" width="251.0" height="118.0" rx="10" stroke-width="1.5" class="tg-card-primary"/>
-<text x="403.0" y="199.0" class="tg-title">Looped-latent</text>
-<text x="403.0" y="218.0" class="tg-sub-mono">kind="looped"</text>
-<text x="403.0" y="241.0" class="tg-body">LOTUS (also PCCoT, KaVa)</text>
-<text x="403.0" y="258.0" class="tg-body">fixed block re-forwarded R× in place</text>
-<text x="403.0" y="275.0" class="tg-body">prefix KV computed once, frozen</text>
+<text class="tg-axis" text-anchor="end"><tspan x="110.0" y="100.5">append-only +</tspan><tspan x="110.0" y="117.5">fixed-shape</tspan></text>
+<text class="tg-axis" text-anchor="end"><tspan x="110.0" y="238.5">breaks a structural</tspan><tspan x="110.0" y="255.5">invariant</tspan></text>
+<rect x="124.0" y="42.0" width="251.0" height="126.0" rx="10" stroke-width="1.5" class="tg-card-plain"/>
+<text x="140.0" y="70.0" class="tg-title">Discrete CoT</text>
+<text x="140.0" y="90.0" class="tg-sub">baseline</text>
+<text x="140.0" y="114.0" class="tg-body">normal LLMs – token in, token out</text>
+<text x="140.0" y="133.0" class="tg-body">the fast path; breaks nothing</text>
+<rect x="387.0" y="42.0" width="251.0" height="126.0" rx="10" stroke-width="1.5" class="tg-card-primary"/>
+<text x="403.0" y="70.0" class="tg-title">Feedback latent CoT</text>
+<text x="403.0" y="90.0" class="tg-sub-mono">kind="feedback"</text>
+<text x="403.0" y="114.0" class="tg-body">COCONUT, CODI, Soft Thinking</text>
+<text x="403.0" y="133.0" class="tg-body">hidden state fed back as input</text>
+<text x="403.0" y="152.0" class="tg-body">still 1 slot/step, 1-query shape</text>
+<rect x="124.0" y="180.0" width="251.0" height="126.0" rx="10" stroke-width="1.5" class="tg-card-muted"/>
+<text x="140.0" y="208.0" class="tg-title">Recurrent-depth</text>
+<text x="140.0" y="228.0" class="tg-sub">no current kind</text>
+<text x="140.0" y="252.0" class="tg-body">Huginn, Loopie, Ouro</text>
+<text x="140.0" y="271.0" class="tg-body">loops the layer stack R× per token</text>
+<text x="140.0" y="290.0" class="tg-body">input stays a normal token id</text>
+<rect x="387.0" y="180.0" width="251.0" height="126.0" rx="10" stroke-width="1.5" class="tg-card-primary"/>
+<text x="403.0" y="208.0" class="tg-title">Looped-latent</text>
+<text x="403.0" y="228.0" class="tg-sub-mono">kind="looped"</text>
+<text x="403.0" y="252.0" class="tg-body">LOTUS (also PCCoT, KaVa)</text>
+<text x="403.0" y="271.0" class="tg-body">fixed block re-forwarded R× in place</text>
+<text x="403.0" y="290.0" class="tg-body">prefix KV computed once, frozen</text>
 </svg>

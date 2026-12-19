@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<html>
+{{- /* Page language: front-matter `lang` wins; otherwise a `*.zh.md` file
+       is Chinese; otherwise the site language. Lets CSS (:lang) size CJK
+       text properly and lets browsers pick Chinese glyphs/line breaking. */ -}}
+{{- $lang := site.LanguageCode | default "en" -}}
+{{- with .File }}{{ if strings.HasSuffix .BaseFileName ".zh" }}{{ $lang = "zh-Hans" }}{{ end }}{{ end -}}
+{{- with .Params.lang }}{{ $lang = . }}{{ end }}
+<html lang="{{ $lang }}">
         {{- partial "header.html" . -}}
         <body class="{{ .Kind }} {{ .Type }}">
                 <div class="site-wrapper">
@@ -9,5 +15,15 @@
                     </div>
                     {{- partial "footer.html" . -}}
                 </div>
+        <script>
+                /* Back/forward navigation restores the page from cache with the
+                   clicked link still focused, so it keeps looking hovered.
+                   Drop that stale focus when the page is restored. */
+                window.addEventListener('pageshow', function (e) {
+                  if (e.persisted && document.activeElement && document.activeElement !== document.body) {
+                    document.activeElement.blur();
+                  }
+                });
+                </script>
         </body>
 </html>

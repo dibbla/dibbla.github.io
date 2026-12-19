@@ -46,7 +46,7 @@
 	color: inherit;
 	transition: padding-left .15s ease;
 }
-.posts-list-link:hover, .posts-list-link:focus { padding-left: .75rem; }
+.posts-list-link:hover, .posts-list-link:focus-visible { padding-left: .75rem; }
 .posts-list-date {
 	font-size: .95rem;
 	opacity: .7;
@@ -61,7 +61,7 @@
 	transition: color .15s ease;
 }
 .posts-list-link:hover .posts-list-title,
-.posts-list-link:focus .posts-list-title { color: var(--color-primary, #dc143c); }
+.posts-list-link:focus-visible .posts-list-title { color: var(--color-primary, #dc143c); }
 @media (max-width: 600px) {
 	.posts-list-link { grid-template-columns: 1fr; gap: .2rem; padding: .85rem .25rem; }
 	.posts-list-title { font-size: 1.05rem; }
@@ -476,8 +476,8 @@ h2, h3, h4, h5, h6 {
 		background: none;        /* dark.css paints .toc otherwise */
 		border: none;
 		text-align: left;
-		font-size: 0.8rem;
-		line-height: 1.4;
+		font-size: 0.95rem;
+		line-height: 1.35;
 		opacity: 1;
 		visibility: visible;
 		transition: opacity .18s ease-in-out, visibility 0s linear 0s;
@@ -515,6 +515,7 @@ h2, h3, h4, h5, h6 {
 	.toc-wrapper .toc nav > ul > li:not(:has(> a)) > ul { margin-top: 0; padding-left: 0.75rem; }
 
 	.toc-wrapper .toc a {
+		font-size: 0.95rem;   /* serif UI: Crimson Pro needs ~15px to read */
 		display: inline;
 		color: var(--toc-link);
 		border-bottom: none;
@@ -522,7 +523,7 @@ h2, h3, h4, h5, h6 {
 		transition: color .2s ease-in-out;
 	}
 	.toc-wrapper .toc nav > ul > li > ul a {
-		font-size: 0.74rem;
+		font-size: 0.85rem;
 		color: var(--toc-link-sub);
 	}
 	.toc-wrapper .toc a:hover,
@@ -596,8 +597,8 @@ h2, h3, h4, h5, h6 {
 
 /* Pagination — Prev/Next row under paginated section lists.
    The theme partial emits an empty <span> on whichever side has no
-   target, so flexbox with space-between keeps "Next →" anchored right
-   on page 1 and "← Prev" anchored left on the last page. */
+   target, so flexbox with space-between keeps "Next page" anchored right
+   on page 1 and "Previous page" anchored left on the last page. */
 .pagination,
 .content ul.pagination {
 	list-style: none;
@@ -662,4 +663,114 @@ h2, h3, h4, h5, h6 {
 	a { color: inherit !important; text-decoration: underline; }
 	pre, .code-block { break-inside: avoid; }
 	* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ============================================================
+   Wayfinding: category link in the post meta line, and the
+   end-of-post older/newer + back-to-category footer (single.html,
+   section/posts.html). Quiet sans UI, like the TOC.
+   ============================================================ */
+/* Category link in the meta line under the post title. */
+.page .meta .post-category {
+	font-size: 0.9em;    /* same as the date (<time> is 0.9em of .meta) */
+	color: var(--color-text-muted, #737373);
+	border-bottom: none;
+	text-decoration: none;
+	transition: color .15s ease;
+}
+.page .meta .post-category:hover,
+.page .meta .post-category:focus-visible {
+	color: var(--color-primary, #dc143c);
+	border-bottom: none;
+}
+
+.post-footer-nav {
+	display: block;      /* theme styles every <nav> as flex with a 1rem gap */
+	font-family: var(--font-sans, sans-serif);
+	margin: 3rem 0 1rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid rgba(35, 35, 51, 0.1);
+}
+.post-footer-nav__pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem;
+	margin-bottom: 1.25rem;
+}
+.post-footer-nav__link {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	color: inherit;
+	border-bottom: none !important;
+	text-decoration: none;
+}
+.post-footer-nav__link--newer { text-align: right; }
+.post-footer-nav__label {
+	font-size: 0.95rem;
+	font-style: italic;
+	color: var(--color-text-meta, #999);
+}
+.post-footer-nav__title {
+	font-family: var(--font-serif, serif);
+	font-size: 1.15rem;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--color-text, #232333);
+	transition: color .15s ease;
+}
+.post-footer-nav__link:hover .post-footer-nav__title,
+.post-footer-nav__link:focus-visible .post-footer-nav__title {
+	color: var(--color-primary, #dc143c);
+}
+.post-content .post-footer-nav__back {   /* beat .post-content a */
+	font-size: 1rem;
+	color: var(--color-text-muted, #737373);
+	border-bottom: none !important;
+	text-decoration: none;
+}
+.post-content .post-footer-nav__back:hover,
+.post-content .post-footer-nav__back:focus-visible { color: var(--color-primary, #dc143c); }
+@media (max-width: 600px) {
+	.post-footer-nav__pair { grid-template-columns: 1fr; }
+	.post-footer-nav__link--newer { text-align: left; }
+}
+@media (prefers-color-scheme: dark) {
+	.post-footer-nav { border-top-color: rgba(255, 255, 255, 0.15); }
+	.post-footer-nav__title { color: #ffffff; }
+	.page .meta .post-category, .post-content .post-footer-nav__back { color: #cfcfcf; }
+}
+@media print {
+	.post-footer-nav { display: none !important; }
+}
+
+/* List pages: the theme nudges .section .content 20px right (a leftover
+   balance for its old in-flow TOC), which left /posts/, category and
+   archive pages visibly off-centre. Centre them again. */
+@media screen and (min-width: 60em) {
+	.section .content { left: 0; }
+}
+
+/* /posts/ category rows (section/posts.html): count column + title and
+   one-line description, reusing the .posts-list row styles. */
+.category-list__text { display: flex; flex-direction: column; gap: 0.2rem; }
+.category-list__desc {
+	font-size: 0.95rem;
+	color: var(--color-text-muted, #737373);
+	line-height: 1.45;
+}
+
+/* Footnote back-links: Hugo/Goldmark emits a "↩︎" glyph that can't be
+   configured; show the word "back" instead (no arrow glyphs in site UI). */
+.footnote-backref {
+	font-size: 0;
+	border-bottom: none;
+	text-decoration: none;
+}
+.footnote-backref::after {
+	content: "back";
+	font-family: var(--font-sans, sans-serif);
+	font-size: 0.75rem;
+	letter-spacing: 0.02em;
+	margin-left: 0.3em;
 }

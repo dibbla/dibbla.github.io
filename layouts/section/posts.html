@@ -1,19 +1,27 @@
 {{ define "main" }}
 <main class="list posts-list-page">
-  {{/* Top-level /posts/: if this section has child sections, show them as category cards */}}
+  {{/* Top-level /posts/: list the categories as full-width rows, styled
+       like the per-category post list (header + bordered rows), so the page
+       reads as a balanced column instead of short left-aligned blocks. */}}
   {{ if gt (len .Sections) 0 }}
-    {{ range .Sections }}
-    <section class="list-item">
-      <h1 class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
-      {{ with .Description }}
-        <p>{{ . }}</p>
-      {{ else }}
-        {{ with .Content }}<p>{{ . | plainify | truncate 150 }}</p>{{ end }}
+    <header class="title">
+      <h1>All posts</h1>
+    </header>
+    <ul class="posts-list category-list">
+      {{ range .Sections }}
+      {{ $n := len (where .RegularPages "Params.hidden" "ne" true) }}
+      <li class="posts-list-item">
+        <a class="posts-list-link" href="{{ .RelPermalink }}">
+          <span class="posts-list-date">{{ $n }} {{ cond (eq $n 1) "post" "posts" }}</span>
+          <div class="category-list__text">
+            <h2 class="posts-list-title">{{ .Title }}</h2>
+            {{ with .Description }}<span class="category-list__desc">{{ . }}</span>
+            {{ else }}{{ with .Content }}<span class="category-list__desc">{{ . | plainify | truncate 150 }}</span>{{ end }}{{ end }}
+          </div>
+        </a>
+      </li>
       {{ end }}
-      <a class="readmore" href="{{ .RelPermalink }}">Explore ⟶</a>
-    </section>
-    <br>
-    {{ end }}
+    </ul>
   {{ else }}
     {{/* Nested section: title-only list of posts */}}
     <header class="title">
@@ -28,7 +36,7 @@
         <a class="posts-list-link" href="{{ .RelPermalink }}">
           <time class="posts-list-date">{{ dateFormat ":date_medium" .Date }}</time>
           <h2 class="posts-list-title">
-            {{ .Title }}{{ if .Draft }} <span class="draft-label">DRAFT</span>{{ end }}
+            {{ .Title }}{{ if .Draft }} <span class="draft-label">draft</span>{{ end }}
           </h2>
         </a>
       </li>

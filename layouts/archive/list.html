@@ -10,7 +10,7 @@
   <section class="list-item archive-item">
     <div class="archive-row">
       <time class="archive-date">{{ dateFormat ":date_medium" .Date }}</time>
-      <h1 class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <span class="draft-label">DRAFT</span>{{ end }}</h1>
+      <h1 class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <span class="draft-label">draft</span>{{ end }}</h1>
     </div>
   </section>
   {{ end }}
