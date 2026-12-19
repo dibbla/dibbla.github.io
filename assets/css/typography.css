@@ -1,0 +1,131 @@
+/* ============================================================
+   Site typography (look modelled on the thinkingmachines.ai blog).
+
+   The reference uses two commercial fonts that we may not redistribute:
+     Iowan Old Style  (serif: titles, headings, body)
+     GT America       (sans: nav, TOC, captions, dates)
+   We self-host free OFL fonts instead, so every platform
+   (Windows / macOS / iOS / Android) renders the same files:
+     Crimson Pro  — refined old-style (Garalde) book serif, variable
+                    weight. Small x-height, hence the larger reading size.
+     Public Sans  — neutral grotesque for UI chrome
+   Files + licences: static/fonts/{crimson-pro,public-sans}/ (OFL.txt).
+   Only latin + latin-ext subsets are shipped; CJK text falls back to
+   the reader's system fonts.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/crimson-pro/crimson-pro-var-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/crimson-pro/crimson-pro-var-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/crimson-pro/crimson-pro-var-normal-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/crimson-pro/crimson-pro-var-normal-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/public-sans/public-sans-var-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/public-sans/public-sans-var-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/public-sans/public-sans-var-normal-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/public-sans/public-sans-var-normal-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+	--font-serif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+	--font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	/* main.css applies --font-family-base to html/body; everything inherits. */
+	--font-family-base: var(--font-serif);
+}
+
+/* Reading size: Crimson Pro has a small x-height, so article text is
+   set at 19.5px (reads like ~17px in a typical serif).
+   The page base stays 16px, so rem-sized things keep their size: nav,
+   TOC, and headings (main.css: title 2rem, h2 1.5rem, h3 1.3rem). */
+.page article {
+	font-size: 19.5px;
+}
+/* Keep the heading hierarchy clear against the larger body text
+   (main.css: h2 1.5rem = 24px, h3 1.3rem ≈ 21px — too close to 19.5px). */
+.page article .body h2 { font-size: 1.75rem; }   /* 28px */
+.page article .body h3 { font-size: 1.4rem; }    /* 22.4px */
+/* The author/date line sizes in em, so it would grow with the article;
+   pin it back to its original size. */
+.page article .meta { font-size: 0.9rem; }
+/* Code: main.css sizes it in em (0.85em), so it would grow with the
+   19.5px article text. Roboto Mono also has a much taller x-height than
+   Crimson Pro, so it looks bigger still. Block code goes back to its
+   original 13.6px; inline code is shrunk so its lowercase matches the
+   surrounding serif's. */
+/* Size the <pre> itself (not just the inner <code>), otherwise the pre's
+   19.5px line box keeps the code lines spaced ~31px apart. */
+.page article pre { font-size: 0.85rem; line-height: 1.6; }   /* 13.6px */
+.page article pre code { font-size: 1em; }
+.page article :not(pre) > code { font-size: 0.75em; }
+
+/* UI chrome in the sans, as in the reference. */
+.site-header,
+.site-nav,
+footer,
+.meta,
+.toc,
+.post-tags,
+.tags,
+figcaption,
+.diagram__caption,
+.posts-list-date,
+.archive-date,
+.tag-count,
+.pagination,
+.readmore,
+.draft-label {
+	font-family: var(--font-sans);
+}

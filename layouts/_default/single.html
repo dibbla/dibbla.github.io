@@ -20,26 +20,16 @@
       <img src="{{ .RelPermalink }}" alt="" loading="eager" />
     </figure>
     {{ end }}
-    {{/* TOC. The wrapper is rendered as an empty <aside> only; its
-         position/size is handled entirely by CSS (position: absolute on
-         the wrapper, position: sticky on the inner .toc — anchored to
-         this post-container which is the positioned ancestor).
-
-         A previous implementation used a <script> here that read
-         body.getBoundingClientRect().top on DOMContentLoaded/load to
-         align the TOC with the body's top. It was removed because that
-         measurement happens before the cover SVG's intrinsic height is
-         known to the browser, causing the TOC to misalign on fresh
-         (uncached) covers. CSS layout pins the TOC to post-container's
-         top — which IS body's top, by virtue of the DOM order — with no
-         measurement needed. See assets/css/custom.css, the TOC design
-         block, for the full rationale. */}}
     <div class="post-container">
+      {{/* TOC sidebar. Anchored to .post-container, so its first entry lines
+           up with the start of the post body (below title/meta/cover).
+           Horizontal position and the sticky position while reading are
+           identical on every post. Styles + offset knob: TOC block in
+           assets/css/custom.css; behaviour: script at the bottom.
+           Set `omit_toc: true` in front matter to suppress it. */}}
       {{ $tocHTML := .TableOfContents }}
-      {{/* Set `omit_toc: true` in a page's frontmatter to suppress the
-           sidebar TOC (used on /about, which is short enough that the
-           floating TOC reads as visually disconnected). */}}
-      {{ if and (not .Params.omit_toc) (findRE "<li" $tocHTML) }}
+      {{ $hasTOC := and (not .Params.omit_toc) (findRE "<li" $tocHTML) }}
+      {{ if $hasTOC }}
       <aside class="toc-wrapper">
         <nav class="toc" aria-label="Table of contents">
           {{ $tocHTML }}
@@ -66,5 +56,102 @@
       </div>
     </div>
   </article>
+  {{ if $hasTOC }}
+  <script>
+  /* TOC sidebar behaviour (styles: TOC block in assets/css/custom.css).
+     1. Active section: highlights the link of the heading most recently
+        scrolled past, marks its parent H2, and slides the gutter dot to it.
+     2. Auto-hide: fades the sidebar out while a body element that sticks
+        out of the text column (wide table, full-bleed figure, or anything
+        with a data-toc-collision attribute) overlaps it. Candidates are
+        collected once (again on resize / late image loads) so each scroll
+        frame only compares a handful of rects. */
+  (function () {
+    var toc = document.querySelector('.toc-wrapper > .toc');
+    var body = document.querySelector('.post-content .body');
+    if (!toc || !body) return;
+
+    // ---- active section + marker ----
+    var marker = document.createElement('span');
+    marker.className = 'toc-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    toc.appendChild(marker);
+    var items = [];
+    toc.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      var id = decodeURIComponent(a.getAttribute('href').slice(1));
+      var h = document.getElementById(id);
+      if (h) items.push({ a: a, h: h });
+    });
+    var current = null;
+    function setActive(it) {
+      if (it === current) return;
+      if (current) current.a.classList.remove('is-active'), current.a.removeAttribute('aria-current');
+      toc.querySelectorAll('li.has-active').forEach(function (li) { li.classList.remove('has-active'); });
+      current = it;
+      if (!it) { toc.classList.remove('has-marker'); return; }
+      it.a.classList.add('is-active');
+      it.a.setAttribute('aria-current', 'location');
+      var li = it.a.parentElement.parentElement.closest('li');
+      while (li && toc.contains(li)) { li.classList.add('has-active'); li = li.parentElement.closest('li'); }
+      var r = it.a.getClientRects()[0] || it.a.getBoundingClientRect();
+      var t = toc.getBoundingClientRect();
+      toc.style.setProperty('--toc-marker-y', (r.top - t.top + toc.scrollTop + r.height / 2) + 'px');
+      toc.classList.add('has-marker');
+      // keep the active link in view if the TOC itself has to scroll
+      if (r.top < t.top || r.bottom > t.bottom) toc.scrollTop += r.top - t.top - t.height / 2;
+    }
+    function updateActive() {
+      if (!items.length) return;
+      var line = window.innerHeight * 0.25, it = null;
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atEnd) it = items[items.length - 1];
+      else for (var i = 0; i < items.length; i++) {
+        if (items[i].h.getBoundingClientRect().top <= line) it = items[i]; else break;
+      }
+      setActive(it);
+    }
+
+    // ---- collision auto-hide ----
+    var SEL = '.body > *, .body table, .body pre, .body img, .body figure, .body iframe, .body video, .body .mermaid, .body .diagram, .body .katex-display, .body .content-svg';
+    var PAD = 16; // px of breathing room around the sidebar
+    var wide = [];
+    function shown() { return getComputedStyle(toc.parentNode).display !== 'none'; }
+    function collect() {
+      wide = [];
+      if (!shown()) return;
+      var colLeft = body.getBoundingClientRect().left;
+      document.querySelectorAll(SEL).forEach(function (el) {
+        if (el.getBoundingClientRect().left < colLeft - 1) wide.push(el);
+      });
+      body.querySelectorAll('[data-toc-collision]').forEach(function (el) {
+        if (wide.indexOf(el) < 0) wide.push(el);
+      });
+    }
+    function updateCollision() {
+      var hit = false;
+      if (wide.length && shown()) {
+        var t = toc.getBoundingClientRect();
+        for (var i = 0; i < wide.length && !hit; i++) {
+          var r = wide[i].getBoundingClientRect();
+          hit = r.width > 0 && r.bottom > t.top - PAD && r.top < t.bottom + PAD &&
+                r.left < t.right + PAD && r.right > t.left - PAD;
+        }
+      }
+      toc.classList.toggle('toc--hidden', hit);
+    }
+
+    var queued = false;
+    function frame() { queued = false; updateActive(); updateCollision(); }
+    function schedule() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+    // setActive(null) clears state so the marker is re-measured after layout changes
+    function refresh() { collect(); setActive(null); schedule(); }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', refresh);
+    window.addEventListener('load', refresh);
+    if (window.ResizeObserver) new ResizeObserver(refresh).observe(body);
+    refresh();
+  })();
+  </script>
+  {{ end }}
 </main>
 {{ end }}

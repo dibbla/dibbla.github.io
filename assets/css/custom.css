@@ -368,73 +368,53 @@ h2, h3, h4, h5, h6 {
 }
 
 /* ============================================================
-   TOC: fixed-width right-aligned sidebar.
+   TOC sidebar (layout modelled on the thinkingmachines.ai post TOC,
+   in this site's own colours).
 
-   DESIGN HISTORY / WHY IT LOOKS THE WAY IT DOES
-   ---------------------------------------------
-   The theme ships a grid-based layout where the TOC is one
-   column of `.post-container` and the article is the other.
-   We replaced that with a *fixed-width sidebar* anchored to
-   the post-container, for a few reasons that fought each
-   other along the way:
-
-   1. Cover-image race condition (was JS-based)
-      The earlier implementation used `position: fixed` and a
-      `<script>` in single.html that read
-      `body.getBoundingClientRect().top` to align the TOC with
-      the body's top. That measurement happens before the
-      cover SVG's intrinsic dimensions are known to the
-      browser, so on a fresh (uncached) cover the TOC ended up
-      misaligned. We replaced JS with CSS by making the TOC
-      `position: absolute; top: 0` inside a `position:
-      relative` post-container — CSS pins the TOC to the
-      post-container's top, which is *by definition* the
-      body's top, and no measurement is needed. The inner
-      `.toc` uses `position: sticky` for scroll-stick.
-
-   2. Horizontal gap to body text
-      Body content is shifted right by `transform:
-      translateX(20px)` (theme rule). To get a small visual
-      gap (~8px) between the TOC's right edge and the body's
-      visible left edge, the wrapper's right edge sits 12px
-      *into* the post-container's layout box, i.e.
-      `right: calc(100% - 12px)`. Gap = 20 - 12 = 8px.
-
-   3. Title alignment with body
-      The post H1 used to be `text-align: center`. With a
-      right-aligned TOC, a short centered title would float to
-      the middle of the column and read as a huge void between
-      the TOC's right edge and the title's left edge — even
-      though the gap to the body paragraph (further down) was
-      always 8px. Fixed by left-aligning `.post-header` so the
-      title's left edge always lands at the body's left edge,
-      stable across short and long titles.
-
-   4. Wrapper width tradeoff
-      Tried several variations:
-        - shrink-to-fit cap 12rem  → long entries wrap
-        - shrink-to-fit cap 14-16rem → felt "compressed" /
-          inconsistent across posts (wrapper width varied by
-          content)
-        - fixed 14rem → every post gets the same column width,
-          consistent post-to-post; short entries leave empty
-          *page background* on the left of the text (which has
-          no visible boundary and so reads cleanly).
-      Settled on fixed 14rem sidebar.
-
-   5. Generality
-      All rules use `.page .X` selectors, so the layout
-      applies uniformly to any single-page render (posts,
-      about, etc.) — not About-specific. Vertical position
-      will differ between posts (which have a cover pushing
-      the TOC ~270px lower) and About (no cover, TOC starts
-      right under the title), but horizontal layout is
-      identical.
-
-   Hugo's TableOfContents emits a wrapper <li> around the
-   actual list (placeholder for the implicit H1); we flatten
-   it so it doesn't add a phantom blank line at the top.
+   Requirements it is built around:
+   1. STABLE POSITION. The <aside> is the first child of .post-container
+      (see layouts/_default/single.html) and is absolutely positioned
+      against its top-left, so the first entry starts level with the post
+      body (below title/meta/cover; the user's choice, as in the
+      reference). Fixed width + LEFT-aligned text keep the horizontal
+      position identical on every post, and the inner nav is
+      position: sticky, so while reading it sits at the same viewport
+      offset on every post.
+   2. TWO LEVELS. hugo.toml renders H2–H3 (startLevel 2, endLevel 3).
+      In Hugo's TOC, list depth == heading level, so depth 1 = H2 and
+      depth 2 = H3 (indented, smaller, dimmer). If a post opens with an
+      H3 before any H2, Hugo emits an empty wrapper <li>; it collapses
+      to nothing here and the H3 still renders at depth 2.
+   3. AUTO-HIDE. The script in single.html adds .toc--hidden while any
+      body element that sticks out of the text column (a wide table, a
+      full-bleed figure, anything marked data-toc-collision) overlaps
+      the sidebar; it fades back when the element scrolls past.
+   Plus: the current section is highlighted and a small dot in the
+   left gutter slides to it (also driven by the script).
    ============================================================ */
+
+:root {
+	--toc-width: 14rem;          /* text column of the sidebar          */
+	--toc-gutter: 1rem;          /* left gutter holding the active dot  */
+	--toc-gap: 36px;             /* visible gap to the body text        */
+	/* Drop from the top of the post body to the first TOC entry, used to
+	   line the first entry's text up with the body's first line of text. */
+	--toc-offset: 3px;
+	--toc-link: #8a8a8a;         /* idle H2                             */
+	--toc-link-sub: #a3a3a3;     /* idle H3                             */
+	--toc-link-hover: var(--color-text, #232333);
+	--toc-link-active: var(--color-text, #232333);
+	--toc-marker: var(--color-primary, #dc143c);
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--toc-link: #d4d4d4;
+		--toc-link-sub: #c4c4c4;
+		--toc-link-hover: #ffffff;
+		--toc-link-active: #ffffff;
+		--toc-marker: var(--color-primary-dark, #50fa7b);
+	}
+}
 
 /* Hidden by default — only revealed on wide viewports. */
 .toc-wrapper {
@@ -442,126 +422,132 @@ h2, h3, h4, h5, h6 {
 }
 
 @media screen and (min-width: 60em) {
-	/* Theme's .post-container is a grid (auto + 1fr) for the old TOC
-	   layout; collapse to block since our TOC is absolutely positioned
-	   and shouldn't occupy a grid track. */
+	/* Theme's .post-container is a grid (auto + 1fr) for its old in-flow
+	   TOC; our TOC lives outside it, so make it a plain block. */
 	.page .post-container {
 		display: block;
 	}
 }
 
-/* Only show the floating TOC when there is actually room beside the article.
-   With a 14rem (224px) TOC, ~8px viewport-edge gutter, an 800px article column
-   shifted +20px, and a 36px gap between TOC and body, the minimum viewport
-   that fits all of it is roughly 1296px (81em). Below that, the TOC hides. */
+/* Only show the sidebar when there is room beside the article: gutter +
+   14rem + 36px gap + 800px column (+20px theme shift) ≈ 1296px = 81em.
+   Below that the TOC is simply not shown. */
 @media screen and (min-width: 81em) {
-	/* Anchor for the absolutely-positioned TOC (see point 1 above). */
 	.page .post-container {
-		position: relative;
+		position: relative;   /* anchor for the sidebar (requirement 1) */
 	}
 
 	.toc-wrapper {
 		display: block;
 		position: absolute;
-		top: 0;
-		/* Right edge sits 16px past the post-container's left edge, giving
-		   a 36px visible gap to the body's translateX(20px)-shifted text.
-		   See point 2 above. Knob for adjusting the gap:
-		     calc(100% + 24px)  →  44px visible gap
-		     calc(100% + 16px)  →  36px visible gap  (current)
-		     calc(100% + 8px)   →  28px visible gap
-		     calc(100% - 0px)   →  20px visible gap
-		     calc(100% - 12px)  →   8px visible gap
-		   Larger gaps may require bumping the @media breakpoint above so
-		   the TOC doesn't run off the left edge at the narrowest screen. */
-		right: calc(100% + 16px);
-		/* Fixed sidebar width (point 4 above). Bumping this requires
-		   bumping the breakpoint too: each +1rem of width needs roughly
-		   +1em of breakpoint to keep the TOC from running off the left
-		   edge of the viewport at the narrowest screen where it shows. */
-		width: 14rem;
-		height: 100%;     /* span the article so inner sticky has room */
-		text-align: right;
+		top: var(--toc-offset);
+		bottom: 0;            /* span the whole article so sticky has room */
+		/* Body text is shifted +20px by the theme (translateX), so a wrapper
+		   right edge at -(gap - 20px) gives the full visible gap. */
+		right: calc(100% + var(--toc-gap) - 20px);
+		width: calc(var(--toc-width) + var(--toc-gutter));
 	}
 
-	/* Inner .toc is what actually sticks during scroll (point 1).
-	   Stays at viewport top:1rem within the wrapper's height range. */
-	.toc-wrapper > .toc {
+	.toc-wrapper > .toc,
+	.page .toc-wrapper > .toc {
+		/* undo the theme's .page .toc absolute/right-aligned rules */
 		position: sticky;
-		top: 1rem;
-		max-height: calc(100vh - 2rem);
+		top: 1.5rem;
+		left: auto;
+		right: auto;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		padding: 0 0 0 var(--toc-gutter);
+		box-sizing: border-box;
+		max-height: calc(100vh - 3rem);
 		overflow-y: auto;
-		text-align: right;
-		max-width: none;
-		width: auto;
-		left: auto;
-		right: auto;
-		margin: 0;
-		padding: 0;
-	}
-
-	/* Reset the theme's .page .toc absolute positioning that would
-	   otherwise fight our sticky rule. */
-	.page .toc {
-		position: sticky;
-		text-align: right;
-		max-width: none;
-		width: auto;
-		top: 1rem;
-		left: auto;
-		right: auto;
-		margin: 0;
-		padding: 0;
-	}
-
-	/* Flatten Hugo's wrapper <li> — the outermost ul contains a single empty
-	   li that wraps the actual list. Strip its markers, padding, and margin
-	   so it contributes no vertical space. */
-	.toc-wrapper .toc > nav > ul,
-	.toc-wrapper .toc > nav > ul > li,
-	.toc-wrapper .toc > nav > ul > li > ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	/* Top-level visible items (H2). */
-	.toc-wrapper .toc > nav > ul > li > ul > li {
-		margin: 0.3rem 0;
-		list-style: none;
-	}
-
-	/* Nested items (H3+): tighter spacing, smaller, dimmer. */
-	.toc-wrapper .toc > nav > ul > li > ul > li ul {
-		list-style: none;
-		margin: 0.1rem 0 0 0;
-		padding: 0;
-	}
-	.toc-wrapper .toc > nav > ul > li > ul > li ul li {
-		margin: 0.15rem 0;
-		list-style: none;
-	}
-	.toc-wrapper .toc > nav > ul > li > ul > li ul a {
-		font-size: 0.72rem;
-		opacity: 0.8;
-	}
-
-	/* Link styles: subtle muted text, hover is just a color shift (no underline). */
-	.toc-wrapper .toc a {
-		color: var(--color-text-muted, #737373);
+		scrollbar-width: none;
+		background: none;        /* dark.css paints .toc otherwise */
+		border: none;
+		text-align: left;
 		font-size: 0.8rem;
-		line-height: 1.45;
+		line-height: 1.4;
+		opacity: 1;
+		visibility: visible;
+		transition: opacity .18s ease-in-out, visibility 0s linear 0s;
+	}
+	.toc-wrapper > .toc::-webkit-scrollbar { display: none; }
+
+	/* Collision fade (requirement 3). visibility flips after the fade so
+	   hidden links can't be clicked or tabbed to. */
+	.toc-wrapper > .toc.toc--hidden {
+		opacity: 0;
+		pointer-events: none;
+		visibility: hidden;
+		transition: opacity .18s ease-in-out, visibility 0s linear .18s;
+	}
+
+	/* Lists: reset all theme bullets/indents, then add our own. */
+	.toc-wrapper .toc ul,
+	.toc-wrapper .toc li {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		text-indent: 0;
+	}
+	.toc-wrapper .toc li::before { content: none; }
+
+	/* Depth 1 = H2 */
+	.toc-wrapper .toc nav > ul > li { margin: 0 0 0.6rem; }
+	/* Depth 2 = H3 */
+	.toc-wrapper .toc nav > ul > li > ul {
+		margin: 0.35rem 0 0;
+		padding-left: 0.75rem;
+	}
+	.toc-wrapper .toc nav > ul > li > ul > li { margin: 0 0 0.35rem; }
+	/* Empty wrapper <li> Hugo emits for a skipped level: no extra space. */
+	.toc-wrapper .toc nav > ul > li:not(:has(> a)) > ul { margin-top: 0; padding-left: 0.75rem; }
+
+	.toc-wrapper .toc a {
+		display: inline;
+		color: var(--toc-link);
 		border-bottom: none;
 		text-decoration: none;
-		display: inline-block;
-		padding: 0.05rem 0;
-		transition: color 0.15s ease;
+		transition: color .2s ease-in-out;
+	}
+	.toc-wrapper .toc nav > ul > li > ul a {
+		font-size: 0.74rem;
+		color: var(--toc-link-sub);
 	}
 	.toc-wrapper .toc a:hover,
-	.toc-wrapper .toc a:focus {
-		color: var(--color-text, #232333);
+	.toc-wrapper .toc a:focus-visible {
+		color: var(--toc-link-hover);
 		border-bottom: none;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 2px;
 	}
+	/* Current section, and the H2 that contains the current H3. */
+	.toc-wrapper .toc a.is-active,
+	.toc-wrapper .toc nav > ul > li > ul a.is-active {
+		color: var(--toc-link-active);
+	}
+	.toc-wrapper .toc li.has-active > a { color: var(--toc-link-active); }
+
+	/* Sliding dot in the gutter, positioned by the script via --toc-marker-y. */
+	.toc-wrapper .toc-marker {
+		position: absolute;
+		top: 0;
+		left: calc((var(--toc-gutter) - 5px) / 2);
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--toc-marker);
+		opacity: 0;
+		pointer-events: none;
+		transform: translate3d(0, calc(var(--toc-marker-y, 0px) - 50%), 0);
+		transition: transform .28s cubic-bezier(.22, 1, .36, 1), opacity .16s ease-in-out;
+	}
+	.toc-wrapper .toc.has-marker .toc-marker { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.toc-wrapper .toc, .toc-wrapper .toc-marker { transition: none !important; }
 }
 
 /* Images dropped inside a diagram body should not get the global img border. */
