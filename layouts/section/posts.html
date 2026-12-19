@@ -1,0 +1,40 @@
+{{ define "main" }}
+<main class="list posts-list-page">
+  {{/* Top-level /posts/: if this section has child sections, show them as category cards */}}
+  {{ if gt (len .Sections) 0 }}
+    {{ range .Sections }}
+    <section class="list-item">
+      <h1 class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+      {{ with .Description }}
+        <p>{{ . }}</p>
+      {{ else }}
+        {{ with .Content }}<p>{{ . | plainify | truncate 150 }}</p>{{ end }}
+      {{ end }}
+      <a class="readmore" href="{{ .RelPermalink }}">Explore ⟶</a>
+    </section>
+    <br>
+    {{ end }}
+  {{ else }}
+    {{/* Nested section: title-only list of posts */}}
+    <header class="title">
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+    </header>
+    {{ $pages := where .Pages "Params.hidden" "ne" true }}
+    {{ $paginator := .Paginate $pages }}
+    <ul class="posts-list">
+      {{ range $paginator.Pages }}
+      <li class="posts-list-item">
+        <a class="posts-list-link" href="{{ .RelPermalink }}">
+          <time class="posts-list-date">{{ dateFormat ":date_medium" .Date }}</time>
+          <h2 class="posts-list-title">
+            {{ .Title }}{{ if .Draft }} <span class="draft-label">DRAFT</span>{{ end }}
+          </h2>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+    {{ template "partials/paginator.html" . }}
+  {{ end }}
+</main>
+{{ end }}

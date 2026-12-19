@@ -1,0 +1,62 @@
+{{- /*
+  diagram shortcode — wraps HTML/CSS diagrams in a styled figure that stays
+  within the text column. If the natural width of the inner row/col exceeds the
+  available body width, a small once-per-page script applies CSS `zoom` to
+  shrink the content proportionally so it fits without wrapping or scrolling.
+
+  Args (named):
+    caption  — optional caption text (plain text; markdown not rendered)
+    align    — "left" | "center" (default: center)
+    label    — optional figure label like "Fig 1." prepended to the caption
+
+  Body:
+    Raw HTML composed from .diag-* utility classes (see custom.css).
+*/ -}}
+{{- $caption := .Get "caption" -}}
+{{- $align   := .Get "align" | default "center" -}}
+{{- $label   := .Get "label" -}}
+<figure class="diagram diagram--align-{{ $align }}">
+  <div class="diagram__body">
+    {{ .Inner }}
+  </div>
+  {{- if or $caption $label -}}
+  <figcaption class="diagram__caption">
+    {{- with $label }}<span class="diagram__label">{{ . }}</span> {{ end -}}
+    {{- $caption -}}
+  </figcaption>
+  {{- end -}}
+</figure>
+{{- if not (.Page.Scratch.Get "diagramScriptLoaded") -}}
+{{- .Page.Scratch.Set "diagramScriptLoaded" true -}}
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('.diagram__body').forEach(function (body) {
+      var inner = body.firstElementChild;
+      while (inner && inner.nodeType !== 1) inner = inner.nextElementSibling;
+      if (!inner) return;
+      // Reset scale so we measure the natural width.
+      inner.style.zoom = '';
+      var style = getComputedStyle(body);
+      var available = body.clientWidth
+        - (parseFloat(style.paddingLeft) || 0)
+        - (parseFloat(style.paddingRight) || 0);
+      var natural = inner.scrollWidth;
+      if (natural > available && available > 0) {
+        inner.style.zoom = (available / natural).toFixed(4);
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fit);
+  } else {
+    fit();
+  }
+  var raf;
+  window.addEventListener('resize', function () {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(fit);
+  });
+})();
+</script>
+{{- end -}}

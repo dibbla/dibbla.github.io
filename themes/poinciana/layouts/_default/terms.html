@@ -1,0 +1,17 @@
+{{ define "main" }}
+<main class="list">
+	<header class="title">
+		<h1>Tags</h1>
+	</header>
+	{{ $data := .Data }}
+	{{ range .Data.Terms.ByCount }}
+	<section class="list-item tag-item">
+		<div class="tag-row">
+			<h1 class="title"><a href="{{ $.Site.LanguagePrefix | absURL }}{{ $data.Plural }}/{{ .Name | urlize }}/">{{ .Name }}</a></h1>
+			<span class="meta tag-count">{{ .Count }} posts</span>
+		</div>
+	</section>
+	{{ end }}
+	{{ template "partials/paginator.html" . }}
+</main>
+{{ end }}

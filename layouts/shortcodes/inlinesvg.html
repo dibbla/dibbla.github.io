@@ -1,0 +1,10 @@
+{{- /* Inline an SVG page-bundle resource directly into the HTML, so it can
+       use the page's CSS custom properties (e.g. var(--diag-node-bg)) and
+       adapt to light/dark mode — an <img src="..."> can't see page CSS.
+       Usage: {{< inlinesvg "name.svg" >}} */ -}}
+{{- $name := .Get 0 -}}
+{{- with $.Page.Resources.GetMatch $name -}}
+<div class="content-svg">{{ .Content | safeHTML }}</div>
+{{- else -}}
+{{- errorf "inlinesvg: %q not found in page bundle of %s" $name $.Page.File.Path -}}
+{{- end -}}

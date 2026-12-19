@@ -1,0 +1,18 @@
+{{ define "main" }}
+<main class="list archive-list">
+  <header class="title">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+  </header>
+  {{/* Collect all regular (non list) pages except hidden ones */}}
+  {{ $all := where .Site.RegularPages "Params.hidden" "ne" true }}
+  {{ range $all.ByDate.Reverse }}
+  <section class="list-item archive-item">
+    <div class="archive-row">
+      <time class="archive-date">{{ dateFormat ":date_medium" .Date }}</time>
+      <h1 class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <span class="draft-label">DRAFT</span>{{ end }}</h1>
+    </div>
+  </section>
+  {{ end }}
+</main>
+{{ end }}

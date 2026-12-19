@@ -1,0 +1,46 @@
+{{ define "main" }}
+<main>
+  <article>
+    <div class="post-header">
+      <div class="title">
+        <h1 class="title">{{ .Title }}</h1>
+        {{ $author := cond (isset .Params "author") .Params.author (cond (isset .Params.params "author") .Params.params.author (cond (isset .Site.Params "author") .Site.Params.author (cond (isset .Site.Author "name") .Site.Author.name .Site.Title))) }}
+        <div class="meta">{{ if $author }}<span class="post-author">{{ $author }}</span> · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ dateFormat ":date_medium" .Date }}</time> · Last modified <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_medium" }}</time>{{ if .Draft }} <span class="draft-label">DRAFT</span> {{ end }}</div>
+      </div>
+      {{ if isset .Params "tldr" }}
+      <div class="tldr">
+        <strong>tl;dr:</strong>
+        {{ .Params.tldr }}
+      </div>{{ end }}
+    </div>
+    <div class="post-container">
+      <div class="post-content">
+        {{ $tocHTML := .TableOfContents }}
+        {{ if (findRE "<li" $tocHTML) }}
+        <nav class="toc" aria-label="Table of contents">
+          {{ $tocHTML }}
+        </nav>
+        {{ end }}
+        <section class="body">
+          {{ .Content }}
+        </section>
+        <div class="post-tags">
+          {{ if ne .Type "page" }}
+          {{ if gt .Params.tags 0 }}
+          <nav class="nav tags">
+            <ul class="tags">
+              {{ range .Params.tags }}
+              <li><a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a></li>
+              {{ end }}
+            </ul>
+          </nav>
+          {{ end }}
+          {{ end }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Comments removed -->
+  </article>
+</main>
+{{ end }}

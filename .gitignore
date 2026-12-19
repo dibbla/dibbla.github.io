@@ -1,0 +1,12 @@
+# Hugo build artifacts
+/public/
+/resources/
+.hugo_build.lock
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local dev
+/.claude/

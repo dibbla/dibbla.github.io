@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+        {{- partial "header.html" . -}}
+        <body class="{{ .Kind }} {{ .Type }}">
+                <div class="site-wrapper">
+                    {{- partial "head.html" . -}}
+                    <div class="content">
+                        {{- block "main" . }}{{- end }}
+                    </div>
+                    {{- partial "footer.html" . -}}
+                </div>
+        </body>
+</html>

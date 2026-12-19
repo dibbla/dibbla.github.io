@@ -1,0 +1,33 @@
+{{- $title   := .Get "title" -}}
+{{- $authors := .Get "authors" -}}
+{{- $venue   := .Get "venue" -}}
+{{- $image   := .Get "image" -}}
+{{- $link    := .Get "link" -}}
+<div class="paper-card{{ if $image }} paper-card--has-image{{ end }}">
+  {{- if $image }}
+  <div class="paper-card__media">
+    {{- if $link }}
+    <a href="{{ $link }}" target="_blank" rel="noopener">
+      <img src="{{ $image }}" alt="{{ $title }}" loading="lazy">
+    </a>
+    {{- else }}
+    <img src="{{ $image }}" alt="{{ $title }}" loading="lazy">
+    {{- end }}
+  </div>
+  {{- end }}
+  <div class="paper-card__body">
+    <h4 class="paper-card__title">
+      {{- if $link }}<a href="{{ $link }}" target="_blank" rel="noopener">{{ $title | safeHTML }}</a>
+      {{- else }}{{ $title | safeHTML }}{{ end -}}
+    </h4>
+    {{- if $authors }}
+    <div class="paper-card__authors">{{ $authors | safeHTML }}</div>
+    {{- end }}
+    {{- if $venue }}
+    <div class="paper-card__venue">{{ $venue | safeHTML }}</div>
+    {{- end }}
+    <div class="paper-card__desc">
+      {{ .Inner | .Page.RenderString }}
+    </div>
+  </div>
+</div>
