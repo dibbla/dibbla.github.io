@@ -12,6 +12,15 @@
 .archive-desc {margin:.35rem 0 0;}
 @media (max-width:600px){ .archive-row {grid-template-columns:1fr;gap:.25rem;} }
 
+/* Code backgrounds (light mode): warm cream tints from the page's own
+   palette (#fdfaf5) instead of the theme's cool greys (#ececec / #f8f8f8),
+   which looked dull against the warm page. Dark mode is untouched. */
+:root {
+	--color-background-pre: #f5f0e6;
+	--color-background-code: #f3ede2;
+	--color-code-border: rgba(120, 95, 60, 0.14);
+}
+
 /* Title-only posts list (thinkingmachines.ai/blog-inspired) */
 /* Extra specificity (.content ul.posts-list) to override theme's .content ul { list-style: disc } */
 .content ul.posts-list {
@@ -430,9 +439,10 @@ h2, h3, h4, h5, h6 {
 }
 
 /* Only show the sidebar when there is room beside the article: gutter +
-   14rem + 36px gap + 800px column (+20px theme shift) ≈ 1296px = 81em.
+   14rem + 36px gap + 680px post column (typography.css; +20px theme
+   shift) ≈ 1200px; 77em (1232px) leaves a small margin.
    Below that the TOC is simply not shown. */
-@media screen and (min-width: 81em) {
+@media screen and (min-width: 77em) {
 	.page .post-container {
 		position: relative;   /* anchor for the sidebar (requirement 1) */
 	}
@@ -565,15 +575,17 @@ h2, h3, h4, h5, h6 {
 .content-svg {
 	/* Cap and center — otherwise it stretches edge-to-edge across the full
 	   text column, much larger/more dominant than the .diagram kit's
-	   content-sized boxes elsewhere on the site. overflow-x is a safety net
-	   in case some browser doesn't scale the SVG down on very narrow
-	   viewports; it should never actually need to scroll. */
+	   content-sized boxes elsewhere on the site. No overflow:auto here: the
+	   SVG always scales down to fit, and an auto-overflow box around it can
+	   show stray scrollbars from sub-pixel rounding in some browsers. */
 	max-width: 680px;
 	margin: 1.5em auto;
-	overflow-x: auto;
 }
+/* An SVG may cap its own size with an inline style="max-width:..px"
+   (inline beats the max-width below); it is then centered. */
 .content-svg svg {
 	display: block;
+	margin-inline: auto;
 	width: 100%;
 	height: auto;
 	max-width: 100%;

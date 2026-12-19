@@ -90,8 +90,26 @@
    set at 19.5px (reads like ~17px in a typical serif).
    The page base stays 16px, so rem-sized things keep their size: nav,
    TOC, and headings (main.css: title 2rem, h2 1.5rem, h3 1.3rem). */
+/* Reading measure: single pages (posts, About) use a 680px column, the
+   reference's proportions (TML: 660px at 17px). The theme's 800px gave
+   ~95 characters per line and filled noticeably more of smaller/scaled
+   screens (e.g. a 16" MacBook) than the reference. List pages keep the
+   theme width. The TOC breakpoint in custom.css is derived from this. */
+body.page {
+	--content-max-width: 680px;
+}
+
 .page article {
 	font-size: 19.5px;
+}
+/* Line spacing: main.css uses 1.7 for p/li (33px here), which read looser
+   than the reference. 1.55 (~30px) matches the reference's line spacing
+   relative to letter size (its 27.2px lines on smaller letters). */
+.page article .body p,
+.page article .body ul,
+.page article .body ol,
+.page article .body li {
+	line-height: 1.55;
 }
 /* Keep the heading hierarchy clear against the larger body text
    (main.css: h2 1.5rem = 24px, h3 1.3rem ≈ 21px — too close to 19.5px). */
