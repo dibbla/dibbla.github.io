@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Six novice rollouts drawn left-to-right as gray wandering polylines; sparse crimson segments mark short human interventions that pull each trajectory back toward its centerline.">
+<style>@media (prefers-color-scheme: dark){[fill="#fdfaf5"]{fill:#1c1a17}[stroke="#b8aea0"]{stroke:#6b6358}[fill="#b8aea0"]{fill:#6b6358}[stroke="#dc143c"]{stroke:#e57a8a}[fill="#dc143c"]{fill:#e57a8a}}</style>
 <rect width="1200" height="400" fill="#fdfaf5"/>
 <g stroke="#b8aea0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M60.0 66.9 L66.0 65.7 L72.0 64.3 L78.0 62.7 L84.0 60.7 L90.0 58.6 L96.0 56.3 L102.0 53.8 L108.0 51.2 L114.0 48.7"/>

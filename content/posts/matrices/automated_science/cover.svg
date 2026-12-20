@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A dense field of the word true with one science highlighted in red sans-serif at the center.">
-  <rect width="1200" height="400" fill="#fdfaf5"/>
+  <style>@media (prefers-color-scheme: dark){[fill="#fdfaf5"]{fill:#1c1a17}[stroke="#b8aea0"]{stroke:#6b6358}[fill="#b8aea0"]{fill:#6b6358}[stroke="#dc143c"]{stroke:#e57a8a}[fill="#dc143c"]{fill:#e57a8a}}</style>
+<rect width="1200" height="400" fill="#fdfaf5"/>
   <g font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" fill="#b8aea0" text-anchor="middle" dominant-baseline="central">
     <text x="50" y="45">true</text><text x="130" y="45">true</text><text x="210" y="45">true</text><text x="290" y="45">true</text><text x="370" y="45">true</text><text x="450" y="45">true</text><text x="530" y="45">true</text><text x="610" y="45">true</text><text x="690" y="45">true</text><text x="770" y="45">true</text><text x="850" y="45">true</text><text x="930" y="45">true</text><text x="1010" y="45">true</text><text x="1090" y="45">true</text><text x="1170" y="45">true</text>
     <text x="50" y="85">true</text><text x="130" y="85">true</text><text x="210" y="85">true</text><text x="290" y="85">true</text><text x="370" y="85">true</text><text x="450" y="85">true</text><text x="530" y="85">true</text><text x="610" y="85">true</text><text x="690" y="85">true</text><text x="770" y="85">true</text><text x="850" y="85">true</text><text x="930" y="85">true</text><text x="1010" y="85">true</text><text x="1090" y="85">true</text><text x="1170" y="85">true</text>

@@ -360,17 +360,17 @@ h2, h3, h4, h5, h6 {
 /* ---- Dark mode (the theme loads dark.css under prefers-color-scheme: dark) ---- */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--diag-node-bg: #2a2c33;
-		--diag-node-border: #44464f;
-		--diag-node-text: #eaeaea;
-		--diag-node-sub: #aaaaaa;
-		--diag-node-primary-bg: #2d3a32;
-		--diag-node-primary-border: #50fa7b;
-		--diag-node-primary-text: #eaeaea;
-		--diag-node-muted-bg: #232428;
-		--diag-node-muted-border: #3a3c44;
-		--diag-arrow: #7a7c84;
-		--diag-caption: #aaaaaa;
+		--diag-node-bg: #24211d;
+		--diag-node-border: #423c34;
+		--diag-node-text: var(--color-text-dark);
+		--diag-node-sub: var(--color-text-muted-dark);
+		--diag-node-primary-bg: #33221f;
+		--diag-node-primary-border: var(--color-primary-dark);
+		--diag-node-primary-text: var(--color-text-dark);
+		--diag-node-muted-bg: #201d1a;
+		--diag-node-muted-border: #37322b;
+		--diag-arrow: #7d7468;
+		--diag-caption: var(--color-text-muted-dark);
 	}
 
 	.diag-node { box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
@@ -417,11 +417,11 @@ h2, h3, h4, h5, h6 {
 }
 @media (prefers-color-scheme: dark) {
 	:root {
-		--toc-link: #d4d4d4;
-		--toc-link-sub: #c4c4c4;
-		--toc-link-hover: #ffffff;
-		--toc-link-active: #ffffff;
-		--toc-marker: var(--color-primary-dark, #50fa7b);
+		--toc-link: #9b9285;
+		--toc-link-sub: #8a8276;
+		--toc-link-hover: var(--color-text-dark);
+		--toc-link-active: var(--color-text-dark);
+		--toc-marker: var(--color-primary-dark);
 	}
 }
 
@@ -736,9 +736,12 @@ h2, h3, h4, h5, h6 {
 	.post-footer-nav__link--newer { text-align: left; }
 }
 @media (prefers-color-scheme: dark) {
-	.post-footer-nav { border-top-color: rgba(255, 255, 255, 0.15); }
-	.post-footer-nav__title { color: #ffffff; }
-	.page .meta .post-category, .post-content .post-footer-nav__back { color: #cfcfcf; }
+	.post-footer-nav { border-top-color: var(--color-rule-dark); }
+	.post-footer-nav__title { color: var(--color-text-dark); }
+	.page .meta .post-category, .post-content .post-footer-nav__back { color: var(--color-text-muted-dark); }
+	.page .meta .post-category:hover,
+	.post-content .post-footer-nav__back:hover,
+	.post-content .post-footer-nav__back:focus-visible { color: var(--color-primary-dark); }
 }
 @media print {
 	.post-footer-nav { display: none !important; }
@@ -774,3 +777,144 @@ h2, h3, h4, h5, h6 {
 	letter-spacing: 0.02em;
 	margin-left: 0.3em;
 }
+
+/* ============================================================
+   Landing page (themes/poinciana/layouts/index.html): same reading size
+   and line spacing as the post body (typography.css, 19.5px / 1.55), so
+   there is no jump in text size when a reader clicks into a post.
+   ============================================================ */
+.home-intro {
+	font-size: 19.5px;
+	line-height: 1.55;
+	text-align: center;
+}
+.home-figure { margin: 0 auto 2rem; }
+.home-figure img { display: block; width: 50%; margin: 0 auto; }
+.home-figure figcaption {
+	margin-top: 0.6rem;
+	font-size: 0.8em;
+	font-style: italic;
+	color: var(--color-text-meta, #999999);
+}
+.home-greeting { margin: 0 0 1.2rem; }
+.home-links { margin: 0; }
+@media (max-width: 600px) { .home-figure img { width: 80%; } }
+
+/* ============================================================
+   Dark palette. The theme's dark tokens were Dracula (neon green accent,
+   blue borders, translucent grey background), unrelated to the light
+   site. These redefine them as the light palette at night: warm
+   near-black paper, cream ink and a softened crimson accent. Every
+   dark rule in dark.css, main.css and above reads these tokens.
+   ============================================================ */
+:root {
+	--color-primary-dark: #e57a8a;
+	--color-primary-hover-dark: #f09aa6;
+	--color-border-dark: #3d3730;
+	--color-rule-dark: rgba(232, 224, 211, 0.16);
+	--color-text-dark: #e8e0d3;
+	--color-text-muted-dark: #b0a797;
+	--color-text-meta-dark: #8c8476;
+	--color-background-dark: #1c1a17;
+	--color-background-code-dark: #2a2622;
+	--color-background-pre-dark: #24211d;
+	--color-background-toc-dark: #24211d;
+	--color-background-draft-dark: transparent;
+	--color-header-bg-dark: #1c1a17;
+	--color-header-link-dark: #e8e0d3;
+	--color-header-link-hover-dark: #ffffff;
+	--color-code-border-dark: rgba(232, 224, 211, 0.1);
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		/* Many shared rules (paragraphs, meta, links, code) read the light
+		   tokens directly, so remap them too. */
+		--color-text: var(--color-text-dark);
+		--color-text-meta: var(--color-text-meta-dark);
+		--color-text-muted: var(--color-text-muted-dark);
+		--color-primary: var(--color-primary-dark);
+		--color-primary-hover: var(--color-primary-hover-dark);
+		--color-border: var(--color-border-dark);
+		--color-background: var(--color-background-dark);
+		--color-background-pre: var(--color-background-pre-dark);
+		--color-background-code: var(--color-background-code-dark);
+		--color-code-border: var(--color-code-border-dark);
+		--color-scrollbar-thumb: #3d3730;
+		--color-scrollbar-thumb-hover: #575046;
+	}
+	body { color: var(--color-text-dark); background-color: var(--color-background-dark); }
+	p { color: inherit; }   /* main.css hard-codes p { color: #2a2a2a } */
+	/* main.css tones post links down by mixing the accent with the text
+	   colour; on dark that mix turns pastel, so keep more of the accent. */
+	.post-content a { color: color-mix(in srgb, var(--color-primary-dark) 85%, var(--color-text-dark)); }
+	.post-content a:hover, .post-content a:focus {
+		color: var(--color-primary-hover-dark);
+		border-bottom-color: var(--color-primary-hover-dark);
+	}
+	.code-block__copy:hover, .code-block__copy:focus-visible { background-color: rgba(232, 224, 211, 0.06); }
+	h1, h2, h3, h4, h5, h6 { color: var(--color-text-dark); }
+
+	/* Links: same as light mode (accent text, no underline, colour change
+	   on hover) instead of dark.css's thick underline + filled highlight. */
+	a {
+		color: var(--color-primary-dark);
+		border-block-end: 1px solid transparent;
+	}
+	a:hover, a:focus {
+		background: none;
+		color: var(--color-primary-hover-dark);
+		border-bottom-color: var(--color-primary-hover-dark);
+	}
+	/* links that inherit text colour in light mode keep doing so */
+	.site-title a, .site-header .main a, .posts-list-link, .tags a,
+	.paper-card__title a { color: var(--color-text-dark); }
+	.posts-list-link:hover, .posts-list-link:focus-visible { color: var(--color-primary-dark); border-bottom-color: transparent; }
+	.tags a { border-block-end: 1px solid transparent; }
+	.tags a:hover, .tags a:focus { background: none; color: var(--color-primary-dark); }
+	.site-nav a:hover, .site-nav a:focus,
+	.site-nav a[aria-current="page"] { color: var(--color-primary-dark); border-bottom-color: var(--color-primary-dark); }
+
+	::selection { background: var(--color-primary-dark); color: #1c1a17; }
+	hr { border-block-start: 1px solid var(--color-rule-dark); }
+	blockquote { border-color: var(--color-border-dark); color: var(--color-text-muted-dark); }
+	.header nav, footer { border-color: var(--color-rule-dark); }
+
+	/* list separators were rgba(0,0,0,.x): invisible on dark */
+	.content ul.posts-list .posts-list-item,
+	.content ul.posts-list .posts-list-item:last-child,
+	.archive-item, .tag-item { border-color: var(--color-rule-dark); }
+
+	/* code */
+	code { color: var(--color-text-dark); }
+	.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr,
+	.chroma .kt, .chroma .ow, .chroma .o, .chroma .nt, .chroma .cp, .chroma .cpf {
+		color: var(--color-primary-dark); font-style: normal;
+	}
+	.chroma .nf, .chroma .fm, .chroma .nc, .chroma .nn, .chroma .nd, .chroma .na,
+	.chroma .vc, .chroma .vg, .chroma .vi, .chroma .nl, .chroma .nv {
+		color: #b9a3d9; font-style: normal;
+	}
+	.chroma .nb, .chroma .bp { color: #b9a3d9; font-style: italic; }
+	.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2,
+	.chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss {
+		color: #d9ac72;
+	}
+	.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo {
+		color: #e09ab5;
+	}
+	.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs {
+		color: #857d70; font-style: italic;
+	}
+	.chroma .gi { color: #9cc48a; }
+	.chroma .gd { color: var(--color-primary-dark); }
+	.code-block__copy:hover, .code-block__copy:focus-visible,
+	.code-block__copy.is-copied { color: var(--color-primary-dark); }
+
+	/* paper cards */
+	.paper-card { border-color: var(--color-border-dark); border-left-color: var(--color-primary-dark); }
+	.paper-card__title a:hover, .paper-card__title a:focus { color: var(--color-primary-dark); }
+
+	.draft-label { background: none; color: var(--color-text-meta-dark); }
+	.home-figure img { opacity: 0.92; }
+}
+
