@@ -1,7 +1,7 @@
 ---
 title: "About"
 date: 2022-06-27T19:59:08+08:00
-lastmod: 2026-04-24
+lastmod: 2026-12-20
 draft: false
 omit_toc: true  # hide the floating TOC sidebar (see layouts/_default/single.html)
 ---
@@ -30,6 +30,18 @@ I was with [Meitu](https://www.meitu.com/en/) and [CFI](https://en.centuryfronti
 ### Evolution Strategy for LLM, sometimes better than RFT
 
 {{< paper
+  title="Quantized Evolution Strategies: High-precision Fine-tuning of Quantized LLMs at Low-precision Cost"
+  authors="<u>Yinggan Xu</u>, Kajetan Schweighofer, Risto Miikkulainen, Xin Qiu"
+  venue="ICLR 2027"
+  link="https://arxiv.org/abs/2602.03120"
+>}}
+- Yes — you can train your quantized model even further at inference cost.
+- QES extends ES to post-training of quantized LLMs. With frugal memory at low-precision inference levels, it achieves a high-precision optimization trajectory in quantized parameter space. 
+  
+  [@Github](https://github.com/dibbla/Quantized-Evolution-Strategies) · [@ArXiv](https://arxiv.org/abs/2602.03120) · [@Linkedin](https://www.linkedin.com/posts/xin-qiu-4a5ba0116_if-your-hardware-can-run-inference-a-quantized-activity-7440362073299169281-r6-4?utm_source=share&utm_medium=member_desktop&rcm=ACoAAECVqmsB0Tg6st10BtgzsiXAduTMowptr6k)
+{{< /paper >}}
+
+{{< paper
   title="Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning"
   authors="Xin Qiu, Yulu Gan, Conor F. Hayes, Qiyao Liang, <u>Yinggan Xu</u>, Roberto Dailey, Elliot Meyerson, Babak Hodjat, Risto Miikkulainen"
   venue="ICML 2026"
@@ -39,16 +51,6 @@ I was with [Meitu](https://www.meitu.com/en/) and [CFI](https://en.centuryfronti
 - Contributed a 10x faster implementation for LLM ES. [@Github](https://github.com/VsonicV/es-fine-tuning-paper) · [@X(Twitter)](https://x.com/realVsonicV/status/1982817137887473801?s=20)
 {{< /paper >}}
 
-{{< paper
-  title="Quantized Evolution Strategies: High-precision Fine-tuning of Quantized LLMs at Low-precision Cost"
-  authors="<u>Yinggan Xu</u>, Risto Miikkulainen, Xin Qiu"
-  link="https://arxiv.org/abs/2602.03120"
->}}
-- Yes — you can train your quantized model even further at inference cost.
-- QES extends ES to post-training of quantized LLMs. With frugal memory at low-precision inference levels, it achieves a high-precision optimization trajectory in quantized parameter space. 
-  
-  [@Github](https://github.com/dibbla/Quantized-Evolution-Strategies) · [@ArXiv](https://arxiv.org/abs/2602.03120) · [@Linkedin](https://www.linkedin.com/posts/xin-qiu-4a5ba0116_if-your-hardware-can-run-inference-a-quantized-activity-7440362073299169281-r6-4?utm_source=share&utm_medium=member_desktop&rcm=ACoAAECVqmsB0Tg6st10BtgzsiXAduTMowptr6k)
-{{< /paper >}}
 
 ### AI for Science / LLM Agent
 
